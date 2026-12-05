@@ -1,0 +1,27 @@
+{
+    "classes": [
+        {
+            "className": "NativeHost",
+            "lineNumber": 15,
+            "object": true,
+            "qualifiedClassName": "KDownloadManager::NativeHost",
+            "slots": [
+                {
+                    "access": "private",
+                    "index": 0,
+                    "lineNumber": 26,
+                    "name": "onStdinActivated",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "NativeHost.h",
+    "outputRevision": 69
+}

@@ -252,9 +252,11 @@ qint64 Aria2Manager::addDownload(const QString &url,
                                  const QString &userAgent,
                                  const QString &cookies,
                                  const QString &mime,
-                                 qint64 fileSize)
+                                 qint64 fileSize,
+                                 const QString &finalUrl)
 {
-    const QUrl parsed(url.trimmed());
+    const QString effectiveUrl = !finalUrl.trimmed().isEmpty() ? finalUrl.trimmed() : url.trimmed();
+    const QUrl parsed(effectiveUrl);
     if (!parsed.isValid() || parsed.host().isEmpty()
         || (parsed.scheme() != QStringLiteral("http") && parsed.scheme() != QStringLiteral("https"))) {
         return -1;
@@ -269,7 +271,8 @@ qint64 Aria2Manager::addDownload(const QString &url,
         : cleanName;
 
     DownloadItem item;
-    item.url = parsed.toString();
+    item.url = url.trimmed().isEmpty() ? parsed.toString() : url.trimmed();
+    item.finalUrl = !finalUrl.trimmed().isEmpty() ? parsed.toString() : QString();
     item.referrer = referrer;
     item.userAgent = userAgent;
     item.filename = displayName;
@@ -291,7 +294,7 @@ qint64 Aria2Manager::addDownload(const QString &url,
 
     PendingAddRequest req;
     req.itemId = item.id;
-    req.url = item.url;
+    req.url = parsed.toString();
     req.dir = effectiveDir;
     req.filename = cleanName;
     req.referrer = referrer;
@@ -391,7 +394,7 @@ void Aria2Manager::retryDownload(qint64 id)
 
     PendingAddRequest req;
     req.itemId = itemOpt->id;
-    req.url = itemOpt->url;
+    req.url = !itemOpt->finalUrl.isEmpty() ? itemOpt->finalUrl : itemOpt->url;
     req.dir = itemOpt->dir;
     req.filename = sanitizeFilename(itemOpt->filename);
     req.referrer = itemOpt->referrer;

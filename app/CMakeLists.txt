@@ -20,6 +20,7 @@ include(ECMFindQmlModule)
 
 find_package(Qt6 6.10.0 REQUIRED COMPONENTS
     Core
+    DBus
     Gui
     Network
     Qml
@@ -55,6 +56,8 @@ add_executable(kdownloadmanager
     src/Aria2Manager.h
     src/Database.cpp
     src/Database.h
+    src/DbusAdaptor.cpp
+    src/DbusAdaptor.h
     src/DownloadFilterModel.cpp
     src/DownloadFilterModel.h
     src/DownloadItem.h
@@ -62,6 +65,8 @@ add_executable(kdownloadmanager
     src/DownloadModel.h
     src/Formatter.cpp
     src/Formatter.h
+    src/NativeHost.cpp
+    src/NativeHost.h
     src/Notifier.cpp
     src/Notifier.h
     src/TrayIcon.cpp
@@ -108,6 +113,7 @@ target_include_directories(kdownloadmanager PRIVATE
 
 target_link_libraries(kdownloadmanager PRIVATE
     Qt6::Core
+    Qt6::DBus
     Qt6::Gui
     Qt6::Network
     Qt6::Qml
@@ -131,6 +137,14 @@ target_link_libraries(kdownloadmanager PRIVATE
     KF6::WindowSystem
 )
 
+configure_file(
+    data/io.github.kdownloadmanager.KDownloadManager.service.in
+    ${CMAKE_CURRENT_BINARY_DIR}/io.github.kdownloadmanager.KDownloadManager.service
+    @ONLY
+)
+
 install(TARGETS kdownloadmanager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+install(PROGRAMS data/kdownloadmanager-native-host DESTINATION ${KDE_INSTALL_BINDIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/io.github.kdownloadmanager.KDownloadManager.service DESTINATION ${KDE_INSTALL_DBUSSERVICEDIR})
 install(FILES data/kdownloadmanager.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
 install(FILES data/kdownloadmanager.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})

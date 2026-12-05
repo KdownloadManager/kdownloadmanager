@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "Aria2Manager.h"
+#include "DbusAdaptor.h"
+#include "NativeHost.h"
 #include "Notifier.h"
-#include "kdownloadmanager.h"
 #include "TrayIcon.h"
+#include "kdownloadmanager.h"
 
 #include <KAboutData>
 #include <KDBusService>
@@ -12,13 +14,43 @@
 #include <KLocalizedString>
 
 #include <QApplication>
+#include <QCommandLineOption>
+#include <QCommandLineParser>
+#include <QDBusConnection>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QWindow>
 
+#include <cstring>
+
+namespace
+{
+bool hasNativeHostFlag(int argc, char *argv[])
+{
+    for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--native-host") == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+} // namespace
+
 int main(int argc, char *argv[])
 {
+    if (hasNativeHostFlag(argc, argv)) {
+        QCoreApplication app(argc, argv);
+        KLocalizedString::setApplicationDomain(QByteArrayLiteral("kdownloadmanager"));
+        QCoreApplication::setApplicationName(QStringLiteral("KDownloadManager"));
+        QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+        QCoreApplication::setOrganizationDomain(QStringLiteral("kdownloadmanager.github.io"));
+
+        KDownloadManager::NativeHost host;
+        host.start();
+        return app.exec();
+    }
+
     QApplication app(argc, argv);
     app.setQuitOnLastWindowClosed(false);
 
@@ -43,7 +75,24 @@ int main(int argc, char *argv[])
     aboutData.setDesktopFileName(QStringLiteral("io.github.kdownloadmanager.KDownloadManager"));
     KAboutData::setApplicationData(aboutData);
 
+    QCommandLineParser parser;
+    aboutData.setupCommandLine(&parser);
+    const QCommandLineOption backgroundOption(
+        QStringLiteral("background"),
+        i18n("Iniciar en segundo plano en la bandeja del sistema"));
+    parser.addOption(backgroundOption);
+    parser.process(app);
+    aboutData.processCommandLine(&parser);
+    const bool startInBackground = parser.isSet(backgroundOption);
+
     QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("folder-download")));
+
+    QObject dbusObject;
+    new KDownloadManager::DbusAdaptor(&dbusObject);
+    QDBusConnection::sessionBus().registerObject(
+        QStringLiteral("/KDownloadManager"),
+        &dbusObject,
+        QDBusConnection::ExportAdaptors);
 
     KDBusService service(KDBusService::Unique);
 
@@ -66,15 +115,17 @@ int main(int argc, char *argv[])
     QObject::connect(&app, &QCoreApplication::aboutToQuit, aria2, &KDownloadManager::Aria2Manager::shutdown);
 
     KDownloadManager::Notifier notifier;
+    KDownloadManager::TrayIcon::instance()->setStartHidden(startInBackground);
 
     QQmlApplicationEngine engine;
     KLocalization::setupLocalizedContext(&engine);
 
     QObject::connect(&service, &KDBusService::activateRequested, &app,
         [](const QStringList &arguments, const QString &workingDirectory) {
-            Q_UNUSED(arguments)
             Q_UNUSED(workingDirectory)
-            KDownloadManager::TrayIcon::instance()->showWindow();
+            if (!arguments.contains(QStringLiteral("--background"))) {
+                KDownloadManager::TrayIcon::instance()->showWindow();
+            }
         });
 
     engine.loadFromModule("io.github.kdownloadmanager", "Main");
@@ -84,7 +135,7 @@ int main(int argc, char *argv[])
 
     auto *window = qobject_cast<QWindow *>(engine.rootObjects().constFirst());
     KDownloadManager::TrayIcon::instance()->initialize(window);
-    aria2->setWindowVisible(!settings->startMinimized());
+    aria2->setWindowVisible(!settings->startMinimized() && !startInBackground);
 
     return app.exec();
 }

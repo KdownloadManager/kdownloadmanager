@@ -45,7 +45,8 @@ template <> constexpr inline auto KDownloadManager::TrayIcon::qt_create_metaobje
         "true",
         "quitConfirmationRequested",
         "",
-        "requestQuit"
+        "requestQuit",
+        "startHidden"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -55,6 +56,8 @@ template <> constexpr inline auto KDownloadManager::TrayIcon::qt_create_metaobje
         QtMocHelpers::MethodData<void()>(7, 6, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
+        // property 'startHidden'
+        QtMocHelpers::PropertyData<bool>(8, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Constant),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -90,6 +93,13 @@ void KDownloadManager::TrayIcon::qt_static_metacall(QObject *_o, QMetaObject::Ca
         if (QtMocHelpers::indexOfMethod<void (TrayIcon::*)()>(_a, &TrayIcon::quitConfirmationRequested, 0))
             return;
     }
+    if (_c == QMetaObject::ReadProperty) {
+        void *_v = _a[0];
+        switch (_id) {
+        case 0: *reinterpret_cast<bool*>(_v) = _t->startHidden(); break;
+        default: break;
+        }
+    }
 }
 
 const QMetaObject *KDownloadManager::TrayIcon::metaObject() const
@@ -119,6 +129,12 @@ int KDownloadManager::TrayIcon::qt_metacall(QMetaObject::Call _c, int _id, void 
         if (_id < 2)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
         _id -= 2;
+    }
+    if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
+            || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
+            || _c == QMetaObject::RegisterPropertyMetaType) {
+        qt_static_metacall(this, _c, _id, _a);
+        _id -= 1;
     }
     return _id;
 }

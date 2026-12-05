@@ -62,42 +62,42 @@ Module {
             lineNumber: 30
             isReadonly: true
         }
-        Signal { name: "rpcConnectedChanged"; lineNumber: 74 }
-        Signal { name: "aria2ErrorChanged"; lineNumber: 75 }
+        Signal { name: "rpcConnectedChanged"; lineNumber: 75 }
+        Signal { name: "aria2ErrorChanged"; lineNumber: 76 }
         Signal {
             name: "downloadCompleted"
-            lineNumber: 76
+            lineNumber: 77
             Parameter { name: "id"; type: "qlonglong" }
         }
         Signal {
             name: "downloadFailed"
-            lineNumber: 77
+            lineNumber: 78
             Parameter { name: "id"; type: "qlonglong" }
         }
-        Method { name: "onSocketConnected"; lineNumber: 80 }
-        Method { name: "onSocketDisconnected"; lineNumber: 81 }
+        Method { name: "onSocketConnected"; lineNumber: 81 }
+        Method { name: "onSocketDisconnected"; lineNumber: 82 }
         Method {
             name: "onSocketTextMessageReceived"
-            lineNumber: 82
+            lineNumber: 83
             Parameter { name: "message"; type: "QString" }
         }
         Method {
             name: "onSocketError"
-            lineNumber: 83
+            lineNumber: 84
             Parameter { name: "error"; type: "QAbstractSocket::SocketError" }
         }
         Method {
             name: "onProcessError"
-            lineNumber: 84
+            lineNumber: 85
             Parameter { name: "error"; type: "QProcess::ProcessError" }
         }
         Method {
             name: "onProcessFinished"
-            lineNumber: 85
+            lineNumber: 86
             Parameter { name: "exitCode"; type: "int" }
             Parameter { name: "exitStatus"; type: "QProcess::ExitStatus" }
         }
-        Method { name: "pollStatus"; lineNumber: 86 }
+        Method { name: "pollStatus"; lineNumber: 87 }
         Method {
             name: "setWindowVisible"
             lineNumber: 44
@@ -119,51 +119,51 @@ Module {
         }
         Method {
             name: "pauseDownload"
-            lineNumber: 55
-            Parameter { name: "id"; type: "qlonglong" }
-        }
-        Method {
-            name: "resumeDownload"
             lineNumber: 56
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "cancelDownload"
+            name: "resumeDownload"
             lineNumber: 57
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "retryDownload"
+            name: "cancelDownload"
             lineNumber: 58
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "removeFromList"
+            name: "retryDownload"
             lineNumber: 59
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "deleteFileFromDisk"
+            name: "removeFromList"
             lineNumber: 60
             Parameter { name: "id"; type: "qlonglong" }
         }
-        Method { name: "pauseAll"; lineNumber: 62 }
-        Method { name: "resumeAll"; lineNumber: 63 }
-        Method { name: "pauseAllAndQuit"; lineNumber: 64 }
-        Method { name: "clearCompleted"; lineNumber: 65 }
         Method {
-            name: "openFile"
-            lineNumber: 67
+            name: "deleteFileFromDisk"
+            lineNumber: 61
             Parameter { name: "id"; type: "qlonglong" }
         }
+        Method { name: "pauseAll"; lineNumber: 63 }
+        Method { name: "resumeAll"; lineNumber: 64 }
+        Method { name: "pauseAllAndQuit"; lineNumber: 65 }
+        Method { name: "clearCompleted"; lineNumber: 66 }
         Method {
-            name: "showInFolder"
+            name: "openFile"
             lineNumber: 68
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "copyUrl"
+            name: "showInFolder"
             lineNumber: 69
+            Parameter { name: "id"; type: "qlonglong" }
+        }
+        Method {
+            name: "copyUrl"
+            lineNumber: 70
             Parameter { name: "id"; type: "qlonglong" }
         }
     }
@@ -520,8 +520,17 @@ Module {
         isCreatable: false
         isSingleton: true
         exportMetaObjectRevisions: [65024]
-        Signal { name: "quitConfirmationRequested"; lineNumber: 35 }
-        Method { name: "requestQuit"; lineNumber: 32 }
+        Property {
+            name: "startHidden"
+            type: "bool"
+            read: "startHidden"
+            index: 0
+            lineNumber: 23
+            isReadonly: true
+            isPropertyConstant: true
+        }
+        Signal { name: "quitConfirmationRequested"; lineNumber: 40 }
+        Method { name: "requestQuit"; lineNumber: 37 }
     }
     Component {
         file: "qabstractitemmodel.h"

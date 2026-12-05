@@ -50,7 +50,8 @@ public:
                        const QString &userAgent = QString(),
                        const QString &cookies = QString(),
                        const QString &mime = QString(),
-                       qint64 fileSize = -1);
+                       qint64 fileSize = -1,
+                       const QString &finalUrl = QString());
 
     Q_INVOKABLE void pauseDownload(qint64 id);
     Q_INVOKABLE void resumeDownload(qint64 id);

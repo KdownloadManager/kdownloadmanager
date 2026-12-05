@@ -17,18 +17,36 @@
                 {
                     "access": "public",
                     "index": 1,
-                    "lineNumber": 32,
+                    "lineNumber": 37,
                     "name": "requestQuit",
                     "returnType": "void"
                 }
             ],
             "object": true,
+            "properties": [
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "lineNumber": 23,
+                    "name": "startHidden",
+                    "override": false,
+                    "read": "startHidden",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                }
+            ],
             "qualifiedClassName": "KDownloadManager::TrayIcon",
             "signals": [
                 {
                     "access": "public",
                     "index": 0,
-                    "lineNumber": 35,
+                    "lineNumber": 40,
                     "name": "quitConfirmationRequested",
                     "returnType": "void"
                 }

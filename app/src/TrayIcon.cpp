@@ -40,6 +40,16 @@ TrayIcon *TrayIcon::instance()
     return &inst;
 }
 
+bool TrayIcon::startHidden() const
+{
+    return m_startHidden;
+}
+
+void TrayIcon::setStartHidden(bool hidden)
+{
+    m_startHidden = hidden;
+}
+
 void TrayIcon::initialize(QWindow *window)
 {
     m_window = window;

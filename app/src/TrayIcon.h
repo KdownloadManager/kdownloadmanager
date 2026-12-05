@@ -20,9 +20,14 @@ class TrayIcon : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
+    Q_PROPERTY(bool startHidden READ startHidden CONSTANT)
+
 public:
     static TrayIcon *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
     static TrayIcon *instance();
+
+    bool startHidden() const;
+    void setStartHidden(bool hidden);
 
     void initialize(QWindow *window);
     void showWindow(const QString &xdgActivationToken = QString());
@@ -40,6 +45,7 @@ private:
 
     void updateTrayState();
 
+    bool m_startHidden = false;
     QWindow *m_window = nullptr;
     KStatusNotifierItem *m_sni = nullptr;
     QMenu *m_menu = nullptr;

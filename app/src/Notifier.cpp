@@ -43,6 +43,9 @@ void Notifier::ensureNotifyRcAvailable()
 
     const QString targetFile = targetDir + QStringLiteral("/kdownloadmanager.notifyrc");
     if (QFile::copy(QStringLiteral(":/kdownloadmanager/kdownloadmanager.notifyrc"), targetFile)) {
+        QFile::setPermissions(targetFile,
+                              QFileDevice::ReadOwner | QFileDevice::WriteOwner
+                                  | QFileDevice::ReadGroup | QFileDevice::ReadOther);
         KNotifyConfig::reparseSingleConfiguration(QStringLiteral("kdownloadmanager"));
     }
 }

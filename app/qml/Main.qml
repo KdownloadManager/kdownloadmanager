@@ -17,7 +17,7 @@ Kirigami.ApplicationWindow {
     height: 640
     minimumWidth: Kirigami.Units.gridUnit * 24
     minimumHeight: Kirigami.Units.gridUnit * 20
-    visible: !Settings.startMinimized
+    visible: !Settings.startMinimized && !TrayIcon.startHidden
 
     title: KI18n.i18n("KDownloadManager")
 

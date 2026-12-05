@@ -59,6 +59,14 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMP
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE PROGRAM FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager-native-host")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/dbus-1/services" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/io.github.kdownloadmanager.KDownloadManager.service")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/config.kcfg" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.kcfg")
 endif()
 

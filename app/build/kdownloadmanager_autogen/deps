@@ -10,11 +10,14 @@ kdownloadmanager_autogen/timestamp: \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager.kcfgc \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/moc_predefs.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/io.github.kdownloadmanager.KDownloadManager.service.in \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.kcfg \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Aria2Manager.cpp \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Aria2Manager.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Database.cpp \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Database.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DbusAdaptor.cpp \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DbusAdaptor.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadFilterModel.cpp \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadFilterModel.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadItem.h \
@@ -22,6 +25,8 @@ kdownloadmanager_autogen/timestamp: \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadModel.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Formatter.cpp \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Formatter.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/NativeHost.cpp \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/NativeHost.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Notifier.cpp \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Notifier.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/TrayIcon.cpp \
@@ -361,6 +366,7 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/locale.h \
 	/usr/include/pthread.h \
 	/usr/include/qt6/QtCore/QAbstractListModel \
+	/usr/include/qt6/QtCore/QByteArray \
 	/usr/include/qt6/QtCore/QCoreApplication \
 	/usr/include/qt6/QtCore/QDate \
 	/usr/include/qt6/QtCore/QDebug \
@@ -569,6 +575,10 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qversiontagging.h \
 	/usr/include/qt6/QtCore/qxptype_traits.h \
 	/usr/include/qt6/QtCore/qyieldcpu.h \
+	/usr/include/qt6/QtDBus/QDBusAbstractAdaptor \
+	/usr/include/qt6/QtDBus/qdbusabstractadaptor.h \
+	/usr/include/qt6/QtDBus/qtdbusexports.h \
+	/usr/include/qt6/QtDBus/qtdbusglobal.h \
 	/usr/include/qt6/QtGui/QColor \
 	/usr/include/qt6/QtGui/QFont \
 	/usr/include/qt6/QtGui/qcolor.h \

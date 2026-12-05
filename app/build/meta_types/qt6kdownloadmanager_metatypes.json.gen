@@ -76,7 +76,7 @@
                             }
                         ],
                         "index": 14,
-                        "lineNumber": 55,
+                        "lineNumber": 56,
                         "name": "pauseDownload",
                         "returnType": "void"
                     },
@@ -89,7 +89,7 @@
                             }
                         ],
                         "index": 15,
-                        "lineNumber": 56,
+                        "lineNumber": 57,
                         "name": "resumeDownload",
                         "returnType": "void"
                     },
@@ -102,7 +102,7 @@
                             }
                         ],
                         "index": 16,
-                        "lineNumber": 57,
+                        "lineNumber": 58,
                         "name": "cancelDownload",
                         "returnType": "void"
                     },
@@ -115,7 +115,7 @@
                             }
                         ],
                         "index": 17,
-                        "lineNumber": 58,
+                        "lineNumber": 59,
                         "name": "retryDownload",
                         "returnType": "void"
                     },
@@ -128,7 +128,7 @@
                             }
                         ],
                         "index": 18,
-                        "lineNumber": 59,
+                        "lineNumber": 60,
                         "name": "removeFromList",
                         "returnType": "void"
                     },
@@ -141,35 +141,35 @@
                             }
                         ],
                         "index": 19,
-                        "lineNumber": 60,
+                        "lineNumber": 61,
                         "name": "deleteFileFromDisk",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 20,
-                        "lineNumber": 62,
+                        "lineNumber": 63,
                         "name": "pauseAll",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 21,
-                        "lineNumber": 63,
+                        "lineNumber": 64,
                         "name": "resumeAll",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 22,
-                        "lineNumber": 64,
+                        "lineNumber": 65,
                         "name": "pauseAllAndQuit",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 23,
-                        "lineNumber": 65,
+                        "lineNumber": 66,
                         "name": "clearCompleted",
                         "returnType": "void"
                     },
@@ -182,7 +182,7 @@
                             }
                         ],
                         "index": 24,
-                        "lineNumber": 67,
+                        "lineNumber": 68,
                         "name": "openFile",
                         "returnType": "void"
                     },
@@ -195,7 +195,7 @@
                             }
                         ],
                         "index": 25,
-                        "lineNumber": 68,
+                        "lineNumber": 69,
                         "name": "showInFolder",
                         "returnType": "void"
                     },
@@ -208,7 +208,7 @@
                             }
                         ],
                         "index": 26,
-                        "lineNumber": 69,
+                        "lineNumber": 70,
                         "name": "copyUrl",
                         "returnType": "void"
                     }
@@ -255,14 +255,14 @@
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 74,
+                        "lineNumber": 75,
                         "name": "rpcConnectedChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 75,
+                        "lineNumber": 76,
                         "name": "aria2ErrorChanged",
                         "returnType": "void"
                     },
@@ -275,7 +275,7 @@
                             }
                         ],
                         "index": 2,
-                        "lineNumber": 76,
+                        "lineNumber": 77,
                         "name": "downloadCompleted",
                         "returnType": "void"
                     },
@@ -288,7 +288,7 @@
                             }
                         ],
                         "index": 3,
-                        "lineNumber": 77,
+                        "lineNumber": 78,
                         "name": "downloadFailed",
                         "returnType": "void"
                     }
@@ -297,14 +297,14 @@
                     {
                         "access": "private",
                         "index": 4,
-                        "lineNumber": 80,
+                        "lineNumber": 81,
                         "name": "onSocketConnected",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
                         "index": 5,
-                        "lineNumber": 81,
+                        "lineNumber": 82,
                         "name": "onSocketDisconnected",
                         "returnType": "void"
                     },
@@ -317,7 +317,7 @@
                             }
                         ],
                         "index": 6,
-                        "lineNumber": 82,
+                        "lineNumber": 83,
                         "name": "onSocketTextMessageReceived",
                         "returnType": "void"
                     },
@@ -330,7 +330,7 @@
                             }
                         ],
                         "index": 7,
-                        "lineNumber": 83,
+                        "lineNumber": 84,
                         "name": "onSocketError",
                         "returnType": "void"
                     },
@@ -343,7 +343,7 @@
                             }
                         ],
                         "index": 8,
-                        "lineNumber": 84,
+                        "lineNumber": 85,
                         "name": "onProcessError",
                         "returnType": "void"
                     },
@@ -360,14 +360,14 @@
                             }
                         ],
                         "index": 9,
-                        "lineNumber": 85,
+                        "lineNumber": 86,
                         "name": "onProcessFinished",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
                         "index": 10,
-                        "lineNumber": 86,
+                        "lineNumber": 87,
                         "name": "pollStatus",
                         "returnType": "void"
                     }
@@ -381,6 +381,63 @@
             }
         ],
         "inputFile": "Aria2Manager.h",
+        "outputRevision": 69
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "D-Bus Interface",
+                        "value": "io.github.kdownloadmanager.KDownloadManager1"
+                    }
+                ],
+                "className": "DbusAdaptor",
+                "lineNumber": 13,
+                "object": true,
+                "qualifiedClassName": "KDownloadManager::DbusAdaptor",
+                "slots": [
+                    {
+                        "access": "public",
+                        "index": 0,
+                        "lineNumber": 23,
+                        "name": "Ping",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "params",
+                                "type": "QVariantMap"
+                            },
+                            {
+                                "name": "result",
+                                "type": "QString&"
+                            }
+                        ],
+                        "index": 1,
+                        "lineNumber": 24,
+                        "name": "AddDownload",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "index": 2,
+                        "lineNumber": 25,
+                        "name": "ShowWindow",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QDBusAbstractAdaptor"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "DbusAdaptor.h",
         "outputRevision": 69
     },
     {
@@ -783,6 +840,33 @@
     {
         "classes": [
             {
+                "className": "NativeHost",
+                "lineNumber": 15,
+                "object": true,
+                "qualifiedClassName": "KDownloadManager::NativeHost",
+                "slots": [
+                    {
+                        "access": "private",
+                        "index": 0,
+                        "lineNumber": 26,
+                        "name": "onStdinActivated",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "NativeHost.h",
+        "outputRevision": 69
+    },
+    {
+        "classes": [
+            {
                 "className": "Notifier",
                 "lineNumber": 11,
                 "object": true,
@@ -845,18 +929,36 @@
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 32,
+                        "lineNumber": 37,
                         "name": "requestQuit",
                         "returnType": "void"
                     }
                 ],
                 "object": true,
+                "properties": [
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "lineNumber": 23,
+                        "name": "startHidden",
+                        "override": false,
+                        "read": "startHidden",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    }
+                ],
                 "qualifiedClassName": "KDownloadManager::TrayIcon",
                 "signals": [
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 35,
+                        "lineNumber": 40,
                         "name": "quitConfirmationRequested",
                         "returnType": "void"
                     }
