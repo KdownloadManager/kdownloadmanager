@@ -1,0 +1,6 @@
+--resource
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/.qt/rcc/qmake_io_github_kdownloadmanager.qrc
+--resource
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/.qt/rcc/kdownloadmanager_raw_qml_0.qrc
+/qt/qml/io/github/kdownloadmanager/Main.qml
+/qt/qml/io/github/kdownloadmanager/DownloadsPage.qml

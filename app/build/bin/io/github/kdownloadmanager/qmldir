@@ -1,0 +1,7 @@
+module io.github.kdownloadmanager
+typeinfo kdownloadmanager.qmltypes
+prefer :/qt/qml/io/github/kdownloadmanager/
+Main 254.0 Main.qml
+DownloadsPage 254.0 DownloadsPage.qml
+depends QtQuick
+

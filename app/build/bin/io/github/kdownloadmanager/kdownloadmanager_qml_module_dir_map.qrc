@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="/qt/qml/io/github/kdownloadmanager">/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/bin/io/github/kdownloadmanager</file>
+
+  </qresource>
+</RCC>
