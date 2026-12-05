@@ -10,6 +10,7 @@
 
 #include <QDir>
 #include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QTest>
 
 using namespace KDownloadManager;
@@ -18,9 +19,15 @@ class KDownloadManagerTest : public QObject
 {
     Q_OBJECT
 
+private:
+    QTemporaryDir m_tempHome;
+
 private Q_SLOTS:
     void initTestCase()
     {
+        QVERIFY(m_tempHome.isValid());
+        qputenv("HOME", m_tempHome.path().toUtf8());
+        qputenv("XDG_DATA_HOME", (m_tempHome.path() + QStringLiteral("/.local/share")).toUtf8());
         QStandardPaths::setTestModeEnabled(true);
         const QString dataDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
             + QStringLiteral("/kdownloadmanager");

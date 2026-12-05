@@ -1,0 +1,9 @@
+{
+  "name": "io.github.kdownloadmanager.host",
+  "description": "KDownloadManager Native Messaging Host",
+  "path": "@KDE_INSTALL_FULL_BINDIR@/kdownloadmanager-native-host",
+  "type": "stdio",
+  "allowed_extensions": [
+    "kdownloadmanager@kdownloadmanager.github.io"
+  ]
+}

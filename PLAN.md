@@ -7,4 +7,4 @@
 - [x] Fase 4: Bandeja, notificaciones, ajustes (KConfigXT) + página de configuración + cierre a bandeja + pie de ventana
 - [x] Fase 5: Modo --native-host + D-Bus + wrapper + .service + install-dev.sh
 - [x] Fase 6: Extensión MV3 (Firefox y Chromium)
-- [ ] Fase 7: Pulido, .desktop, metainfo, pruebas con Qt Test y empaquetado
+- [x] Fase 7: Pulido, .desktop, metainfo, pruebas con Qt Test y empaquetado (RPM)

@@ -67,6 +67,10 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMP
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib64/mozilla/native-messaging-hosts" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/io.github.kdownloadmanager.host.json")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/io.github.kdownloadmanager.KDownloadManager.desktop")
 endif()
 

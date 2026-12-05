@@ -144,9 +144,16 @@ configure_file(
     @ONLY
 )
 
+configure_file(
+    data/io.github.kdownloadmanager.host.firefox.json.in
+    ${CMAKE_CURRENT_BINARY_DIR}/io.github.kdownloadmanager.host.json
+    @ONLY
+)
+
 install(TARGETS kdownloadmanager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(PROGRAMS data/kdownloadmanager-native-host DESTINATION ${KDE_INSTALL_BINDIR})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/io.github.kdownloadmanager.KDownloadManager.service DESTINATION ${KDE_INSTALL_DBUSSERVICEDIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/io.github.kdownloadmanager.host.json DESTINATION ${KDE_INSTALL_LIBDIR}/mozilla/native-messaging-hosts)
 install(FILES data/io.github.kdownloadmanager.KDownloadManager.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES data/io.github.kdownloadmanager.KDownloadManager.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES data/kdownloadmanager.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

@@ -2090,6 +2090,7 @@
 		"/usr/lib64/cmake/Qt6Qml/Qt6QmlModuleDirMappingTemplate.qrc.in",
 		"/usr/lib64/cmake/Qt6Core/Qt6CoreConfigureFileTemplate.in",
 		"/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/io.github.kdownloadmanager.KDownloadManager.service.in",
+		"/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/io.github.kdownloadmanager.host.firefox.json.in",
 		"/usr/lib64/cmake/Qt6Qml/Qt6qmldirTemplate.cmake.in",
 		"/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager.kcfgc"
 	],
