@@ -2,10 +2,17 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 [Global]
-IconName=folder-download
+IconName=io.github.kdownloadmanager.KDownloadManager
 Name=KDownloadManager
 Comment=Native download manager for KDE Plasma
 Comment[es]=Gestor de descargas nativo para KDE Plasma
+
+[Event/downloadStarted]
+Name=Download started
+Name[es]=Descarga iniciada
+Comment=A download has started
+Comment[es]=Se ha iniciado una descarga
+Action=Popup
 
 [Event/downloadCompleted]
 Name=Download completed

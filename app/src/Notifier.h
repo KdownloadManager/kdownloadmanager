@@ -16,6 +16,7 @@ public:
     explicit Notifier(QObject *parent = nullptr);
 
 private Q_SLOTS:
+    void onDownloadStarted(qint64 id);
     void onDownloadCompleted(qint64 id);
     void onDownloadFailed(qint64 id);
 

@@ -36,7 +36,7 @@ Module {
     }
     Component {
         file: "Aria2Manager.h"
-        lineNumber: 23
+        lineNumber: 24
         name: "KDownloadManager::Aria2Manager"
         accessSemantics: "reference"
         prototype: "QObject"
@@ -50,7 +50,7 @@ Module {
             read: "rpcConnected"
             notify: "rpcConnectedChanged"
             index: 0
-            lineNumber: 29
+            lineNumber: 30
             isReadonly: true
         }
         Property {
@@ -59,53 +59,58 @@ Module {
             read: "aria2Error"
             notify: "aria2ErrorChanged"
             index: 1
-            lineNumber: 30
+            lineNumber: 31
             isReadonly: true
         }
-        Signal { name: "rpcConnectedChanged"; lineNumber: 75 }
-        Signal { name: "aria2ErrorChanged"; lineNumber: 76 }
+        Signal { name: "rpcConnectedChanged"; lineNumber: 76 }
+        Signal { name: "aria2ErrorChanged"; lineNumber: 77 }
+        Signal {
+            name: "downloadStarted"
+            lineNumber: 78
+            Parameter { name: "id"; type: "qlonglong" }
+        }
         Signal {
             name: "downloadCompleted"
-            lineNumber: 77
+            lineNumber: 79
             Parameter { name: "id"; type: "qlonglong" }
         }
         Signal {
             name: "downloadFailed"
-            lineNumber: 78
+            lineNumber: 80
             Parameter { name: "id"; type: "qlonglong" }
         }
-        Method { name: "onSocketConnected"; lineNumber: 81 }
-        Method { name: "onSocketDisconnected"; lineNumber: 82 }
+        Method { name: "onSocketConnected"; lineNumber: 83 }
+        Method { name: "onSocketDisconnected"; lineNumber: 84 }
         Method {
             name: "onSocketTextMessageReceived"
-            lineNumber: 83
+            lineNumber: 85
             Parameter { name: "message"; type: "QString" }
         }
         Method {
             name: "onSocketError"
-            lineNumber: 84
+            lineNumber: 86
             Parameter { name: "error"; type: "QAbstractSocket::SocketError" }
         }
         Method {
             name: "onProcessError"
-            lineNumber: 85
+            lineNumber: 87
             Parameter { name: "error"; type: "QProcess::ProcessError" }
         }
         Method {
             name: "onProcessFinished"
-            lineNumber: 86
+            lineNumber: 88
             Parameter { name: "exitCode"; type: "int" }
             Parameter { name: "exitStatus"; type: "QProcess::ExitStatus" }
         }
-        Method { name: "pollStatus"; lineNumber: 87 }
+        Method { name: "pollStatus"; lineNumber: 89 }
         Method {
             name: "setWindowVisible"
-            lineNumber: 44
+            lineNumber: 45
             Parameter { name: "visible"; type: "bool" }
         }
         Method {
             name: "addDownloads"
-            lineNumber: 45
+            lineNumber: 46
             Parameter { name: "urls"; type: "QStringList" }
             Parameter { name: "dir"; type: "QString" }
             Parameter { name: "filename"; type: "QString" }
@@ -113,57 +118,57 @@ Module {
         Method {
             name: "addDownloads"
             isCloned: true
-            lineNumber: 45
+            lineNumber: 46
             Parameter { name: "urls"; type: "QStringList" }
             Parameter { name: "dir"; type: "QString" }
         }
         Method {
             name: "pauseDownload"
-            lineNumber: 56
-            Parameter { name: "id"; type: "qlonglong" }
-        }
-        Method {
-            name: "resumeDownload"
             lineNumber: 57
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "cancelDownload"
+            name: "resumeDownload"
             lineNumber: 58
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "retryDownload"
+            name: "cancelDownload"
             lineNumber: 59
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "removeFromList"
+            name: "retryDownload"
             lineNumber: 60
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "deleteFileFromDisk"
+            name: "removeFromList"
             lineNumber: 61
             Parameter { name: "id"; type: "qlonglong" }
         }
-        Method { name: "pauseAll"; lineNumber: 63 }
-        Method { name: "resumeAll"; lineNumber: 64 }
-        Method { name: "pauseAllAndQuit"; lineNumber: 65 }
-        Method { name: "clearCompleted"; lineNumber: 66 }
         Method {
-            name: "openFile"
-            lineNumber: 68
+            name: "deleteFileFromDisk"
+            lineNumber: 62
             Parameter { name: "id"; type: "qlonglong" }
         }
+        Method { name: "pauseAll"; lineNumber: 64 }
+        Method { name: "resumeAll"; lineNumber: 65 }
+        Method { name: "pauseAllAndQuit"; lineNumber: 66 }
+        Method { name: "clearCompleted"; lineNumber: 67 }
         Method {
-            name: "showInFolder"
+            name: "openFile"
             lineNumber: 69
             Parameter { name: "id"; type: "qlonglong" }
         }
         Method {
-            name: "copyUrl"
+            name: "showInFolder"
             lineNumber: 70
+            Parameter { name: "id"; type: "qlonglong" }
+        }
+        Method {
+            name: "copyUrl"
+            lineNumber: 71
             Parameter { name: "id"; type: "qlonglong" }
         }
     }
@@ -529,8 +534,8 @@ Module {
             isReadonly: true
             isPropertyConstant: true
         }
-        Signal { name: "quitConfirmationRequested"; lineNumber: 40 }
-        Method { name: "requestQuit"; lineNumber: 37 }
+        Signal { name: "quitConfirmationRequested"; lineNumber: 41 }
+        Method { name: "requestQuit"; lineNumber: 38 }
     }
     Component {
         file: "qabstractitemmodel.h"

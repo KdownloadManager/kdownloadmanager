@@ -1,0 +1,4 @@
+app/build/
+extension/node_modules/
+extension/dist/
+kdownloadmanager-assets.zip

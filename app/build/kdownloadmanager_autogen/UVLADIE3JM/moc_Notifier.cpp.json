@@ -16,7 +16,7 @@
                     ],
                     "index": 0,
                     "lineNumber": 19,
-                    "name": "onDownloadCompleted",
+                    "name": "onDownloadStarted",
                     "returnType": "void"
                 },
                 {
@@ -29,6 +29,19 @@
                     ],
                     "index": 1,
                     "lineNumber": 20,
+                    "name": "onDownloadCompleted",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "id",
+                            "type": "qint64"
+                        }
+                    ],
+                    "index": 2,
+                    "lineNumber": 21,
                     "name": "onDownloadFailed",
                     "returnType": "void"
                 }

@@ -143,7 +143,7 @@ Kirigami.ApplicationWindow {
     globalDrawer: Kirigami.GlobalDrawer {
         id: drawer
         title: KI18n.i18n("KDownloadManager")
-        titleIcon: "folder-download"
+        titleIcon: "io.github.kdownloadmanager.KDownloadManager"
         isMenu: false
         modal: !root.wideScreen
         collapsible: true

@@ -17,7 +17,7 @@
                 {
                     "access": "public",
                     "index": 1,
-                    "lineNumber": 37,
+                    "lineNumber": 38,
                     "name": "requestQuit",
                     "returnType": "void"
                 }
@@ -46,7 +46,7 @@
                 {
                     "access": "public",
                     "index": 0,
-                    "lineNumber": 40,
+                    "lineNumber": 41,
                     "name": "quitConfirmationRequested",
                     "returnType": "void"
                 }

@@ -1,0 +1,53 @@
+<!--
+  SPDX-FileCopyrightText: 2026 KDownloadManager Contributors
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>KDownloadManager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+    <div class="header">
+        <img src="icons/icon-48.png" alt="">
+        <h1>KDownloadManager</h1>
+    </div>
+
+    <div class="card">
+        <div class="row">
+            <div class="label-group">
+                <span class="label-title">Capturar descargas</span>
+                <span class="label-desc" id="capture-desc">Enviar descargas nuevas a KDownloadManager</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="capture-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="status-row">
+            <span class="dot" id="status-dot"></span>
+            <div class="label-group">
+                <span class="label-title" id="status-title">Comprobando conexión…</span>
+                <span class="label-desc" id="status-detail"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner hidden" id="permission-banner">
+        <span>Falta el permiso de acceso a sitios para leer cookies al capturar descargas.</span>
+        <button type="button" class="primary" id="grant-permission-btn">Conceder permiso</button>
+    </div>
+
+    <div class="actions">
+        <button type="button" id="refresh-btn">Comprobar</button>
+        <button type="button" id="options-btn">Opciones…</button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

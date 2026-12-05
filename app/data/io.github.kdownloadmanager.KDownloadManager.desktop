@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=KDownloadManager
+GenericName=Download Manager
+GenericName[es]=Gestor de descargas
+Comment=Native download manager for KDE Plasma
+Comment[es]=Gestor de descargas nativo para KDE Plasma
+Exec=kdownloadmanager
+Icon=io.github.kdownloadmanager.KDownloadManager
+Type=Application
+Terminal=false
+Categories=Network;FileTransfer;Qt;KDE;
+Keywords=download;aria2;manager;descargas;
+StartupNotify=true
+SingleMainWindow=true
+X-DBUS-StartupType=Unique
+X-DBUS-ServiceName=io.github.kdownloadmanager.KDownloadManager

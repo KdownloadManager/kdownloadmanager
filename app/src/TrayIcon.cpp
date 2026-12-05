@@ -23,7 +23,25 @@ TrayIcon::TrayIcon(QObject *parent)
 {
 }
 
-TrayIcon::~TrayIcon() = default;
+TrayIcon::~TrayIcon()
+{
+    shutdown();
+}
+
+void TrayIcon::shutdown()
+{
+    if (m_sni) {
+        delete m_sni;
+        m_sni = nullptr;
+        // KStatusNotifierItem owns m_menu and deletes it on destruction.
+        m_menu = nullptr;
+        m_toggleAction = nullptr;
+        m_pauseAllAction = nullptr;
+        m_resumeAllAction = nullptr;
+        m_quitAction = nullptr;
+    }
+    m_window = nullptr;
+}
 
 TrayIcon *TrayIcon::create(QQmlEngine *qmlEngine, QJSEngine *jsEngine)
 {
@@ -61,7 +79,7 @@ void TrayIcon::initialize(QWindow *window)
     m_sni = new KStatusNotifierItem(QStringLiteral("kdownloadmanager"), this);
     m_sni->setCategory(KStatusNotifierItem::ApplicationStatus);
     m_sni->setStatus(KStatusNotifierItem::Active);
-    m_sni->setIconByName(QStringLiteral("folder-download"));
+    m_sni->setIconByName(QStringLiteral("io.github.kdownloadmanager.KDownloadManager-symbolic"));
     m_sni->setTitle(i18n("KDownloadManager"));
     m_sni->setStandardActionsEnabled(false);
 
@@ -103,6 +121,7 @@ void TrayIcon::showWindow(const QString &xdgActivationToken)
         m_window->show();
     }
     m_window->raise();
+    m_window->requestActivate();
     KWindowSystem::activateWindow(m_window);
 }
 
@@ -150,7 +169,7 @@ void TrayIcon::updateTrayState()
     const QString speedText = Formatter::instance()->formatSpeed(model->totalSpeed());
     const QString tooltip = i18n("KDownloadManager — %1 descargas activas, %2", activeCount, speedText);
 
-    m_sni->setToolTip(QStringLiteral("folder-download"), tooltip, QString());
+    m_sni->setToolTip(QStringLiteral("io.github.kdownloadmanager.KDownloadManager"), tooltip, QString());
 
     if (m_pauseAllAction) {
         m_pauseAllAction->setEnabled(activeCount > 0);

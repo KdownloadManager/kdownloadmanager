@@ -1,0 +1,65 @@
+<!--
+  SPDX-FileCopyrightText: 2026 KDownloadManager Contributors
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Opciones — KDownloadManager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options">
+    <div class="header">
+        <img src="icons/icon-48.png" alt="">
+        <h1>Opciones de KDownloadManager</h1>
+    </div>
+
+    <div class="banner hidden" id="permission-banner">
+        <span>Firefox MV3 requiere conceder acceso a sitios (&lt;all_urls&gt;) para enviar cookies con las descargas.</span>
+        <button type="button" class="primary" id="grant-permission-btn">Conceder permiso</button>
+    </div>
+
+    <form id="options-form">
+        <div class="card">
+            <div class="row">
+                <div class="label-group">
+                    <span class="label-title">Capturar descargas automáticamente</span>
+                    <span class="label-desc">Intercepta las descargas HTTP/HTTPS iniciadas desde el navegador</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="enabled-input">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="field">
+                <label class="label-title" for="domains-input">Dominios excluidos (uno por línea)</label>
+                <span class="label-desc">Las descargas desde estos dominios o sus subdominios se dejarán al navegador.</span>
+                <textarea id="domains-input" placeholder="ejemplo.org&#10;intranet.local"></textarea>
+            </div>
+
+            <div class="field">
+                <label class="label-title" for="extensions-input">Extensiones excluidas (una por línea o separadas por comas)</label>
+                <span class="label-desc">Sin punto inicial o con punto; por ejemplo: pdf, txt, svg.</span>
+                <textarea id="extensions-input" placeholder="pdf&#10;txt"></textarea>
+            </div>
+
+            <div class="field">
+                <label class="label-title" for="minsize-input">Tamaño mínimo en MB (0 = capturar todo)</label>
+                <span class="label-desc">Si el servidor informa un tamaño menor, la descarga la gestionará el navegador.</span>
+                <input type="number" id="minsize-input" min="0" step="1" value="0">
+            </div>
+        </div>
+
+        <div class="actions">
+            <span class="feedback hidden" id="save-feedback">Opciones guardadas.</span>
+            <button type="submit" class="primary">Guardar</button>
+        </div>
+    </form>
+
+    <script src="options.js"></script>
+</body>
+</html>

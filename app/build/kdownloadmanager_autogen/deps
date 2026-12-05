@@ -1596,6 +1596,7 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/share/ECM/modules/ECMFindModuleHelpers.cmake \
 	/usr/share/ECM/modules/ECMFindQmlModule.cmake \
 	/usr/share/ECM/modules/ECMFindQmlModule.cmake.in \
+	/usr/share/ECM/modules/ECMInstallIcons.cmake \
 	/usr/share/ECM/modules/ECMQmlModule.cmake \
 	/usr/share/ECM/modules/ECMQmlModule6.cmake \
 	/usr/share/ECM/modules/ECMQueryQt.cmake \

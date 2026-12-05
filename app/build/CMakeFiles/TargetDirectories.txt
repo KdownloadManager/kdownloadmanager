@@ -25,3 +25,13 @@
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/install/strip.dir
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/kdownloadmanager_autogen_timestamp_deps.dir
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/kdownloadmanager_autogen.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/tst_kdownloadmanager.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/test.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/edit_cache.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/rebuild_cache.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/list_install_components.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/install.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/install/local.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/install/strip.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/tst_kdownloadmanager_autogen_timestamp_deps.dir
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/CMakeFiles/tst_kdownloadmanager_autogen.dir

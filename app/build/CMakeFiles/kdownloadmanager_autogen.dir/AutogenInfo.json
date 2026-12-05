@@ -777,6 +777,7 @@
 		"/usr/lib64/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginAdditionalTargetInfo.cmake",
 		"/usr/lib64/cmake/Qt6Qml/Qt6QmlVersionlessAliasTargets.cmake",
 		"/usr/share/ECM/modules/ECMFindQmlModule.cmake",
+		"/usr/share/ECM/modules/ECMInstallIcons.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6ConfigVersion.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6Config.cmake",

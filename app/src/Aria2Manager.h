@@ -19,6 +19,7 @@ namespace KDownloadManager
 {
 
 class DownloadModel;
+struct DownloadItem;
 
 class Aria2Manager : public QObject
 {
@@ -74,6 +75,7 @@ public:
 Q_SIGNALS:
     void rpcConnectedChanged();
     void aria2ErrorChanged();
+    void downloadStarted(qint64 id);
     void downloadCompleted(qint64 id);
     void downloadFailed(qint64 id);
 
@@ -111,6 +113,9 @@ private:
     void applyAria2StatusList(const QJsonArray &entries, QSet<QString> *seenGids = nullptr);
     void reconcileSessionAfterStartup(const QSet<QString> &seenGids);
     void persistItem(qint64 id);
+    static QString stagingDirFor(const QString &targetDir);
+    static void finalizeCompletedItem(DownloadItem &item);
+    static void cleanupPartialFiles(const QString &dir, const QString &filename);
     static QString mapAria2Status(const QString &aria2Status);
     static QString generateSecret(int length);
     static quint16 findFreePort();
@@ -134,6 +139,7 @@ private:
 
     QHash<QString, RpcCallback> m_pendingCalls;
     QList<PendingAddRequest> m_pendingAdds;
+    QSet<qint64> m_pendingStartNotifications;
 };
 
 } // namespace KDownloadManager

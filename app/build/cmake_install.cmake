@@ -67,11 +67,81 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMP
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/io.github.kdownloadmanager.KDownloadManager.desktop")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/metainfo" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/io.github.kdownloadmanager.KDownloadManager.metainfo.xml")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/config.kcfg" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.kcfg")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/knotifications6" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.notifyrc")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/16x16/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/16-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/22x22/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/22-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/24x24/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/24-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/32x32/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/32-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/48x48/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/48-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/64x64/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/64-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/128x128/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/128-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/256x256/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/256-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/512x512/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.png" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/512-apps-io.github.kdownloadmanager.KDownloadManager.png")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/scalable/apps" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager.svg" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/sc-apps-io.github.kdownloadmanager.KDownloadManager.svg")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/scalable/status" TYPE FILE RENAME "io.github.kdownloadmanager.KDownloadManager-symbolic.svg" FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/icons/sc-status-io.github.kdownloadmanager.KDownloadManager-symbolic.svg")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  
+    set(DESTDIR_VALUE "$ENV{DESTDIR}")
+    if (NOT DESTDIR_VALUE)
+        execute_process(COMMAND "/usr/bin/cmake" -E touch "/usr/share/icons/hicolor")
+        set(HAVE_GTK_UPDATE_ICON_CACHE_EXEC /usr/bin/gtk-update-icon-cache)
+        if (HAVE_GTK_UPDATE_ICON_CACHE_EXEC)
+            execute_process(COMMAND /usr/bin/gtk-update-icon-cache -q -t -i . WORKING_DIRECTORY "/usr/share/icons/hicolor")
+        endif ()
+    endif (NOT DESTDIR_VALUE)
+    
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT

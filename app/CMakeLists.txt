@@ -17,6 +17,7 @@ include(KDECMakeSettings)
 include(KDECompilerSettings NO_POLICY_SCOPE)
 include(ECMQmlModule)
 include(ECMFindQmlModule)
+include(ECMInstallIcons)
 
 find_package(Qt6 6.10.0 REQUIRED COMPONENTS
     Core
@@ -146,5 +147,26 @@ configure_file(
 install(TARGETS kdownloadmanager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(PROGRAMS data/kdownloadmanager-native-host DESTINATION ${KDE_INSTALL_BINDIR})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/io.github.kdownloadmanager.KDownloadManager.service DESTINATION ${KDE_INSTALL_DBUSSERVICEDIR})
+install(FILES data/io.github.kdownloadmanager.KDownloadManager.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(FILES data/io.github.kdownloadmanager.KDownloadManager.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES data/kdownloadmanager.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
 install(FILES data/kdownloadmanager.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
+
+ecm_install_icons(ICONS
+    data/icons/16-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/22-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/24-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/32-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/48-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/64-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/128-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/256-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/512-apps-io.github.kdownloadmanager.KDownloadManager.png
+    data/icons/sc-apps-io.github.kdownloadmanager.KDownloadManager.svg
+    data/icons/sc-status-io.github.kdownloadmanager.KDownloadManager-symbolic.svg
+    DESTINATION ${KDE_INSTALL_ICONDIR}
+    THEME hicolor
+)
+
+enable_testing()
+add_subdirectory(tests)

@@ -1,7 +1,8 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/cmake_install.cmake"
+		"/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/cmake_install.cmake",
+		"/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/tests/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

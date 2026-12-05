@@ -262,8 +262,9 @@ qint64 Aria2Manager::addDownload(const QString &url,
         return -1;
     }
 
-    const QString effectiveDir = dir.trimmed().isEmpty() ? m_model->defaultDownloadDir() : dir.trimmed();
-    QDir().mkpath(effectiveDir);
+    const QString targetDir = dir.trimmed().isEmpty() ? m_model->defaultDownloadDir() : dir.trimmed();
+    const QString workDir = stagingDirFor(targetDir);
+    QDir().mkpath(workDir);
 
     const QString cleanName = sanitizeFilename(filename);
     const QString displayName = cleanName.isEmpty()
@@ -276,7 +277,7 @@ qint64 Aria2Manager::addDownload(const QString &url,
     item.referrer = referrer;
     item.userAgent = userAgent;
     item.filename = displayName;
-    item.dir = effectiveDir;
+    item.dir = workDir;
     item.mime = mime;
     item.totalBytes = fileSize > 0 ? fileSize : 0;
     item.status = QStringLiteral("queued");
@@ -291,11 +292,12 @@ qint64 Aria2Manager::addDownload(const QString &url,
     }
 
     m_model->addOrUpdateItem(item);
+    m_pendingStartNotifications.insert(item.id);
 
     PendingAddRequest req;
     req.itemId = item.id;
     req.url = parsed.toString();
-    req.dir = effectiveDir;
+    req.dir = workDir;
     req.filename = cleanName;
     req.referrer = referrer;
     req.userAgent = userAgent;
@@ -357,16 +359,22 @@ void Aria2Manager::cancelDownload(qint64 id)
     }
 
     const QString gid = itemOpt->gid;
+    const QString itemDir = itemOpt->dir;
+    const QString itemFilename = itemOpt->filename;
+    m_pendingStartNotifications.remove(id);
     m_model->removeById(id);
     Database::instance()->markRemoved(id);
 
     if (!gid.isEmpty() && m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.forceRemove"),
                     QJsonArray{QStringLiteral("token:%1").arg(m_secret), gid},
-                    [this, gid](const QJsonValue &, const QJsonObject &) {
+                    [this, gid, itemDir, itemFilename](const QJsonValue &, const QJsonObject &) {
+                        cleanupPartialFiles(itemDir, itemFilename);
                         sendRpcCall(QStringLiteral("aria2.removeDownloadResult"),
                                     QJsonArray{QStringLiteral("token:%1").arg(m_secret), gid});
                     });
+    } else {
+        cleanupPartialFiles(itemDir, itemFilename);
     }
 }
 
@@ -383,8 +391,12 @@ void Aria2Manager::retryDownload(qint64 id)
                     QJsonArray{QStringLiteral("token:%1").arg(m_secret), oldGid});
     }
 
-    m_model->updateById(id, [](DownloadItem &item) {
+    const QString workDir = stagingDirFor(itemOpt->dir.isEmpty() ? m_model->defaultDownloadDir() : itemOpt->dir);
+    QDir().mkpath(workDir);
+
+    m_model->updateById(id, [&workDir](DownloadItem &item) {
         item.gid.clear();
+        item.dir = workDir;
         item.status = QStringLiteral("queued");
         item.errorCode.clear();
         item.errorMessage.clear();
@@ -395,7 +407,7 @@ void Aria2Manager::retryDownload(qint64 id)
     PendingAddRequest req;
     req.itemId = itemOpt->id;
     req.url = !itemOpt->finalUrl.isEmpty() ? itemOpt->finalUrl : itemOpt->url;
-    req.dir = itemOpt->dir;
+    req.dir = workDir;
     req.filename = sanitizeFilename(itemOpt->filename);
     req.referrer = itemOpt->referrer;
     req.userAgent = itemOpt->userAgent;
@@ -708,6 +720,7 @@ void Aria2Manager::sendAddUriRequest(const PendingAddRequest &req)
     const qint64 itemId = req.itemId;
     sendRpcCall(QStringLiteral("aria2.addUri"), params, [this, itemId](const QJsonValue &result, const QJsonObject &error) {
         if (!error.isEmpty()) {
+            m_pendingStartNotifications.remove(itemId);
             const QString msg = error.value(QStringLiteral("message")).toString();
             m_model->updateById(itemId, [&msg](DownloadItem &item) {
                 item.status = QStringLiteral("error");
@@ -722,6 +735,9 @@ void Aria2Manager::sendAddUriRequest(const PendingAddRequest &req)
             item.gid = gid;
         });
         persistItem(itemId);
+        if (m_pendingStartNotifications.remove(itemId)) {
+            Q_EMIT downloadStarted(itemId);
+        }
         pollStatus();
     });
 }
@@ -798,6 +814,7 @@ void Aria2Manager::handleNotification(const QString &method, const QJsonArray &p
             if (item.finishedAt == 0) {
                 item.finishedAt = QDateTime::currentSecsSinceEpoch();
             }
+            finalizeCompletedItem(item);
         });
     } else if (method == QStringLiteral("aria2.onDownloadError")) {
         // Wait for pollStatus() so errorCode and errorMessage are populated before notifying.
@@ -929,8 +946,11 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
         const bool updated = m_model->updateByGid(gid, [&](DownloadItem &item) {
             updatedId = item.id;
             const QString previousStatus = item.status;
+            const bool alreadyFinalized = (previousStatus == QStringLiteral("completed")
+                && QFileInfo(item.dir).fileName() != QStringLiteral(".kdownloadmanager"));
+
             if (previousStatus != mappedStatus
-                || (!filename.isEmpty() && item.filename != filename)
+                || (!alreadyFinalized && !filename.isEmpty() && item.filename != filename)
                 || item.errorMessage != errorMessage) {
                 significantChange = true;
             }
@@ -946,17 +966,26 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
             }
             item.completedBytes = completedBytes;
             item.speed = (mappedStatus == QStringLiteral("active")) ? speed : 0;
-            if (!dir.isEmpty()) {
-                item.dir = dir;
-            }
-            if (!filename.isEmpty()) {
-                item.filename = filename;
+            if (!alreadyFinalized) {
+                if (!dir.isEmpty()) {
+                    item.dir = dir;
+                }
+                if (!filename.isEmpty()) {
+                    item.filename = filename;
+                }
             }
             item.errorCode = errorCode;
             item.errorMessage = errorMessage;
-            if (mappedStatus == QStringLiteral("completed") && item.finishedAt == 0) {
-                item.finishedAt = QDateTime::currentSecsSinceEpoch();
-                significantChange = true;
+            if (mappedStatus == QStringLiteral("completed")) {
+                if (item.finishedAt == 0) {
+                    item.finishedAt = QDateTime::currentSecsSinceEpoch();
+                    significantChange = true;
+                }
+                const QString prevDir = item.dir;
+                finalizeCompletedItem(item);
+                if (item.dir != prevDir) {
+                    significantChange = true;
+                }
             }
         });
 
@@ -1037,13 +1066,75 @@ void Aria2Manager::reconcileSessionAfterStartup(const QSet<QString> &seenGids)
 
         PendingAddRequest req;
         req.itemId = item.id;
-        req.url = item.url;
-        req.dir = item.dir.isEmpty() ? m_model->defaultDownloadDir() : item.dir;
+        req.url = !item.finalUrl.isEmpty() ? item.finalUrl : item.url;
+        req.dir = item.dir.isEmpty() ? stagingDirFor(m_model->defaultDownloadDir()) : item.dir;
+        QDir().mkpath(req.dir);
         req.filename = sanitizeFilename(item.filename);
         req.referrer = item.referrer;
         req.userAgent = item.userAgent;
         req.startPaused = (item.status == QStringLiteral("paused"));
         sendAddUriRequest(req);
+    }
+}
+
+QString Aria2Manager::stagingDirFor(const QString &targetDir)
+{
+    const QString clean = QDir::cleanPath(targetDir);
+    if (QFileInfo(clean).fileName() == QStringLiteral(".kdownloadmanager")) {
+        return clean;
+    }
+    return QDir(clean).filePath(QStringLiteral(".kdownloadmanager"));
+}
+
+void Aria2Manager::finalizeCompletedItem(DownloadItem &item)
+{
+    if (QFileInfo(item.dir).fileName() != QStringLiteral(".kdownloadmanager")) {
+        return;
+    }
+
+    const QString stagingDir = item.dir;
+    const QString targetDir = QFileInfo(stagingDir).path();
+    const QString srcPath = item.filePath();
+    if (srcPath.isEmpty() || !QFileInfo::exists(srcPath)) {
+        return;
+    }
+
+    QDir().mkpath(targetDir);
+
+    const QFileInfo srcInfo(srcPath);
+    const QString baseName = srcInfo.completeBaseName();
+    const QString suffix = srcInfo.suffix();
+    QString destName = srcInfo.fileName();
+    QString destPath = QDir(targetDir).filePath(destName);
+
+    int counter = 1;
+    while (QFileInfo::exists(destPath)) {
+        destName = suffix.isEmpty()
+            ? QStringLiteral("%1 (%2)").arg(baseName).arg(counter)
+            : QStringLiteral("%1 (%2).%3").arg(baseName).arg(counter).arg(suffix);
+        destPath = QDir(targetDir).filePath(destName);
+        ++counter;
+    }
+
+    if (QFile::rename(srcPath, destPath)) {
+        QFile::remove(srcPath + QStringLiteral(".aria2"));
+        item.dir = targetDir;
+        item.filename = destName;
+        QDir().rmdir(stagingDir);
+    }
+}
+
+void Aria2Manager::cleanupPartialFiles(const QString &dir, const QString &filename)
+{
+    if (dir.isEmpty() || filename.isEmpty()) {
+        return;
+    }
+    const QString path = QDir(dir).filePath(filename);
+    QFile::remove(path);
+    QFile::remove(path + QStringLiteral(".aria2"));
+
+    if (QFileInfo(dir).fileName() == QStringLiteral(".kdownloadmanager")) {
+        QDir().rmdir(dir);
     }
 }
 

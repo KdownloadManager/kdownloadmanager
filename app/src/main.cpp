@@ -74,6 +74,7 @@ int main(int argc, char *argv[])
     aboutData.setOrganizationDomain(QByteArrayLiteral("kdownloadmanager.github.io"));
     aboutData.setDesktopFileName(QStringLiteral("io.github.kdownloadmanager.KDownloadManager"));
     KAboutData::setApplicationData(aboutData);
+    QGuiApplication::setDesktopFileName(QStringLiteral("io.github.kdownloadmanager.KDownloadManager"));
 
     QCommandLineParser parser;
     aboutData.setupCommandLine(&parser);
@@ -85,7 +86,9 @@ int main(int argc, char *argv[])
     aboutData.processCommandLine(&parser);
     const bool startInBackground = parser.isSet(backgroundOption);
 
-    QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("folder-download")));
+    QApplication::setWindowIcon(QIcon::fromTheme(
+        QStringLiteral("io.github.kdownloadmanager.KDownloadManager"),
+        QIcon::fromTheme(QStringLiteral("folder-download"))));
 
     QObject dbusObject;
     new KDownloadManager::DbusAdaptor(&dbusObject);
@@ -134,7 +137,9 @@ int main(int argc, char *argv[])
     }
 
     auto *window = qobject_cast<QWindow *>(engine.rootObjects().constFirst());
-    KDownloadManager::TrayIcon::instance()->initialize(window);
+    auto *tray = KDownloadManager::TrayIcon::instance();
+    tray->initialize(window);
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, tray, &KDownloadManager::TrayIcon::shutdown);
     aria2->setWindowVisible(!settings->startMinimized() && !startInBackground);
 
     return app.exec();

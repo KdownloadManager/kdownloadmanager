@@ -12,7 +12,7 @@
                 }
             ],
             "className": "Aria2Manager",
-            "lineNumber": 23,
+            "lineNumber": 24,
             "methods": [
                 {
                     "access": "public",
@@ -22,8 +22,8 @@
                             "type": "bool"
                         }
                     ],
-                    "index": 11,
-                    "lineNumber": 44,
+                    "index": 12,
+                    "lineNumber": 45,
                     "name": "setWindowVisible",
                     "returnType": "void"
                 },
@@ -43,8 +43,8 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 12,
-                    "lineNumber": 45,
+                    "index": 13,
+                    "lineNumber": 46,
                     "name": "addDownloads",
                     "returnType": "void"
                 },
@@ -60,23 +60,10 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 13,
-                    "isCloned": true,
-                    "lineNumber": 45,
-                    "name": "addDownloads",
-                    "returnType": "void"
-                },
-                {
-                    "access": "public",
-                    "arguments": [
-                        {
-                            "name": "id",
-                            "type": "qint64"
-                        }
-                    ],
                     "index": 14,
-                    "lineNumber": 56,
-                    "name": "pauseDownload",
+                    "isCloned": true,
+                    "lineNumber": 46,
+                    "name": "addDownloads",
                     "returnType": "void"
                 },
                 {
@@ -89,7 +76,7 @@
                     ],
                     "index": 15,
                     "lineNumber": 57,
-                    "name": "resumeDownload",
+                    "name": "pauseDownload",
                     "returnType": "void"
                 },
                 {
@@ -102,7 +89,7 @@
                     ],
                     "index": 16,
                     "lineNumber": 58,
-                    "name": "cancelDownload",
+                    "name": "resumeDownload",
                     "returnType": "void"
                 },
                 {
@@ -115,7 +102,7 @@
                     ],
                     "index": 17,
                     "lineNumber": 59,
-                    "name": "retryDownload",
+                    "name": "cancelDownload",
                     "returnType": "void"
                 },
                 {
@@ -128,7 +115,7 @@
                     ],
                     "index": 18,
                     "lineNumber": 60,
-                    "name": "removeFromList",
+                    "name": "retryDownload",
                     "returnType": "void"
                 },
                 {
@@ -141,35 +128,7 @@
                     ],
                     "index": 19,
                     "lineNumber": 61,
-                    "name": "deleteFileFromDisk",
-                    "returnType": "void"
-                },
-                {
-                    "access": "public",
-                    "index": 20,
-                    "lineNumber": 63,
-                    "name": "pauseAll",
-                    "returnType": "void"
-                },
-                {
-                    "access": "public",
-                    "index": 21,
-                    "lineNumber": 64,
-                    "name": "resumeAll",
-                    "returnType": "void"
-                },
-                {
-                    "access": "public",
-                    "index": 22,
-                    "lineNumber": 65,
-                    "name": "pauseAllAndQuit",
-                    "returnType": "void"
-                },
-                {
-                    "access": "public",
-                    "index": 23,
-                    "lineNumber": 66,
-                    "name": "clearCompleted",
+                    "name": "removeFromList",
                     "returnType": "void"
                 },
                 {
@@ -180,9 +139,37 @@
                             "type": "qint64"
                         }
                     ],
+                    "index": 20,
+                    "lineNumber": 62,
+                    "name": "deleteFileFromDisk",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 21,
+                    "lineNumber": 64,
+                    "name": "pauseAll",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 22,
+                    "lineNumber": 65,
+                    "name": "resumeAll",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 23,
+                    "lineNumber": 66,
+                    "name": "pauseAllAndQuit",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
                     "index": 24,
-                    "lineNumber": 68,
-                    "name": "openFile",
+                    "lineNumber": 67,
+                    "name": "clearCompleted",
                     "returnType": "void"
                 },
                 {
@@ -195,7 +182,7 @@
                     ],
                     "index": 25,
                     "lineNumber": 69,
-                    "name": "showInFolder",
+                    "name": "openFile",
                     "returnType": "void"
                 },
                 {
@@ -208,6 +195,19 @@
                     ],
                     "index": 26,
                     "lineNumber": 70,
+                    "name": "showInFolder",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "id",
+                            "type": "qint64"
+                        }
+                    ],
+                    "index": 27,
+                    "lineNumber": 71,
                     "name": "copyUrl",
                     "returnType": "void"
                 }
@@ -219,7 +219,7 @@
                     "designable": true,
                     "final": false,
                     "index": 0,
-                    "lineNumber": 29,
+                    "lineNumber": 30,
                     "name": "rpcConnected",
                     "notify": "rpcConnectedChanged",
                     "override": false,
@@ -236,7 +236,7 @@
                     "designable": true,
                     "final": false,
                     "index": 1,
-                    "lineNumber": 30,
+                    "lineNumber": 31,
                     "name": "aria2Error",
                     "notify": "aria2ErrorChanged",
                     "override": false,
@@ -254,14 +254,14 @@
                 {
                     "access": "public",
                     "index": 0,
-                    "lineNumber": 75,
+                    "lineNumber": 76,
                     "name": "rpcConnectedChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 1,
-                    "lineNumber": 76,
+                    "lineNumber": 77,
                     "name": "aria2ErrorChanged",
                     "returnType": "void"
                 },
@@ -274,8 +274,8 @@
                         }
                     ],
                     "index": 2,
-                    "lineNumber": 77,
-                    "name": "downloadCompleted",
+                    "lineNumber": 78,
+                    "name": "downloadStarted",
                     "returnType": "void"
                 },
                 {
@@ -287,7 +287,20 @@
                         }
                     ],
                     "index": 3,
-                    "lineNumber": 78,
+                    "lineNumber": 79,
+                    "name": "downloadCompleted",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "id",
+                            "type": "qint64"
+                        }
+                    ],
+                    "index": 4,
+                    "lineNumber": 80,
                     "name": "downloadFailed",
                     "returnType": "void"
                 }
@@ -295,15 +308,15 @@
             "slots": [
                 {
                     "access": "private",
-                    "index": 4,
-                    "lineNumber": 81,
+                    "index": 5,
+                    "lineNumber": 83,
                     "name": "onSocketConnected",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
-                    "index": 5,
-                    "lineNumber": 82,
+                    "index": 6,
+                    "lineNumber": 84,
                     "name": "onSocketDisconnected",
                     "returnType": "void"
                 },
@@ -315,8 +328,8 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 6,
-                    "lineNumber": 83,
+                    "index": 7,
+                    "lineNumber": 85,
                     "name": "onSocketTextMessageReceived",
                     "returnType": "void"
                 },
@@ -328,8 +341,8 @@
                             "type": "QAbstractSocket::SocketError"
                         }
                     ],
-                    "index": 7,
-                    "lineNumber": 84,
+                    "index": 8,
+                    "lineNumber": 86,
                     "name": "onSocketError",
                     "returnType": "void"
                 },
@@ -341,8 +354,8 @@
                             "type": "QProcess::ProcessError"
                         }
                     ],
-                    "index": 8,
-                    "lineNumber": 85,
+                    "index": 9,
+                    "lineNumber": 87,
                     "name": "onProcessError",
                     "returnType": "void"
                 },
@@ -358,15 +371,15 @@
                             "type": "QProcess::ExitStatus"
                         }
                     ],
-                    "index": 9,
-                    "lineNumber": 86,
+                    "index": 10,
+                    "lineNumber": 88,
                     "name": "onProcessFinished",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
-                    "index": 10,
-                    "lineNumber": 87,
+                    "index": 11,
+                    "lineNumber": 89,
                     "name": "pollStatus",
                     "returnType": "void"
                 }

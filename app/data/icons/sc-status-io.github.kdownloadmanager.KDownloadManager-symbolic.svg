@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" width="22" height="22">
+  <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color:#232629; }</style>
+  <g class="ColorScheme-Text" transform="translate(11 11) scale(0.0307) translate(-475 -440)" fill="none" style="stroke:currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="350" y1="200" x2="350" y2="710" stroke-width="104"/>
+    <polyline points="230,590 350,710 470,590" stroke-width="104"/>
+    <line x1="410" y1="400" x2="720" y2="170" stroke-width="104"/>
+    <line x1="410" y1="400" x2="725" y2="625" stroke-width="104"/>
+  </g>
+</svg>

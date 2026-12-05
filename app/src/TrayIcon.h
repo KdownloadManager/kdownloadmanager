@@ -30,6 +30,7 @@ public:
     void setStartHidden(bool hidden);
 
     void initialize(QWindow *window);
+    void shutdown();
     void showWindow(const QString &xdgActivationToken = QString());
     void hideWindow();
     void toggleWindow(const QString &xdgActivationToken = QString());

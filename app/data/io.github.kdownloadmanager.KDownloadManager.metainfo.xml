@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 KDownloadManager Contributors
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<component type="desktop-application">
+  <id>io.github.kdownloadmanager.KDownloadManager</id>
+  <name>KDownloadManager</name>
+  <summary>Native download manager for KDE Plasma</summary>
+  <summary xml:lang="es">Gestor de descargas nativo para KDE Plasma</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>
+      KDownloadManager is a native download manager for KDE Plasma powered by aria2c, featuring pause/resume support, SQLite download history, system tray integration, Plasma notifications, and a Manifest V3 browser extension for Firefox and Chromium.
+    </p>
+    <p xml:lang="es">
+      KDownloadManager es un gestor de descargas nativo para KDE Plasma impulsado por aria2c, con soporte para pausar y reanudar descargas, historial persistente en SQLite, bandeja del sistema, notificaciones nativas de Plasma y extensión para Firefox y Chromium.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.kdownloadmanager.KDownloadManager.desktop</launchable>
+  <icon type="stock">io.github.kdownloadmanager.KDownloadManager</icon>
+  <url type="homepage">https://github.com/kdownloadmanager/kdownloadmanager</url>
+  <url type="bugtracker">https://github.com/kdownloadmanager/kdownloadmanager/issues</url>
+  <developer id="io.github.kdownloadmanager">
+    <name>KDownloadManager Contributors</name>
+  </developer>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+    <category>Qt</category>
+    <category>KDE</category>
+  </categories>
+  <provides>
+    <binary>kdownloadmanager</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-05">
+      <description>
+        <p>Initial release with aria2 RPC backend, Kirigami UI, system tray, notifications, KConfigXT settings, and browser Native Messaging integration.</p>
+      </description>
+    </release>
+  </releases>
+</component>

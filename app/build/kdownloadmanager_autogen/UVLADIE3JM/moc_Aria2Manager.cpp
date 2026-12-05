@@ -46,8 +46,9 @@ template <> constexpr inline auto KDownloadManager::Aria2Manager::qt_create_meta
         "rpcConnectedChanged",
         "",
         "aria2ErrorChanged",
-        "downloadCompleted",
+        "downloadStarted",
         "id",
+        "downloadCompleted",
         "downloadFailed",
         "onSocketConnected",
         "onSocketDisconnected",
@@ -91,98 +92,102 @@ template <> constexpr inline auto KDownloadManager::Aria2Manager::qt_create_meta
         QtMocHelpers::SignalData<void()>(5, 6, QMC::AccessPublic, QMetaType::Void),
         // Signal 'aria2ErrorChanged'
         QtMocHelpers::SignalData<void()>(7, 6, QMC::AccessPublic, QMetaType::Void),
-        // Signal 'downloadCompleted'
+        // Signal 'downloadStarted'
         QtMocHelpers::SignalData<void(qint64)>(8, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Signal 'downloadFailed'
+        // Signal 'downloadCompleted'
         QtMocHelpers::SignalData<void(qint64)>(10, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Slot 'onSocketConnected'
-        QtMocHelpers::SlotData<void()>(11, 6, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onSocketDisconnected'
-        QtMocHelpers::SlotData<void()>(12, 6, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onSocketTextMessageReceived'
-        QtMocHelpers::SlotData<void(const QString &)>(13, 6, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::QString, 14 },
-        }}),
-        // Slot 'onSocketError'
-        QtMocHelpers::SlotData<void(QAbstractSocket::SocketError)>(15, 6, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 16, 17 },
-        }}),
-        // Slot 'onProcessError'
-        QtMocHelpers::SlotData<void(QProcess::ProcessError)>(18, 6, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 19, 17 },
-        }}),
-        // Slot 'onProcessFinished'
-        QtMocHelpers::SlotData<void(int, QProcess::ExitStatus)>(20, 6, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Int, 21 }, { 0x80000000 | 22, 23 },
-        }}),
-        // Slot 'pollStatus'
-        QtMocHelpers::SlotData<void()>(24, 6, QMC::AccessPrivate, QMetaType::Void),
-        // Method 'setWindowVisible'
-        QtMocHelpers::MethodData<void(bool)>(25, 6, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 26 },
-        }}),
-        // Method 'addDownloads'
-        QtMocHelpers::MethodData<void(const QStringList &, const QString &, const QString &)>(27, 6, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QStringList, 28 }, { QMetaType::QString, 29 }, { QMetaType::QString, 30 },
-        }}),
-        // Method 'addDownloads'
-        QtMocHelpers::MethodData<void(const QStringList &, const QString &)>(27, 6, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
-            { QMetaType::QStringList, 28 }, { QMetaType::QString, 29 },
-        }}),
-        // Method 'pauseDownload'
-        QtMocHelpers::MethodData<void(qint64)>(31, 6, QMC::AccessPublic, QMetaType::Void, {{
+        // Signal 'downloadFailed'
+        QtMocHelpers::SignalData<void(qint64)>(11, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Method 'resumeDownload'
+        // Slot 'onSocketConnected'
+        QtMocHelpers::SlotData<void()>(12, 6, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onSocketDisconnected'
+        QtMocHelpers::SlotData<void()>(13, 6, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onSocketTextMessageReceived'
+        QtMocHelpers::SlotData<void(const QString &)>(14, 6, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 15 },
+        }}),
+        // Slot 'onSocketError'
+        QtMocHelpers::SlotData<void(QAbstractSocket::SocketError)>(16, 6, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 17, 18 },
+        }}),
+        // Slot 'onProcessError'
+        QtMocHelpers::SlotData<void(QProcess::ProcessError)>(19, 6, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 20, 18 },
+        }}),
+        // Slot 'onProcessFinished'
+        QtMocHelpers::SlotData<void(int, QProcess::ExitStatus)>(21, 6, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 22 }, { 0x80000000 | 23, 24 },
+        }}),
+        // Slot 'pollStatus'
+        QtMocHelpers::SlotData<void()>(25, 6, QMC::AccessPrivate, QMetaType::Void),
+        // Method 'setWindowVisible'
+        QtMocHelpers::MethodData<void(bool)>(26, 6, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 27 },
+        }}),
+        // Method 'addDownloads'
+        QtMocHelpers::MethodData<void(const QStringList &, const QString &, const QString &)>(28, 6, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QStringList, 29 }, { QMetaType::QString, 30 }, { QMetaType::QString, 31 },
+        }}),
+        // Method 'addDownloads'
+        QtMocHelpers::MethodData<void(const QStringList &, const QString &)>(28, 6, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
+            { QMetaType::QStringList, 29 }, { QMetaType::QString, 30 },
+        }}),
+        // Method 'pauseDownload'
         QtMocHelpers::MethodData<void(qint64)>(32, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Method 'cancelDownload'
+        // Method 'resumeDownload'
         QtMocHelpers::MethodData<void(qint64)>(33, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Method 'retryDownload'
+        // Method 'cancelDownload'
         QtMocHelpers::MethodData<void(qint64)>(34, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Method 'removeFromList'
+        // Method 'retryDownload'
         QtMocHelpers::MethodData<void(qint64)>(35, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Method 'deleteFileFromDisk'
+        // Method 'removeFromList'
         QtMocHelpers::MethodData<void(qint64)>(36, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Method 'pauseAll'
-        QtMocHelpers::MethodData<void()>(37, 6, QMC::AccessPublic, QMetaType::Void),
-        // Method 'resumeAll'
-        QtMocHelpers::MethodData<void()>(38, 6, QMC::AccessPublic, QMetaType::Void),
-        // Method 'pauseAllAndQuit'
-        QtMocHelpers::MethodData<void()>(39, 6, QMC::AccessPublic, QMetaType::Void),
-        // Method 'clearCompleted'
-        QtMocHelpers::MethodData<void()>(40, 6, QMC::AccessPublic, QMetaType::Void),
-        // Method 'openFile'
-        QtMocHelpers::MethodData<void(qint64)>(41, 6, QMC::AccessPublic, QMetaType::Void, {{
+        // Method 'deleteFileFromDisk'
+        QtMocHelpers::MethodData<void(qint64)>(37, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Method 'showInFolder'
+        // Method 'pauseAll'
+        QtMocHelpers::MethodData<void()>(38, 6, QMC::AccessPublic, QMetaType::Void),
+        // Method 'resumeAll'
+        QtMocHelpers::MethodData<void()>(39, 6, QMC::AccessPublic, QMetaType::Void),
+        // Method 'pauseAllAndQuit'
+        QtMocHelpers::MethodData<void()>(40, 6, QMC::AccessPublic, QMetaType::Void),
+        // Method 'clearCompleted'
+        QtMocHelpers::MethodData<void()>(41, 6, QMC::AccessPublic, QMetaType::Void),
+        // Method 'openFile'
         QtMocHelpers::MethodData<void(qint64)>(42, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
-        // Method 'copyUrl'
+        // Method 'showInFolder'
         QtMocHelpers::MethodData<void(qint64)>(43, 6, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::LongLong, 9 },
+        }}),
+        // Method 'copyUrl'
+        QtMocHelpers::MethodData<void(qint64)>(44, 6, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 9 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'rpcConnected'
-        QtMocHelpers::PropertyData<bool>(44, QMetaType::Bool, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<bool>(45, QMetaType::Bool, QMC::DefaultPropertyFlags, 0),
         // property 'aria2Error'
-        QtMocHelpers::PropertyData<QString>(45, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(46, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -211,38 +216,39 @@ void KDownloadManager::Aria2Manager::qt_static_metacall(QObject *_o, QMetaObject
         switch (_id) {
         case 0: _t->rpcConnectedChanged(); break;
         case 1: _t->aria2ErrorChanged(); break;
-        case 2: _t->downloadCompleted((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 3: _t->downloadFailed((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 4: _t->onSocketConnected(); break;
-        case 5: _t->onSocketDisconnected(); break;
-        case 6: _t->onSocketTextMessageReceived((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 7: _t->onSocketError((*reinterpret_cast<std::add_pointer_t<QAbstractSocket::SocketError>>(_a[1]))); break;
-        case 8: _t->onProcessError((*reinterpret_cast<std::add_pointer_t<QProcess::ProcessError>>(_a[1]))); break;
-        case 9: _t->onProcessFinished((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QProcess::ExitStatus>>(_a[2]))); break;
-        case 10: _t->pollStatus(); break;
-        case 11: _t->setWindowVisible((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 12: _t->addDownloads((*reinterpret_cast<std::add_pointer_t<QStringList>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3]))); break;
-        case 13: _t->addDownloads((*reinterpret_cast<std::add_pointer_t<QStringList>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 14: _t->pauseDownload((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 15: _t->resumeDownload((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 16: _t->cancelDownload((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 17: _t->retryDownload((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 18: _t->removeFromList((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 19: _t->deleteFileFromDisk((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 20: _t->pauseAll(); break;
-        case 21: _t->resumeAll(); break;
-        case 22: _t->pauseAllAndQuit(); break;
-        case 23: _t->clearCompleted(); break;
-        case 24: _t->openFile((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 25: _t->showInFolder((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
-        case 26: _t->copyUrl((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 2: _t->downloadStarted((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 3: _t->downloadCompleted((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 4: _t->downloadFailed((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 5: _t->onSocketConnected(); break;
+        case 6: _t->onSocketDisconnected(); break;
+        case 7: _t->onSocketTextMessageReceived((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 8: _t->onSocketError((*reinterpret_cast<std::add_pointer_t<QAbstractSocket::SocketError>>(_a[1]))); break;
+        case 9: _t->onProcessError((*reinterpret_cast<std::add_pointer_t<QProcess::ProcessError>>(_a[1]))); break;
+        case 10: _t->onProcessFinished((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QProcess::ExitStatus>>(_a[2]))); break;
+        case 11: _t->pollStatus(); break;
+        case 12: _t->setWindowVisible((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 13: _t->addDownloads((*reinterpret_cast<std::add_pointer_t<QStringList>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3]))); break;
+        case 14: _t->addDownloads((*reinterpret_cast<std::add_pointer_t<QStringList>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 15: _t->pauseDownload((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 16: _t->resumeDownload((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 17: _t->cancelDownload((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 18: _t->retryDownload((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 19: _t->removeFromList((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 20: _t->deleteFileFromDisk((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 21: _t->pauseAll(); break;
+        case 22: _t->resumeAll(); break;
+        case 23: _t->pauseAllAndQuit(); break;
+        case 24: _t->clearCompleted(); break;
+        case 25: _t->openFile((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 26: _t->showInFolder((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
+        case 27: _t->copyUrl((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1]))); break;
         default: ;
         }
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
         switch (_id) {
         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
-        case 7:
+        case 8:
             switch (*reinterpret_cast<int*>(_a[1])) {
             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
             case 0:
@@ -256,9 +262,11 @@ void KDownloadManager::Aria2Manager::qt_static_metacall(QObject *_o, QMetaObject
             return;
         if (QtMocHelpers::indexOfMethod<void (Aria2Manager::*)()>(_a, &Aria2Manager::aria2ErrorChanged, 1))
             return;
-        if (QtMocHelpers::indexOfMethod<void (Aria2Manager::*)(qint64 )>(_a, &Aria2Manager::downloadCompleted, 2))
+        if (QtMocHelpers::indexOfMethod<void (Aria2Manager::*)(qint64 )>(_a, &Aria2Manager::downloadStarted, 2))
             return;
-        if (QtMocHelpers::indexOfMethod<void (Aria2Manager::*)(qint64 )>(_a, &Aria2Manager::downloadFailed, 3))
+        if (QtMocHelpers::indexOfMethod<void (Aria2Manager::*)(qint64 )>(_a, &Aria2Manager::downloadCompleted, 3))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (Aria2Manager::*)(qint64 )>(_a, &Aria2Manager::downloadFailed, 4))
             return;
     }
     if (_c == QMetaObject::ReadProperty) {
@@ -290,14 +298,14 @@ int KDownloadManager::Aria2Manager::qt_metacall(QMetaObject::Call _c, int _id, v
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 27)
+        if (_id < 28)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 27;
+        _id -= 28;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 27)
+        if (_id < 28)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 27;
+        _id -= 28;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
@@ -321,14 +329,20 @@ void KDownloadManager::Aria2Manager::aria2ErrorChanged()
 }
 
 // SIGNAL 2
-void KDownloadManager::Aria2Manager::downloadCompleted(qint64 _t1)
+void KDownloadManager::Aria2Manager::downloadStarted(qint64 _t1)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1);
 }
 
 // SIGNAL 3
-void KDownloadManager::Aria2Manager::downloadFailed(qint64 _t1)
+void KDownloadManager::Aria2Manager::downloadCompleted(qint64 _t1)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1);
+}
+
+// SIGNAL 4
+void KDownloadManager::Aria2Manager::downloadFailed(qint64 _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 4, nullptr, _t1);
 }
 QT_WARNING_POP

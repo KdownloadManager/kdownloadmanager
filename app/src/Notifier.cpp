@@ -4,6 +4,7 @@
 #include "Notifier.h"
 #include "Aria2Manager.h"
 #include "DownloadModel.h"
+#include "TrayIcon.h"
 #include "kdownloadmanager.h"
 
 #include <KLocalizedString>
@@ -23,31 +24,71 @@ Notifier::Notifier(QObject *parent)
     ensureNotifyRcAvailable();
 
     Aria2Manager *aria2 = Aria2Manager::instance();
+    connect(aria2, &Aria2Manager::downloadStarted, this, &Notifier::onDownloadStarted);
     connect(aria2, &Aria2Manager::downloadCompleted, this, &Notifier::onDownloadCompleted);
     connect(aria2, &Aria2Manager::downloadFailed, this, &Notifier::onDownloadFailed);
 }
 
 void Notifier::ensureNotifyRcAvailable()
 {
+    const QString targetDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + QStringLiteral("/knotifications6");
+    const QString targetFile = targetDir + QStringLiteral("/kdownloadmanager.notifyrc");
+
     const QString existing = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
                                                     QStringLiteral("knotifications6/kdownloadmanager.notifyrc"));
-    if (!existing.isEmpty()) {
+    if (!existing.isEmpty() && existing != targetFile) {
         return;
     }
 
-    const QString targetDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
-        + QStringLiteral("/knotifications6");
+    if (QFile::exists(targetFile)) {
+        QFile file(targetFile);
+        if (file.open(QIODevice::ReadOnly)) {
+            const QByteArray current = file.readAll();
+            if (current.contains("[Event/downloadStarted]")
+                && current.contains("IconName=io.github.kdownloadmanager.KDownloadManager")) {
+                return;
+            }
+        }
+        QFile::remove(targetFile);
+    }
+
     if (!QDir().mkpath(targetDir)) {
         return;
     }
 
-    const QString targetFile = targetDir + QStringLiteral("/kdownloadmanager.notifyrc");
     if (QFile::copy(QStringLiteral(":/kdownloadmanager/kdownloadmanager.notifyrc"), targetFile)) {
         QFile::setPermissions(targetFile,
                               QFileDevice::ReadOwner | QFileDevice::WriteOwner
                                   | QFileDevice::ReadGroup | QFileDevice::ReadOther);
         KNotifyConfig::reparseSingleConfiguration(QStringLiteral("kdownloadmanager"));
     }
+}
+
+void Notifier::onDownloadStarted(qint64 id)
+{
+    const auto itemOpt = DownloadModel::instance()->findById(id);
+    if (!itemOpt) {
+        return;
+    }
+
+    auto *notification = new KNotification(QStringLiteral("downloadStarted"), KNotification::CloseOnTimeout, this);
+    notification->setComponentName(QStringLiteral("kdownloadmanager"));
+    notification->setTitle(i18n("Descarga iniciada"));
+    notification->setText(itemOpt->filename);
+    notification->setIconName(QStringLiteral("io.github.kdownloadmanager.KDownloadManager"));
+
+    auto *defaultAction = notification->addDefaultAction(i18n("Mostrar"));
+    connect(defaultAction, &KNotificationAction::activated, this, [notification]() {
+        TrayIcon::instance()->showWindow(notification->xdgActivationToken());
+    });
+
+    auto *showAction = notification->addAction(i18n("Mostrar"));
+    connect(showAction, &KNotificationAction::activated, this, [notification]() {
+        TrayIcon::instance()->showWindow(notification->xdgActivationToken());
+    });
+
+    notification->sendEvent();
 }
 
 void Notifier::onDownloadCompleted(qint64 id)
@@ -65,7 +106,7 @@ void Notifier::onDownloadCompleted(qint64 id)
     notification->setComponentName(QStringLiteral("kdownloadmanager"));
     notification->setTitle(i18n("Descarga completada"));
     notification->setText(itemOpt->filename);
-    notification->setIconName(QStringLiteral("folder-download"));
+    notification->setIconName(QStringLiteral("io.github.kdownloadmanager.KDownloadManager"));
 
     auto *defaultAction = notification->addDefaultAction(i18n("Abrir"));
     connect(defaultAction, &KNotificationAction::activated, this, [id]() {

@@ -6,5 +6,8 @@ if("${CONFIG}" STREQUAL "" OR "${CONFIG}" STREQUAL "")
   "CMakeFiles/kdownloadmanager_autogen.dir/AutogenUsed.txt"
   "CMakeFiles/kdownloadmanager_autogen.dir/ParseCache.txt"
   "kdownloadmanager_autogen"
+  "tests/CMakeFiles/tst_kdownloadmanager_autogen.dir/AutogenUsed.txt"
+  "tests/CMakeFiles/tst_kdownloadmanager_autogen.dir/ParseCache.txt"
+  "tests/tst_kdownloadmanager_autogen"
   )
 endif()

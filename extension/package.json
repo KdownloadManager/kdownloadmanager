@@ -1,0 +1,17 @@
+{
+  "name": "kdownloadmanager-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Manifest V3 WebExtension for KDownloadManager (Firefox and Chromium)",
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "build:firefox": "node esbuild.config.mjs --target=firefox",
+    "build:chromium": "node esbuild.config.mjs --target=chromium",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
