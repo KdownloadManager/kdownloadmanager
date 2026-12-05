@@ -47,8 +47,6 @@ public:
     };
     Q_ENUM(Roles)
 
-    explicit DownloadModel(QObject *parent = nullptr);
-
     static DownloadModel *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
     static DownloadModel *instance();
 
@@ -65,6 +63,8 @@ public:
     qint64 totalSpeed() const;
 
     qint64 nextId();
+    void setInitialItems(const QVector<DownloadItem> &items);
+    QVector<DownloadItem> allItems() const;
     void addOrUpdateItem(const DownloadItem &item);
     bool updateById(qint64 id, const std::function<void(DownloadItem &)> &updater);
     bool updateByGid(const QString &gid, const std::function<void(DownloadItem &)> &updater);
@@ -84,6 +84,7 @@ Q_SIGNALS:
     void countsChanged();
 
 private:
+    explicit DownloadModel(QObject *parent = nullptr);
     void recalculateCounts();
 
     QVector<DownloadItem> m_items;

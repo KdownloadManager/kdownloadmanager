@@ -1,0 +1,46 @@
+{
+    "classes": [
+        {
+            "className": "Notifier",
+            "lineNumber": 11,
+            "object": true,
+            "qualifiedClassName": "KDownloadManager::Notifier",
+            "slots": [
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "id",
+                            "type": "qint64"
+                        }
+                    ],
+                    "index": 0,
+                    "lineNumber": 19,
+                    "name": "onDownloadCompleted",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "id",
+                            "type": "qint64"
+                        }
+                    ],
+                    "index": 1,
+                    "lineNumber": 20,
+                    "name": "onDownloadFailed",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "Notifier.h",
+    "outputRevision": 69
+}

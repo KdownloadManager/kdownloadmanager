@@ -1,0 +1,52 @@
+// SPDX-FileCopyrightText: 2026 KDownloadManager Contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#pragma once
+
+#include <QObject>
+#include <QQmlEngine>
+
+class KStatusNotifierItem;
+class QAction;
+class QMenu;
+class QWindow;
+
+namespace KDownloadManager
+{
+
+class TrayIcon : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
+
+public:
+    static TrayIcon *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+    static TrayIcon *instance();
+
+    void initialize(QWindow *window);
+    void showWindow(const QString &xdgActivationToken = QString());
+    void hideWindow();
+    void toggleWindow(const QString &xdgActivationToken = QString());
+
+    Q_INVOKABLE void requestQuit();
+
+Q_SIGNALS:
+    void quitConfirmationRequested();
+
+private:
+    explicit TrayIcon(QObject *parent = nullptr);
+    ~TrayIcon() override;
+
+    void updateTrayState();
+
+    QWindow *m_window = nullptr;
+    KStatusNotifierItem *m_sni = nullptr;
+    QMenu *m_menu = nullptr;
+    QAction *m_toggleAction = nullptr;
+    QAction *m_pauseAllAction = nullptr;
+    QAction *m_resumeAllAction = nullptr;
+    QAction *m_quitAction = nullptr;
+};
+
+} // namespace KDownloadManager

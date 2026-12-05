@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 import QtQuick.Window
 import org.kde.ki18n
 import org.kde.kirigami as Kirigami
@@ -15,11 +17,13 @@ Kirigami.ApplicationWindow {
     height: 640
     minimumWidth: Kirigami.Units.gridUnit * 24
     minimumHeight: Kirigami.Units.gridUnit * 20
+    visible: !Settings.startMinimized
 
     title: KI18n.i18n("KDownloadManager")
 
     property string currentFilter: "all"
     property string currentFilterTitle: KI18n.i18n("Todas")
+    property string activeLayerName: ""
 
     function updateAria2PollingRate() {
         const isVisible = root.visible
@@ -31,35 +35,79 @@ Kirigami.ApplicationWindow {
     onVisibleChanged: updateAria2PollingRate()
     onVisibilityChanged: updateAria2PollingRate()
 
+    onClosing: function(close) {
+        if (Settings.closeToTray) {
+            close.accepted = false
+            root.hide()
+            return
+        }
+        if (DownloadModel.activeCount > 0) {
+            close.accepted = false
+            TrayIcon.requestQuit()
+        }
+    }
+
     function selectFilter(filterId, filterTitle) {
         currentFilter = filterId
         currentFilterTitle = filterTitle
+        activeLayerName = ""
+        DownloadFilterModel.statusFilter = filterId
+        downloadsPage.resetSelection()
         while (pageStack.layers.depth > 1) {
             pageStack.layers.pop()
         }
     }
 
-    function openPageLayer(component) {
+    function openPageLayer(layerName, component) {
         if (pageStack.layers.depth > 1) {
+            if (activeLayerName === layerName) {
+                return
+            }
             pageStack.layers.pop()
         }
+        activeLayerName = layerName
         pageStack.layers.push(component)
+    }
+
+    function openSettings() {
+        openPageLayer("settings", settingsPageComponent)
+    }
+
+    Connections {
+        target: root.pageStack.layers
+        function onDepthChanged() {
+            if (root.pageStack.layers.depth <= 1) {
+                root.activeLayerName = ""
+            }
+        }
+    }
+
+    Connections {
+        target: TrayIcon
+        function onQuitConfirmationRequested() {
+            quitConfirmDialog.open()
+        }
     }
 
     Shortcut {
         sequences: [StandardKey.Quit]
-        onActivated: Qt.quit()
+        onActivated: TrayIcon.requestQuit()
+    }
+
+    Shortcut {
+        sequences: [StandardKey.Preferences, "Ctrl+,"]
+        onActivated: root.openSettings()
     }
 
     Shortcut {
         sequence: "Space"
-        enabled: !addDownloadDialog.opened
+        enabled: !addDownloadDialog.opened && !quitConfirmDialog.opened && !downloadsPage.searchHasFocus && root.pageStack.layers.depth === 1
         onActivated: downloadsPage.toggleSelectedPauseResume()
     }
 
     Shortcut {
         sequences: [StandardKey.Delete]
-        enabled: !addDownloadDialog.opened
+        enabled: !addDownloadDialog.opened && !quitConfirmDialog.opened && !downloadsPage.searchHasFocus && root.pageStack.layers.depth === 1
         onActivated: downloadsPage.removeOrCancelSelected()
     }
 
@@ -150,12 +198,16 @@ Kirigami.ApplicationWindow {
             Kirigami.Action {
                 text: KI18n.i18n("Configuración")
                 icon.name: "configure"
-                onTriggered: root.showPassiveNotification(KI18n.i18n("La página de configuración se implementará en una fase posterior"))
+                checkable: true
+                checked: root.pageStack.layers.depth > 1 && root.activeLayerName === "settings"
+                onTriggered: root.openSettings()
             },
             Kirigami.Action {
                 text: KI18n.i18n("Acerca de")
                 icon.name: "help-about"
-                onTriggered: root.openPageLayer(aboutPageComponent)
+                checkable: true
+                checked: root.pageStack.layers.depth > 1 && root.activeLayerName === "about"
+                onTriggered: root.openPageLayer("about", aboutPageComponent)
             }
         ]
     }
@@ -166,8 +218,56 @@ Kirigami.ApplicationWindow {
         onAddUrlRequested: addDownloadDialog.openWithUrls("")
     }
 
+    footer: QQC2.ToolBar {
+        position: QQC2.ToolBar.Footer
+
+        contentItem: RowLayout {
+            spacing: Kirigami.Units.smallSpacing
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.smallSpacing
+                Layout.rightMargin: Kirigami.Units.smallSpacing
+                text: KI18n.i18n("↓ %1 · %2 activas · %3 en cola",
+                                 Formatter.formatSpeed(DownloadModel.totalSpeed),
+                                 DownloadModel.activeCount,
+                                 DownloadModel.queuedCount)
+                font: Kirigami.Theme.smallFont
+                color: Kirigami.Theme.disabledTextColor
+                elide: Text.ElideRight
+            }
+        }
+    }
+
     AddDownloadDialog {
         id: addDownloadDialog
+    }
+
+    Kirigami.PromptDialog {
+        id: quitConfirmDialog
+        title: KI18n.i18n("Salir de KDownloadManager")
+        subtitle: KI18n.i18n("Hay descargas activas en este momento. ¿Quieres pausarlas y salir?")
+        dialogType: Kirigami.PromptDialog.Warning
+        customFooterActions: [
+            Kirigami.Action {
+                text: KI18n.i18n("Pausar y salir")
+                icon.name: "application-exit"
+                onTriggered: {
+                    quitConfirmDialog.close()
+                    Aria2Manager.pauseAllAndQuit()
+                }
+            },
+            Kirigami.Action {
+                text: KI18n.i18n("Cancelar")
+                icon.name: "dialog-cancel"
+                onTriggered: quitConfirmDialog.close()
+            }
+        ]
+    }
+
+    Component {
+        id: settingsPageComponent
+        SettingsPage {}
     }
 
     Component {

@@ -10,6 +10,8 @@
 -I
 /usr/lib64/qt6/qml
 --resource
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/.qt/rcc/kdownloadmanager_resources.qrc
+--resource
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/.qt/rcc/qmake_io_github_kdownloadmanager.qrc
 --resource
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/.qt/rcc/kdownloadmanager_raw_qml_0.qrc
@@ -17,3 +19,4 @@
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/DownloadsPage.qml
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/DownloadDelegate.qml
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/AddDownloadDialog.qml
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/SettingsPage.qml

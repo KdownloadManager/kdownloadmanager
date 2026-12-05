@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "Aria2Manager.h"
+#include "Database.h"
 #include "DownloadModel.h"
+#include "kdownloadmanager.h"
 
 #include <KIO/JobUiDelegateFactory>
 #include <KIO/OpenFileManagerWindowJob>
@@ -52,6 +54,10 @@ Aria2Manager::Aria2Manager(QObject *parent)
 
     connect(&m_process, &QProcess::errorOccurred, this, &Aria2Manager::onProcessError);
     connect(&m_process, &QProcess::finished, this, &Aria2Manager::onProcessFinished);
+
+    Settings *settings = Settings::self();
+    connect(settings, &Settings::maxConcurrentChanged, this, &Aria2Manager::applyGlobalOptions);
+    connect(settings, &Settings::speedLimitKiBpsChanged, this, &Aria2Manager::applyGlobalOptions);
 }
 
 Aria2Manager::~Aria2Manager()
@@ -92,6 +98,16 @@ void Aria2Manager::start()
 
     m_shuttingDown = false;
     m_reconnectAttempts = 0;
+    m_initialReconcilePending = true;
+    m_dbSyncTimer.start();
+
+    Database *db = Database::instance();
+    if (!db->open()) {
+        m_aria2Error = i18n("No se pudo abrir la base de datos de descargas");
+        Q_EMIT aria2ErrorChanged();
+    } else {
+        m_model->setInitialItems(db->loadDownloads());
+    }
 
     const QString dataDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
         + QStringLiteral("/kdownloadmanager");
@@ -126,7 +142,12 @@ void Aria2Manager::start()
 
     m_secret = generateSecret(32);
 
-    const QStringList args{
+    const Settings *settings = Settings::self();
+    const int maxConcurrent = qBound(1, settings->maxConcurrent(), 10);
+    const int connectionsPerServer = qBound(1, settings->connectionsPerServer(), 16);
+    const int speedLimitKiBps = qMax(0, settings->speedLimitKiBps());
+
+    QStringList args{
         QStringLiteral("--enable-rpc=true"),
         QStringLiteral("--rpc-listen-port=%1").arg(m_port),
         QStringLiteral("--rpc-secret=%1").arg(m_secret),
@@ -135,9 +156,9 @@ void Aria2Manager::start()
         QStringLiteral("--auto-file-renaming=true"),
         QStringLiteral("--allow-overwrite=false"),
         QStringLiteral("--split=8"),
-        QStringLiteral("--max-connection-per-server=8"),
+        QStringLiteral("--max-connection-per-server=%1").arg(connectionsPerServer),
         QStringLiteral("--min-split-size=1M"),
-        QStringLiteral("--max-concurrent-downloads=3"),
+        QStringLiteral("--max-concurrent-downloads=%1").arg(maxConcurrent),
         QStringLiteral("--file-allocation=none"),
         QStringLiteral("--save-session=%1").arg(m_sessionFile),
         QStringLiteral("--input-file=%1").arg(m_sessionFile),
@@ -145,6 +166,9 @@ void Aria2Manager::start()
         QStringLiteral("--stop-with-process=%1").arg(QCoreApplication::applicationPid()),
         QStringLiteral("--console-log-level=warn"),
     };
+    if (speedLimitKiBps > 0) {
+        args.append(QStringLiteral("--max-overall-download-limit=%1K").arg(speedLimitKiBps));
+    }
 
     m_process.setProcessChannelMode(QProcess::ForwardedErrorChannel);
     m_process.start(QStringLiteral("aria2c"), args);
@@ -164,6 +188,15 @@ void Aria2Manager::shutdown()
         sendRpcCall(QStringLiteral("aria2.saveSession"), QJsonArray{QStringLiteral("token:%1").arg(m_secret)});
     }
 
+    Database *db = Database::instance();
+    if (db->isOpen()) {
+        const auto items = m_model->allItems();
+        for (const DownloadItem &item : items) {
+            db->updateDownload(item);
+        }
+        db->close();
+    }
+
     if (m_socket.state() != QAbstractSocket::UnconnectedState) {
         m_socket.close();
     }
@@ -174,6 +207,10 @@ void Aria2Manager::shutdown()
             m_process.kill();
             m_process.waitForFinished(1000);
         }
+    }
+
+    if (!m_sessionFile.isEmpty() && QFile::exists(m_sessionFile)) {
+        QFile::setPermissions(m_sessionFile, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
     }
 }
 
@@ -232,7 +269,6 @@ qint64 Aria2Manager::addDownload(const QString &url,
         : cleanName;
 
     DownloadItem item;
-    item.id = m_model->nextId();
     item.url = parsed.toString();
     item.referrer = referrer;
     item.userAgent = userAgent;
@@ -242,6 +278,14 @@ qint64 Aria2Manager::addDownload(const QString &url,
     item.totalBytes = fileSize > 0 ? fileSize : 0;
     item.status = QStringLiteral("queued");
     item.addedAt = QDateTime::currentSecsSinceEpoch();
+
+    Database *db = Database::instance();
+    if (db->isOpen()) {
+        const qint64 dbId = db->insertDownload(item);
+        item.id = (dbId > 0) ? dbId : m_model->nextId();
+    } else {
+        item.id = m_model->nextId();
+    }
 
     m_model->addOrUpdateItem(item);
 
@@ -277,6 +321,7 @@ void Aria2Manager::pauseDownload(qint64 id)
                             item.status = QStringLiteral("paused");
                             item.speed = 0;
                         });
+                        persistItem(id);
                         pollStatus();
                     }
                 });
@@ -295,6 +340,7 @@ void Aria2Manager::resumeDownload(qint64 id)
                         m_model->updateById(id, [](DownloadItem &item) {
                             item.status = QStringLiteral("queued");
                         });
+                        persistItem(id);
                         pollStatus();
                     }
                 });
@@ -309,6 +355,7 @@ void Aria2Manager::cancelDownload(qint64 id)
 
     const QString gid = itemOpt->gid;
     m_model->removeById(id);
+    Database::instance()->markRemoved(id);
 
     if (!gid.isEmpty() && m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.forceRemove"),
@@ -340,6 +387,7 @@ void Aria2Manager::retryDownload(qint64 id)
         item.errorMessage.clear();
         item.speed = 0;
     });
+    persistItem(id);
 
     PendingAddRequest req;
     req.itemId = itemOpt->id;
@@ -364,6 +412,7 @@ void Aria2Manager::removeFromList(qint64 id)
     }
     const QString gid = itemOpt->gid;
     m_model->removeById(id);
+    Database::instance()->markRemoved(id);
 
     if (!gid.isEmpty() && m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.removeDownloadResult"),
@@ -410,9 +459,46 @@ void Aria2Manager::resumeAll()
                 });
 }
 
+void Aria2Manager::pauseAllAndQuit()
+{
+    if (!m_rpcConnected) {
+        QCoreApplication::quit();
+        return;
+    }
+
+    auto *safetyTimer = new QTimer(this);
+    safetyTimer->setSingleShot(true);
+    safetyTimer->setInterval(1500);
+    connect(safetyTimer, &QTimer::timeout, qApp, &QCoreApplication::quit);
+    safetyTimer->start();
+
+    sendRpcCall(QStringLiteral("aria2.pauseAll"),
+                QJsonArray{QStringLiteral("token:%1").arg(m_secret)},
+                [this, safetyTimer](const QJsonValue &, const QJsonObject &) {
+                    const auto items = m_model->allItems();
+                    for (const DownloadItem &item : items) {
+                        if (item.status == QStringLiteral("active") || item.status == QStringLiteral("queued")) {
+                            m_model->updateById(item.id, [](DownloadItem &entry) {
+                                entry.status = QStringLiteral("paused");
+                                entry.speed = 0;
+                            });
+                            persistItem(item.id);
+                        }
+                    }
+                    sendRpcCall(QStringLiteral("aria2.saveSession"),
+                                QJsonArray{QStringLiteral("token:%1").arg(m_secret)},
+                                [safetyTimer](const QJsonValue &, const QJsonObject &) {
+                                    safetyTimer->stop();
+                                    safetyTimer->deleteLater();
+                                    QCoreApplication::quit();
+                                });
+                });
+}
+
 void Aria2Manager::clearCompleted()
 {
     m_model->clearByStatus(QStringLiteral("completed"));
+    Database::instance()->markCompletedRemoved();
     if (m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.purgeDownloadResult"),
                     QJsonArray{QStringLiteral("token:%1").arg(m_secret)});
@@ -592,6 +678,8 @@ void Aria2Manager::sendAddUriRequest(const PendingAddRequest &req)
 {
     QJsonObject options;
     options.insert(QStringLiteral("dir"), req.dir);
+    options.insert(QStringLiteral("max-connection-per-server"),
+                   QString::number(qBound(1, Settings::self()->connectionsPerServer(), 16)));
     if (!req.filename.isEmpty()) {
         options.insert(QStringLiteral("out"), req.filename);
     }
@@ -603,6 +691,9 @@ void Aria2Manager::sendAddUriRequest(const PendingAddRequest &req)
     }
     if (!req.cookies.isEmpty()) {
         options.insert(QStringLiteral("header"), QJsonArray{QStringLiteral("Cookie: %1").arg(req.cookies)});
+    }
+    if (req.startPaused) {
+        options.insert(QStringLiteral("pause"), QStringLiteral("true"));
     }
 
     const QJsonArray params{
@@ -619,12 +710,15 @@ void Aria2Manager::sendAddUriRequest(const PendingAddRequest &req)
                 item.status = QStringLiteral("error");
                 item.errorMessage = msg;
             });
+            persistItem(itemId);
+            Q_EMIT downloadFailed(itemId);
             return;
         }
         const QString gid = result.toString();
         m_model->updateById(itemId, [&gid](DownloadItem &item) {
             item.gid = gid;
         });
+        persistItem(itemId);
         pollStatus();
     });
 }
@@ -673,6 +767,9 @@ void Aria2Manager::handleNotification(const QString &method, const QJsonArray &p
         return;
     }
 
+    bool emitCompleted = false;
+    qint64 completedId = -1;
+
     if (method == QStringLiteral("aria2.onDownloadStart")) {
         m_model->updateByGid(gid, [](DownloadItem &item) {
             item.status = QStringLiteral("active");
@@ -688,16 +785,27 @@ void Aria2Manager::handleNotification(const QString &method, const QJsonArray &p
             item.speed = 0;
         });
     } else if (method == QStringLiteral("aria2.onDownloadComplete")) {
-        m_model->updateByGid(gid, [](DownloadItem &item) {
+        m_model->updateByGid(gid, [&emitCompleted, &completedId](DownloadItem &item) {
+            if (item.status != QStringLiteral("completed")) {
+                emitCompleted = true;
+                completedId = item.id;
+            }
             item.status = QStringLiteral("completed");
             item.speed = 0;
-            item.finishedAt = QDateTime::currentSecsSinceEpoch();
+            if (item.finishedAt == 0) {
+                item.finishedAt = QDateTime::currentSecsSinceEpoch();
+            }
         });
     } else if (method == QStringLiteral("aria2.onDownloadError")) {
-        m_model->updateByGid(gid, [](DownloadItem &item) {
-            item.status = QStringLiteral("error");
-            item.speed = 0;
-        });
+        // Wait for pollStatus() so errorCode and errorMessage are populated before notifying.
+    }
+
+    if (const auto itemOpt = m_model->findByGid(gid)) {
+        persistItem(itemOpt->id);
+    }
+
+    if (emitCompleted && completedId > 0) {
+        Q_EMIT downloadCompleted(completedId);
     }
 
     pollStatus();
@@ -743,6 +851,7 @@ void Aria2Manager::pollStatus()
                     if (!error.isEmpty() || !result.isArray()) {
                         return;
                     }
+                    QSet<QString> seenGids;
                     const QJsonArray results = result.toArray();
                     for (const QJsonValue &callResult : results) {
                         if (!callResult.isArray()) {
@@ -750,13 +859,29 @@ void Aria2Manager::pollStatus()
                         }
                         const QJsonArray inner = callResult.toArray();
                         if (!inner.isEmpty() && inner.first().isArray()) {
-                            applyAria2StatusList(inner.first().toArray());
+                            applyAria2StatusList(inner.first().toArray(), &seenGids);
+                        }
+                    }
+
+                    if (m_initialReconcilePending) {
+                        m_initialReconcilePending = false;
+                        reconcileSessionAfterStartup(seenGids);
+                    }
+
+                    if (m_dbSyncTimer.elapsed() >= 5000) {
+                        m_dbSyncTimer.restart();
+                        Database *db = Database::instance();
+                        if (db->isOpen()) {
+                            const auto activeItems = m_model->itemsByStatus(QStringLiteral("active"));
+                            for (const DownloadItem &item : activeItems) {
+                                db->updateDownload(item);
+                            }
                         }
                     }
                 });
 }
 
-void Aria2Manager::applyAria2StatusList(const QJsonArray &entries)
+void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString> *seenGids)
 {
     for (const QJsonValue &val : entries) {
         if (!val.isObject()) {
@@ -766,6 +891,9 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries)
         const QString gid = obj.value(QStringLiteral("gid")).toString();
         if (gid.isEmpty()) {
             continue;
+        }
+        if (seenGids) {
+            seenGids->insert(gid);
         }
 
         const QString mappedStatus = mapAria2Status(obj.value(QStringLiteral("status")).toString());
@@ -791,7 +919,24 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries)
             }
         }
 
+        bool significantChange = false;
+        bool transitionedToCompleted = false;
+        bool transitionedToError = false;
+        qint64 updatedId = -1;
         const bool updated = m_model->updateByGid(gid, [&](DownloadItem &item) {
+            updatedId = item.id;
+            const QString previousStatus = item.status;
+            if (previousStatus != mappedStatus
+                || (!filename.isEmpty() && item.filename != filename)
+                || item.errorMessage != errorMessage) {
+                significantChange = true;
+            }
+            if (previousStatus != QStringLiteral("completed") && mappedStatus == QStringLiteral("completed")) {
+                transitionedToCompleted = true;
+            }
+            if (previousStatus != QStringLiteral("error") && mappedStatus == QStringLiteral("error")) {
+                transitionedToError = true;
+            }
             item.status = mappedStatus;
             if (totalBytes > 0) {
                 item.totalBytes = totalBytes;
@@ -808,12 +953,24 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries)
             item.errorMessage = errorMessage;
             if (mappedStatus == QStringLiteral("completed") && item.finishedAt == 0) {
                 item.finishedAt = QDateTime::currentSecsSinceEpoch();
+                significantChange = true;
             }
         });
 
+        if (updated && significantChange && updatedId > 0) {
+            persistItem(updatedId);
+        }
+
+        if (updated && !m_initialReconcilePending && updatedId > 0) {
+            if (transitionedToCompleted) {
+                Q_EMIT downloadCompleted(updatedId);
+            } else if (transitionedToError) {
+                Q_EMIT downloadFailed(updatedId);
+            }
+        }
+
         if (!updated && mappedStatus != QStringLiteral("removed")) {
             DownloadItem adopted;
-            adopted.id = m_model->nextId();
             adopted.gid = gid;
             adopted.url = uri;
             adopted.filename = filename.isEmpty() ? QUrl(uri).fileName() : filename;
@@ -828,8 +985,73 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries)
             if (mappedStatus == QStringLiteral("completed")) {
                 adopted.finishedAt = adopted.addedAt;
             }
+            Database *db = Database::instance();
+            if (db->isOpen()) {
+                const qint64 dbId = db->insertDownload(adopted);
+                adopted.id = (dbId > 0) ? dbId : m_model->nextId();
+            } else {
+                adopted.id = m_model->nextId();
+            }
             m_model->addOrUpdateItem(adopted);
         }
+    }
+}
+
+void Aria2Manager::applyGlobalOptions()
+{
+    if (!m_rpcConnected) {
+        return;
+    }
+
+    const Settings *settings = Settings::self();
+    const int maxConcurrent = qBound(1, settings->maxConcurrent(), 10);
+    const int speedLimitKiBps = qMax(0, settings->speedLimitKiBps());
+
+    QJsonObject options;
+    options.insert(QStringLiteral("max-concurrent-downloads"), QString::number(maxConcurrent));
+    options.insert(QStringLiteral("max-overall-download-limit"),
+                   speedLimitKiBps > 0 ? QStringLiteral("%1K").arg(speedLimitKiBps) : QStringLiteral("0"));
+
+    sendRpcCall(QStringLiteral("aria2.changeGlobalOption"),
+                QJsonArray{QStringLiteral("token:%1").arg(m_secret), options});
+}
+
+void Aria2Manager::reconcileSessionAfterStartup(const QSet<QString> &seenGids)
+{
+    const auto items = m_model->allItems();
+    for (const DownloadItem &item : items) {
+        if (item.status != QStringLiteral("active")
+            && item.status != QStringLiteral("queued")
+            && item.status != QStringLiteral("paused")) {
+            continue;
+        }
+        if (!item.gid.isEmpty() && seenGids.contains(item.gid)) {
+            continue;
+        }
+        if (item.url.isEmpty()) {
+            continue;
+        }
+
+        PendingAddRequest req;
+        req.itemId = item.id;
+        req.url = item.url;
+        req.dir = item.dir.isEmpty() ? m_model->defaultDownloadDir() : item.dir;
+        req.filename = sanitizeFilename(item.filename);
+        req.referrer = item.referrer;
+        req.userAgent = item.userAgent;
+        req.startPaused = (item.status == QStringLiteral("paused"));
+        sendAddUriRequest(req);
+    }
+}
+
+void Aria2Manager::persistItem(qint64 id)
+{
+    Database *db = Database::instance();
+    if (!db->isOpen()) {
+        return;
+    }
+    if (const auto itemOpt = m_model->findById(id)) {
+        db->updateDownload(*itemOpt);
     }
 }
 

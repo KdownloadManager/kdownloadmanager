@@ -25,16 +25,20 @@ find_package(Qt6 6.10.0 REQUIRED COMPONENTS
     Qml
     Quick
     QuickControls2
+    Sql
     WebSockets
     Widgets
 )
 
 find_package(KF6 6.10.0 REQUIRED COMPONENTS
+    Config
     CoreAddons
     I18n
     DBusAddons
     KIO
     Kirigami
+    Notifications
+    StatusNotifierItem
     WindowSystem
 )
 
@@ -49,11 +53,39 @@ add_executable(kdownloadmanager
     src/main.cpp
     src/Aria2Manager.cpp
     src/Aria2Manager.h
+    src/Database.cpp
+    src/Database.h
+    src/DownloadFilterModel.cpp
+    src/DownloadFilterModel.h
     src/DownloadItem.h
     src/DownloadModel.cpp
     src/DownloadModel.h
     src/Formatter.cpp
     src/Formatter.h
+    src/Notifier.cpp
+    src/Notifier.h
+    src/TrayIcon.cpp
+    src/TrayIcon.h
+)
+
+kconfig_target_kcfg_file(kdownloadmanager
+    FILE ${CMAKE_CURRENT_SOURCE_DIR}/data/kdownloadmanager.kcfg
+    CLASS_NAME Settings
+    NAME_SPACE KDownloadManager
+    MUTATORS
+    SINGLETON
+    NOTIFIERS
+    GENERATE_PROPERTIES
+    GENERATE_MOC
+    QML_REGISTRATION
+    SOURCE_INCLUDE_FILES QStandardPaths
+)
+
+qt_add_resources(kdownloadmanager "kdownloadmanager_resources"
+    PREFIX "/kdownloadmanager"
+    BASE "data"
+    FILES
+        data/kdownloadmanager.notifyrc
 )
 
 ecm_add_qml_module(kdownloadmanager
@@ -66,10 +98,12 @@ ecm_target_qml_sources(kdownloadmanager SOURCES
     qml/DownloadsPage.qml
     qml/DownloadDelegate.qml
     qml/AddDownloadDialog.qml
+    qml/SettingsPage.qml
 )
 
 target_include_directories(kdownloadmanager PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_BINARY_DIR}
 )
 
 target_link_libraries(kdownloadmanager PRIVATE
@@ -79,8 +113,11 @@ target_link_libraries(kdownloadmanager PRIVATE
     Qt6::Qml
     Qt6::Quick
     Qt6::QuickControls2
+    Qt6::Sql
     Qt6::WebSockets
     Qt6::Widgets
+    KF6::ConfigCore
+    KF6::ConfigGui
     KF6::CoreAddons
     KF6::I18n
     KF6::I18nQml
@@ -89,7 +126,11 @@ target_link_libraries(kdownloadmanager PRIVATE
     KF6::KIOGui
     KF6::KIOWidgets
     KF6::Kirigami
+    KF6::Notifications
+    KF6::StatusNotifierItem
     KF6::WindowSystem
 )
 
 install(TARGETS kdownloadmanager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+install(FILES data/kdownloadmanager.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
+install(FILES data/kdownloadmanager.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})

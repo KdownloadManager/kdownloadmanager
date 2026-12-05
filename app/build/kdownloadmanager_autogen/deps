@@ -6,15 +6,37 @@ kdownloadmanager_autogen/timestamp: \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/Findorg.kde.ki18n-QMLModule.cmake \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/Findorg.kde.kirigami-QMLModule.cmake \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/Findorg.kde.kirigamiaddons.formcard-QMLModule.cmake \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager.cpp \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager.kcfgc \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/moc_predefs.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.kcfg \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Aria2Manager.cpp \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Aria2Manager.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Database.cpp \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Database.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadFilterModel.cpp \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadFilterModel.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadItem.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadModel.cpp \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/DownloadModel.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Formatter.cpp \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Formatter.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Notifier.cpp \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/Notifier.h \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/TrayIcon.cpp \
+	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/TrayIcon.h \
 	/home/alejandro/Personal/Proyectos/KDownloadManager/app/src/main.cpp \
+	/usr/include/KF6/KConfig/kconfig_version.h \
+	/usr/include/KF6/KConfigCore/kconfig.h \
+	/usr/include/KF6/KConfigCore/kconfigbase.h \
+	/usr/include/KF6/KConfigCore/kconfigconversioncheck_p.h \
+	/usr/include/KF6/KConfigCore/kconfigcore_export.h \
+	/usr/include/KF6/KConfigCore/kconfiggroup.h \
+	/usr/include/KF6/KConfigCore/kcoreconfigskeleton.h \
+	/usr/include/KF6/KConfigCore/ksharedconfig.h \
+	/usr/include/KF6/KConfigGui/kconfiggui_export.h \
+	/usr/include/KF6/KConfigGui/kconfigskeleton.h \
 	/usr/include/KF6/KCoreAddons/KFormat \
 	/usr/include/KF6/KCoreAddons/kcoreaddons_export.h \
 	/usr/include/KF6/KCoreAddons/kcoreaddons_version.h \
@@ -339,22 +361,39 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/locale.h \
 	/usr/include/pthread.h \
 	/usr/include/qt6/QtCore/QAbstractListModel \
+	/usr/include/qt6/QtCore/QCoreApplication \
+	/usr/include/qt6/QtCore/QDate \
+	/usr/include/qt6/QtCore/QDebug \
 	/usr/include/qt6/QtCore/QDir \
+	/usr/include/qt6/QtCore/QElapsedTimer \
+	/usr/include/qt6/QtCore/QExplicitlySharedDataPointer \
 	/usr/include/qt6/QtCore/QFlags \
 	/usr/include/qt6/QtCore/QHash \
+	/usr/include/qt6/QtCore/QIODevice \
 	/usr/include/qt6/QtCore/QJsonArray \
 	/usr/include/qt6/QtCore/QJsonObject \
 	/usr/include/qt6/QtCore/QLocale \
+	/usr/include/qt6/QtCore/QMap \
 	/usr/include/qt6/QtCore/QMimeDatabase \
 	/usr/include/qt6/QtCore/QObject \
+	/usr/include/qt6/QtCore/QPoint \
 	/usr/include/qt6/QtCore/QProcess \
+	/usr/include/qt6/QtCore/QRect \
+	/usr/include/qt6/QtCore/QSet \
 	/usr/include/qt6/QtCore/QSharedDataPointer \
 	/usr/include/qt6/QtCore/QSharedPointer \
+	/usr/include/qt6/QtCore/QSize \
+	/usr/include/qt6/QtCore/QSortFilterProxyModel \
+	/usr/include/qt6/QtCore/QStandardPaths \
 	/usr/include/qt6/QtCore/QString \
+	/usr/include/qt6/QtCore/QStringList \
 	/usr/include/qt6/QtCore/QTimer \
 	/usr/include/qt6/QtCore/QUrl \
+	/usr/include/qt6/QtCore/QUuid \
 	/usr/include/qt6/QtCore/QVariant \
+	/usr/include/qt6/QtCore/QVariantMap \
 	/usr/include/qt6/QtCore/QVector \
+	/usr/include/qt6/QtCore/QtGlobal \
 	/usr/include/qt6/QtCore/q17memory.h \
 	/usr/include/qt6/QtCore/q20bit.h \
 	/usr/include/qt6/QtCore/q20functional.h \
@@ -367,6 +406,7 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/q26numeric.h \
 	/usr/include/qt6/QtCore/qabstracteventdispatcher.h \
 	/usr/include/qt6/QtCore/qabstractitemmodel.h \
+	/usr/include/qt6/QtCore/qabstractproxymodel.h \
 	/usr/include/qt6/QtCore/qalgorithms.h \
 	/usr/include/qt6/QtCore/qalloc.h \
 	/usr/include/qt6/QtCore/qanystringview.h \
@@ -387,6 +427,7 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qcborcommon.h \
 	/usr/include/qt6/QtCore/qcborvalue.h \
 	/usr/include/qt6/QtCore/qchar.h \
+	/usr/include/qt6/QtCore/qcheckedint_impl.h \
 	/usr/include/qt6/QtCore/qcompare.h \
 	/usr/include/qt6/QtCore/qcompare_impl.h \
 	/usr/include/qt6/QtCore/qcomparehelpers.h \
@@ -398,6 +439,9 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qcontainerinfo.h \
 	/usr/include/qt6/QtCore/qcontainertools_impl.h \
 	/usr/include/qt6/QtCore/qcontiguouscache.h \
+	/usr/include/qt6/QtCore/qcoreapplication.h \
+	/usr/include/qt6/QtCore/qcoreapplication_platform.h \
+	/usr/include/qt6/QtCore/qcoreevent.h \
 	/usr/include/qt6/QtCore/qcryptographichash.h \
 	/usr/include/qt6/QtCore/qdarwinhelpers.h \
 	/usr/include/qt6/QtCore/qdatastream.h \
@@ -406,6 +450,7 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qdebug.h \
 	/usr/include/qt6/QtCore/qdir.h \
 	/usr/include/qt6/QtCore/qdirlisting.h \
+	/usr/include/qt6/QtCore/qelapsedtimer.h \
 	/usr/include/qt6/QtCore/qendian.h \
 	/usr/include/qt6/QtCore/qeventloop.h \
 	/usr/include/qt6/QtCore/qexceptionhandling.h \
@@ -438,6 +483,7 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qlogging.h \
 	/usr/include/qt6/QtCore/qmalloc.h \
 	/usr/include/qt6/QtCore/qmap.h \
+	/usr/include/qt6/QtCore/qmargins.h \
 	/usr/include/qt6/QtCore/qmath.h \
 	/usr/include/qt6/QtCore/qmetacontainer.h \
 	/usr/include/qt6/QtCore/qmetaobject.h \
@@ -447,6 +493,7 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qmimetype.h \
 	/usr/include/qt6/QtCore/qminmax.h \
 	/usr/include/qt6/QtCore/qnamespace.h \
+	/usr/include/qt6/QtCore/qnativeinterface.h \
 	/usr/include/qt6/QtCore/qnumeric.h \
 	/usr/include/qt6/QtCore/qobject.h \
 	/usr/include/qt6/QtCore/qobject_impl.h \
@@ -454,9 +501,11 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qobjectdefs_impl.h \
 	/usr/include/qt6/QtCore/qoverload.h \
 	/usr/include/qt6/QtCore/qpair.h \
+	/usr/include/qt6/QtCore/qpoint.h \
 	/usr/include/qt6/QtCore/qpointer.h \
 	/usr/include/qt6/QtCore/qprocess.h \
 	/usr/include/qt6/QtCore/qprocessordetection.h \
+	/usr/include/qt6/QtCore/qrect.h \
 	/usr/include/qt6/QtCore/qrefcount.h \
 	/usr/include/qt6/QtCore/qregularexpression.h \
 	/usr/include/qt6/QtCore/qscopedpointer.h \
@@ -466,7 +515,10 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qshareddata_impl.h \
 	/usr/include/qt6/QtCore/qsharedpointer.h \
 	/usr/include/qt6/QtCore/qsharedpointer_impl.h \
+	/usr/include/qt6/QtCore/qsize.h \
+	/usr/include/qt6/QtCore/qsortfilterproxymodel.h \
 	/usr/include/qt6/QtCore/qspan.h \
+	/usr/include/qt6/QtCore/qstandardpaths.h \
 	/usr/include/qt6/QtCore/qstdlibdetection.h \
 	/usr/include/qt6/QtCore/qstring.h \
 	/usr/include/qt6/QtCore/qstringalgorithms.h \
@@ -510,12 +562,23 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/include/qt6/QtCore/qutf8stringview.h \
 	/usr/include/qt6/QtCore/quuid.h \
 	/usr/include/qt6/QtCore/qvariant.h \
+	/usr/include/qt6/QtCore/qvariantmap.h \
 	/usr/include/qt6/QtCore/qvarlengtharray.h \
 	/usr/include/qt6/QtCore/qvector.h \
 	/usr/include/qt6/QtCore/qversionnumber.h \
 	/usr/include/qt6/QtCore/qversiontagging.h \
 	/usr/include/qt6/QtCore/qxptype_traits.h \
 	/usr/include/qt6/QtCore/qyieldcpu.h \
+	/usr/include/qt6/QtGui/QColor \
+	/usr/include/qt6/QtGui/QFont \
+	/usr/include/qt6/QtGui/qcolor.h \
+	/usr/include/qt6/QtGui/qfont.h \
+	/usr/include/qt6/QtGui/qrgb.h \
+	/usr/include/qt6/QtGui/qrgba64.h \
+	/usr/include/qt6/QtGui/qtgui-config.h \
+	/usr/include/qt6/QtGui/qtguiexports.h \
+	/usr/include/qt6/QtGui/qtguiglobal.h \
+	/usr/include/qt6/QtGui/qwindowdefs.h \
 	/usr/include/qt6/QtNetwork/QAbstractSocket \
 	/usr/include/qt6/QtNetwork/QNetworkProxy \
 	/usr/include/qt6/QtNetwork/QNetworkRequest \
@@ -628,6 +691,10 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/lib64/cmake/KF6KirigamiPlatform/KF6KirigamiPlatformConfigVersion.cmake \
 	/usr/lib64/cmake/KF6KirigamiPlatform/KF6KirigamiPlatformTargets-release.cmake \
 	/usr/lib64/cmake/KF6KirigamiPlatform/KF6KirigamiPlatformTargets.cmake \
+	/usr/lib64/cmake/KF6Notifications/KF6NotificationsConfig.cmake \
+	/usr/lib64/cmake/KF6Notifications/KF6NotificationsConfigVersion.cmake \
+	/usr/lib64/cmake/KF6Notifications/KF6NotificationsTargets-release.cmake \
+	/usr/lib64/cmake/KF6Notifications/KF6NotificationsTargets.cmake \
 	/usr/lib64/cmake/KF6Service/KF6ServiceConfig.cmake \
 	/usr/lib64/cmake/KF6Service/KF6ServiceConfigVersion.cmake \
 	/usr/lib64/cmake/KF6Service/KF6ServiceTargets-release.cmake \
@@ -636,6 +703,10 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/lib64/cmake/KF6Solid/KF6SolidConfigVersion.cmake \
 	/usr/lib64/cmake/KF6Solid/KF6SolidTargets-release.cmake \
 	/usr/lib64/cmake/KF6Solid/KF6SolidTargets.cmake \
+	/usr/lib64/cmake/KF6StatusNotifierItem/KF6StatusNotifierItemConfig.cmake \
+	/usr/lib64/cmake/KF6StatusNotifierItem/KF6StatusNotifierItemConfigVersion.cmake \
+	/usr/lib64/cmake/KF6StatusNotifierItem/KF6StatusNotifierItemTargets-release.cmake \
+	/usr/lib64/cmake/KF6StatusNotifierItem/KF6StatusNotifierItemTargets.cmake \
 	/usr/lib64/cmake/KF6WidgetsAddons/KF6WidgetsAddonsConfig.cmake \
 	/usr/lib64/cmake/KF6WidgetsAddons/KF6WidgetsAddonsConfigVersion.cmake \
 	/usr/lib64/cmake/KF6WidgetsAddons/KF6WidgetsAddonsTargets-release.cmake \
@@ -1426,6 +1497,41 @@ kdownloadmanager_autogen/timestamp: \
 	/usr/lib64/cmake/Qt6QuickTools/Qt6QuickToolsTargetsPrecheck.cmake \
 	/usr/lib64/cmake/Qt6QuickTools/Qt6QuickToolsVersionlessTargets.cmake \
 	/usr/lib64/cmake/Qt6QuickTools/Qt6SvgToQmlMacros.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QIBaseDriverPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QIBaseDriverPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QIBaseDriverPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QIBaseDriverPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QIBaseDriverPluginTargetsPrecheck.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QMYSQLDriverPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QMYSQLDriverPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QMYSQLDriverPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QMYSQLDriverPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QMYSQLDriverPluginTargetsPrecheck.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QODBCDriverPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QODBCDriverPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QODBCDriverPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QODBCDriverPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QODBCDriverPluginTargetsPrecheck.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QPSQLDriverPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QPSQLDriverPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QPSQLDriverPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QPSQLDriverPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QPSQLDriverPluginTargetsPrecheck.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QSQLiteDriverPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QSQLiteDriverPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QSQLiteDriverPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QSQLiteDriverPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6QSQLiteDriverPluginTargetsPrecheck.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlConfig.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlConfigVersion.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlConfigVersionImpl.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlDependencies.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlPlugins.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlTargets.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlTargetsPrecheck.cmake \
+	/usr/lib64/cmake/Qt6Sql/Qt6SqlVersionlessAliasTargets.cmake \
 	/usr/lib64/cmake/Qt6WebSockets/Qt6WebSocketsAdditionalTargetInfo.cmake \
 	/usr/lib64/cmake/Qt6WebSockets/Qt6WebSocketsConfig.cmake \
 	/usr/lib64/cmake/Qt6WebSockets/Qt6WebSocketsConfigVersion.cmake \

@@ -58,6 +58,14 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMP
   endif()
 endif()
 
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/config.kcfg" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.kcfg")
+endif()
+
+if(CMAKE_INSTALL_COMPONENT STREQUAL "KDownloadManager" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/knotifications6" TYPE FILE FILES "/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.notifyrc")
+endif()
+
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)

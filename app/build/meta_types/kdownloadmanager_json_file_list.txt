@@ -1,3 +1,7 @@
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/include/../UVLADIE3JM/moc_Aria2Manager.cpp.json
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/include/../UVLADIE3JM/moc_DownloadFilterModel.cpp.json
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/include/../UVLADIE3JM/moc_DownloadModel.cpp.json
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/include/../UVLADIE3JM/moc_Formatter.cpp.json
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/include/../UVLADIE3JM/moc_Notifier.cpp.json
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/include/../UVLADIE3JM/moc_TrayIcon.cpp.json
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_autogen/include/moc_kdownloadmanager.cpp.json

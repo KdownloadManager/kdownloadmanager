@@ -13,7 +13,7 @@
                     }
                 ],
                 "className": "Aria2Manager",
-                "lineNumber": 21,
+                "lineNumber": 23,
                 "methods": [
                     {
                         "access": "public",
@@ -23,8 +23,8 @@
                                 "type": "bool"
                             }
                         ],
-                        "index": 9,
-                        "lineNumber": 43,
+                        "index": 11,
+                        "lineNumber": 44,
                         "name": "setWindowVisible",
                         "returnType": "void"
                     },
@@ -44,8 +44,8 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 10,
-                        "lineNumber": 44,
+                        "index": 12,
+                        "lineNumber": 45,
                         "name": "addDownloads",
                         "returnType": "void"
                     },
@@ -61,9 +61,9 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 11,
+                        "index": 13,
                         "isCloned": true,
-                        "lineNumber": 44,
+                        "lineNumber": 45,
                         "name": "addDownloads",
                         "returnType": "void"
                     },
@@ -75,8 +75,8 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 12,
-                        "lineNumber": 54,
+                        "index": 14,
+                        "lineNumber": 55,
                         "name": "pauseDownload",
                         "returnType": "void"
                     },
@@ -88,8 +88,8 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 13,
-                        "lineNumber": 55,
+                        "index": 15,
+                        "lineNumber": 56,
                         "name": "resumeDownload",
                         "returnType": "void"
                     },
@@ -101,8 +101,8 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 14,
-                        "lineNumber": 56,
+                        "index": 16,
+                        "lineNumber": 57,
                         "name": "cancelDownload",
                         "returnType": "void"
                     },
@@ -114,8 +114,8 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 15,
-                        "lineNumber": 57,
+                        "index": 17,
+                        "lineNumber": 58,
                         "name": "retryDownload",
                         "returnType": "void"
                     },
@@ -127,8 +127,8 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 16,
-                        "lineNumber": 58,
+                        "index": 18,
+                        "lineNumber": 59,
                         "name": "removeFromList",
                         "returnType": "void"
                     },
@@ -140,29 +140,36 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 17,
-                        "lineNumber": 59,
+                        "index": 19,
+                        "lineNumber": 60,
                         "name": "deleteFileFromDisk",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 18,
-                        "lineNumber": 61,
+                        "index": 20,
+                        "lineNumber": 62,
                         "name": "pauseAll",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 19,
-                        "lineNumber": 62,
+                        "index": 21,
+                        "lineNumber": 63,
                         "name": "resumeAll",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 20,
-                        "lineNumber": 63,
+                        "index": 22,
+                        "lineNumber": 64,
+                        "name": "pauseAllAndQuit",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 23,
+                        "lineNumber": 65,
                         "name": "clearCompleted",
                         "returnType": "void"
                     },
@@ -174,8 +181,8 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 21,
-                        "lineNumber": 65,
+                        "index": 24,
+                        "lineNumber": 67,
                         "name": "openFile",
                         "returnType": "void"
                     },
@@ -187,8 +194,8 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 22,
-                        "lineNumber": 66,
+                        "index": 25,
+                        "lineNumber": 68,
                         "name": "showInFolder",
                         "returnType": "void"
                     },
@@ -200,8 +207,8 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 23,
-                        "lineNumber": 67,
+                        "index": 26,
+                        "lineNumber": 69,
                         "name": "copyUrl",
                         "returnType": "void"
                     }
@@ -213,7 +220,7 @@
                         "designable": true,
                         "final": false,
                         "index": 0,
-                        "lineNumber": 27,
+                        "lineNumber": 29,
                         "name": "rpcConnected",
                         "notify": "rpcConnectedChanged",
                         "override": false,
@@ -230,7 +237,7 @@
                         "designable": true,
                         "final": false,
                         "index": 1,
-                        "lineNumber": 28,
+                        "lineNumber": 30,
                         "name": "aria2Error",
                         "notify": "aria2ErrorChanged",
                         "override": false,
@@ -248,30 +255,56 @@
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 72,
+                        "lineNumber": 74,
                         "name": "rpcConnectedChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 73,
+                        "lineNumber": 75,
                         "name": "aria2ErrorChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "id",
+                                "type": "qint64"
+                            }
+                        ],
+                        "index": 2,
+                        "lineNumber": 76,
+                        "name": "downloadCompleted",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "id",
+                                "type": "qint64"
+                            }
+                        ],
+                        "index": 3,
+                        "lineNumber": 77,
+                        "name": "downloadFailed",
                         "returnType": "void"
                     }
                 ],
                 "slots": [
                     {
                         "access": "private",
-                        "index": 2,
-                        "lineNumber": 76,
+                        "index": 4,
+                        "lineNumber": 80,
                         "name": "onSocketConnected",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 3,
-                        "lineNumber": 77,
+                        "index": 5,
+                        "lineNumber": 81,
                         "name": "onSocketDisconnected",
                         "returnType": "void"
                     },
@@ -283,8 +316,8 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 4,
-                        "lineNumber": 78,
+                        "index": 6,
+                        "lineNumber": 82,
                         "name": "onSocketTextMessageReceived",
                         "returnType": "void"
                     },
@@ -296,8 +329,8 @@
                                 "type": "QAbstractSocket::SocketError"
                             }
                         ],
-                        "index": 5,
-                        "lineNumber": 79,
+                        "index": 7,
+                        "lineNumber": 83,
                         "name": "onSocketError",
                         "returnType": "void"
                     },
@@ -309,8 +342,8 @@
                                 "type": "QProcess::ProcessError"
                             }
                         ],
-                        "index": 6,
-                        "lineNumber": 80,
+                        "index": 8,
+                        "lineNumber": 84,
                         "name": "onProcessError",
                         "returnType": "void"
                     },
@@ -326,15 +359,15 @@
                                 "type": "QProcess::ExitStatus"
                             }
                         ],
-                        "index": 7,
-                        "lineNumber": 81,
+                        "index": 9,
+                        "lineNumber": 85,
                         "name": "onProcessFinished",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 8,
-                        "lineNumber": 82,
+                        "index": 10,
+                        "lineNumber": 86,
                         "name": "pollStatus",
                         "returnType": "void"
                     }
@@ -348,6 +381,104 @@
             }
         ],
         "inputFile": "Aria2Manager.h",
+        "outputRevision": 69
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    },
+                    {
+                        "name": "QML.Singleton",
+                        "value": "true"
+                    }
+                ],
+                "className": "DownloadFilterModel",
+                "lineNumber": 14,
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "proxyRow",
+                                "type": "int"
+                            }
+                        ],
+                        "index": 2,
+                        "isConst": true,
+                        "lineNumber": 33,
+                        "name": "get",
+                        "returnType": "QVariantMap"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "lineNumber": 20,
+                        "name": "statusFilter",
+                        "notify": "statusFilterChanged",
+                        "override": false,
+                        "read": "statusFilter",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setStatusFilter"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "lineNumber": 21,
+                        "name": "searchQuery",
+                        "notify": "searchQueryChanged",
+                        "override": false,
+                        "read": "searchQuery",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setSearchQuery"
+                    }
+                ],
+                "qualifiedClassName": "KDownloadManager::DownloadFilterModel",
+                "signals": [
+                    {
+                        "access": "public",
+                        "index": 0,
+                        "lineNumber": 36,
+                        "name": "statusFilterChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 1,
+                        "lineNumber": 37,
+                        "name": "searchQueryChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QSortFilterProxyModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "DownloadFilterModel.h",
         "outputRevision": 69
     },
     {
@@ -603,7 +734,7 @@
                         ],
                         "index": 0,
                         "isConst": true,
-                        "lineNumber": 26,
+                        "lineNumber": 24,
                         "name": "formatBytes",
                         "returnType": "QString"
                     },
@@ -617,7 +748,7 @@
                         ],
                         "index": 1,
                         "isConst": true,
-                        "lineNumber": 27,
+                        "lineNumber": 25,
                         "name": "formatSpeed",
                         "returnType": "QString"
                     },
@@ -631,7 +762,7 @@
                         ],
                         "index": 2,
                         "isConst": true,
-                        "lineNumber": 28,
+                        "lineNumber": 26,
                         "name": "formatDuration",
                         "returnType": "QString"
                     }
@@ -647,6 +778,458 @@
             }
         ],
         "inputFile": "Formatter.h",
+        "outputRevision": 69
+    },
+    {
+        "classes": [
+            {
+                "className": "Notifier",
+                "lineNumber": 11,
+                "object": true,
+                "qualifiedClassName": "KDownloadManager::Notifier",
+                "slots": [
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "id",
+                                "type": "qint64"
+                            }
+                        ],
+                        "index": 0,
+                        "lineNumber": 19,
+                        "name": "onDownloadCompleted",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "id",
+                                "type": "qint64"
+                            }
+                        ],
+                        "index": 1,
+                        "lineNumber": 20,
+                        "name": "onDownloadFailed",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "Notifier.h",
+        "outputRevision": 69
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    },
+                    {
+                        "name": "QML.Singleton",
+                        "value": "true"
+                    }
+                ],
+                "className": "TrayIcon",
+                "lineNumber": 17,
+                "methods": [
+                    {
+                        "access": "public",
+                        "index": 1,
+                        "lineNumber": 32,
+                        "name": "requestQuit",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "KDownloadManager::TrayIcon",
+                "signals": [
+                    {
+                        "access": "public",
+                        "index": 0,
+                        "lineNumber": 35,
+                        "name": "quitConfirmationRequested",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "TrayIcon.h",
+        "outputRevision": 69
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    },
+                    {
+                        "name": "QML.Singleton",
+                        "value": "true"
+                    }
+                ],
+                "className": "Settings",
+                "lineNumber": 16,
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "lineNumber": 39,
+                        "name": "downloadDir",
+                        "notify": "downloadDirChanged",
+                        "override": false,
+                        "read": "downloadDir",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setDownloadDir"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "lineNumber": 40,
+                        "name": "isDownloadDirImmutable",
+                        "override": false,
+                        "read": "isDownloadDirImmutable",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "lineNumber": 71,
+                        "name": "closeToTray",
+                        "notify": "closeToTrayChanged",
+                        "override": false,
+                        "read": "closeToTray",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setCloseToTray"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "lineNumber": 72,
+                        "name": "isCloseToTrayImmutable",
+                        "override": false,
+                        "read": "isCloseToTrayImmutable",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "lineNumber": 103,
+                        "name": "startMinimized",
+                        "notify": "startMinimizedChanged",
+                        "override": false,
+                        "read": "startMinimized",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setStartMinimized"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "lineNumber": 104,
+                        "name": "isStartMinimizedImmutable",
+                        "override": false,
+                        "read": "isStartMinimizedImmutable",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "lineNumber": 147,
+                        "name": "maxConcurrent",
+                        "notify": "maxConcurrentChanged",
+                        "override": false,
+                        "read": "maxConcurrent",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setMaxConcurrent"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "lineNumber": 148,
+                        "name": "isMaxConcurrentImmutable",
+                        "override": false,
+                        "read": "isMaxConcurrentImmutable",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 8,
+                        "lineNumber": 191,
+                        "name": "connectionsPerServer",
+                        "notify": "connectionsPerServerChanged",
+                        "override": false,
+                        "read": "connectionsPerServer",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setConnectionsPerServer"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 9,
+                        "lineNumber": 192,
+                        "name": "isConnectionsPerServerImmutable",
+                        "override": false,
+                        "read": "isConnectionsPerServerImmutable",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 10,
+                        "lineNumber": 235,
+                        "name": "speedLimitKiBps",
+                        "notify": "speedLimitKiBpsChanged",
+                        "override": false,
+                        "read": "speedLimitKiBps",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setSpeedLimitKiBps"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 11,
+                        "lineNumber": 236,
+                        "name": "isSpeedLimitKiBpsImmutable",
+                        "override": false,
+                        "read": "isSpeedLimitKiBpsImmutable",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 12,
+                        "lineNumber": 267,
+                        "name": "notifyOnFinish",
+                        "notify": "notifyOnFinishChanged",
+                        "override": false,
+                        "read": "notifyOnFinish",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setNotifyOnFinish"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 13,
+                        "lineNumber": 268,
+                        "name": "isNotifyOnFinishImmutable",
+                        "override": false,
+                        "read": "isNotifyOnFinishImmutable",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 14,
+                        "lineNumber": 299,
+                        "name": "notifyOnError",
+                        "notify": "notifyOnErrorChanged",
+                        "override": false,
+                        "read": "notifyOnError",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setNotifyOnError"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 15,
+                        "lineNumber": 300,
+                        "name": "isNotifyOnErrorImmutable",
+                        "override": false,
+                        "read": "isNotifyOnErrorImmutable",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    }
+                ],
+                "qualifiedClassName": "KDownloadManager::Settings",
+                "signals": [
+                    {
+                        "access": "public",
+                        "index": 0,
+                        "lineNumber": 332,
+                        "name": "downloadDirChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 1,
+                        "lineNumber": 334,
+                        "name": "closeToTrayChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 2,
+                        "lineNumber": 336,
+                        "name": "startMinimizedChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 3,
+                        "lineNumber": 338,
+                        "name": "maxConcurrentChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 4,
+                        "lineNumber": 340,
+                        "name": "connectionsPerServerChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 5,
+                        "lineNumber": 342,
+                        "name": "speedLimitKiBpsChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 6,
+                        "lineNumber": 344,
+                        "name": "notifyOnFinishChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 7,
+                        "lineNumber": 346,
+                        "name": "notifyOnErrorChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "KConfigSkeleton"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "kdownloadmanager.h",
         "outputRevision": 69
     }
 ]

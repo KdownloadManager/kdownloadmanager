@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 KDownloadManager Contributors
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name="kdownloadmanagerrc"/>
+    <group name="General">
+        <entry name="downloadDir" type="String">
+            <label>Carpeta de descargas predeterminada</label>
+            <default code="true">[]() {
+                QString dir = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
+                if (dir.isEmpty()) {
+                    dir = QStandardPaths::writableLocation(QStandardPaths::HomeLocation);
+                }
+                return dir;
+            }()</default>
+        </entry>
+        <entry name="closeToTray" type="Bool">
+            <label>Minimizar a la bandeja del sistema al cerrar la ventana</label>
+            <default>true</default>
+        </entry>
+        <entry name="startMinimized" type="Bool">
+            <label>Iniciar minimizado en la bandeja del sistema</label>
+            <default>false</default>
+        </entry>
+    </group>
+    <group name="Downloads">
+        <entry name="maxConcurrent" type="Int">
+            <label>Número máximo de descargas simultáneas</label>
+            <min>1</min>
+            <max>10</max>
+            <default>3</default>
+        </entry>
+        <entry name="connectionsPerServer" type="Int">
+            <label>Conexiones por servidor</label>
+            <min>1</min>
+            <max>16</max>
+            <default>8</default>
+        </entry>
+        <entry name="speedLimitKiBps" type="Int">
+            <label>Límite global de velocidad en KiB/s (0 = sin límite)</label>
+            <min>0</min>
+            <max>1048576</max>
+            <default>0</default>
+        </entry>
+    </group>
+    <group name="Notifications">
+        <entry name="notifyOnFinish" type="Bool">
+            <label>Mostrar notificación al completar una descarga</label>
+            <default>true</default>
+        </entry>
+        <entry name="notifyOnError" type="Bool">
+            <label>Mostrar notificación cuando falle una descarga</label>
+            <default>true</default>
+        </entry>
+    </group>
+</kcfg>

@@ -18,8 +18,6 @@ class Formatter : public QObject
     QML_SINGLETON
 
 public:
-    explicit Formatter(QObject *parent = nullptr);
-
     static Formatter *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
     static Formatter *instance();
 
@@ -28,6 +26,7 @@ public:
     Q_INVOKABLE QString formatDuration(qint64 seconds) const;
 
 private:
+    explicit Formatter(QObject *parent = nullptr);
     KFormat m_format;
 };
 

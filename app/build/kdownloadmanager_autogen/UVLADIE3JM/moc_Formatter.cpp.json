@@ -24,7 +24,7 @@
                     ],
                     "index": 0,
                     "isConst": true,
-                    "lineNumber": 26,
+                    "lineNumber": 24,
                     "name": "formatBytes",
                     "returnType": "QString"
                 },
@@ -38,7 +38,7 @@
                     ],
                     "index": 1,
                     "isConst": true,
-                    "lineNumber": 27,
+                    "lineNumber": 25,
                     "name": "formatSpeed",
                     "returnType": "QString"
                 },
@@ -52,7 +52,7 @@
                     ],
                     "index": 2,
                     "isConst": true,
-                    "lineNumber": 28,
+                    "lineNumber": 26,
                     "name": "formatDuration",
                     "returnType": "QString"
                 }

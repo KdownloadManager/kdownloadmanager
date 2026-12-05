@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "Aria2Manager.h"
+#include "Notifier.h"
+#include "kdownloadmanager.h"
+#include "TrayIcon.h"
 
 #include <KAboutData>
 #include <KDBusService>
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
-#include <KWindowSystem>
 
 #include <QApplication>
 #include <QIcon>
@@ -18,6 +20,7 @@
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
+    app.setQuitOnLastWindowClosed(false);
 
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("kdownloadmanager"));
 
@@ -44,32 +47,44 @@ int main(int argc, char *argv[])
 
     KDBusService service(KDBusService::Unique);
 
+    auto *settings = KDownloadManager::Settings::self();
+    const auto saveSettings = [settings]() {
+        settings->save();
+    };
+    QObject::connect(settings, &KDownloadManager::Settings::downloadDirChanged, &app, saveSettings);
+    QObject::connect(settings, &KDownloadManager::Settings::closeToTrayChanged, &app, saveSettings);
+    QObject::connect(settings, &KDownloadManager::Settings::startMinimizedChanged, &app, saveSettings);
+    QObject::connect(settings, &KDownloadManager::Settings::maxConcurrentChanged, &app, saveSettings);
+    QObject::connect(settings, &KDownloadManager::Settings::connectionsPerServerChanged, &app, saveSettings);
+    QObject::connect(settings, &KDownloadManager::Settings::speedLimitKiBpsChanged, &app, saveSettings);
+    QObject::connect(settings, &KDownloadManager::Settings::notifyOnFinishChanged, &app, saveSettings);
+    QObject::connect(settings, &KDownloadManager::Settings::notifyOnErrorChanged, &app, saveSettings);
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, settings, &KDownloadManager::Settings::save);
+
     auto *aria2 = KDownloadManager::Aria2Manager::instance();
     aria2->start();
     QObject::connect(&app, &QCoreApplication::aboutToQuit, aria2, &KDownloadManager::Aria2Manager::shutdown);
 
+    KDownloadManager::Notifier notifier;
+
     QQmlApplicationEngine engine;
     KLocalization::setupLocalizedContext(&engine);
 
-    QObject::connect(&service, &KDBusService::activateRequested, &engine,
-        [&engine](const QStringList &arguments, const QString &workingDirectory) {
+    QObject::connect(&service, &KDBusService::activateRequested, &app,
+        [](const QStringList &arguments, const QString &workingDirectory) {
             Q_UNUSED(arguments)
             Q_UNUSED(workingDirectory)
-            const auto rootObjects = engine.rootObjects();
-            if (rootObjects.isEmpty()) {
-                return;
-            }
-            if (auto *window = qobject_cast<QWindow *>(rootObjects.constFirst())) {
-                window->show();
-                window->raise();
-                KWindowSystem::activateWindow(window);
-            }
+            KDownloadManager::TrayIcon::instance()->showWindow();
         });
 
     engine.loadFromModule("io.github.kdownloadmanager", "Main");
     if (engine.rootObjects().isEmpty()) {
         return -1;
     }
+
+    auto *window = qobject_cast<QWindow *>(engine.rootObjects().constFirst());
+    KDownloadManager::TrayIcon::instance()->initialize(window);
+    aria2->setWindowVisible(!settings->startMinimized());
 
     return app.exec();
 }

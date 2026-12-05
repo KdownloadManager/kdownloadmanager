@@ -461,11 +461,17 @@ KF6KirigamiPlatform_DIR:PATH=/usr/lib64/cmake/KF6KirigamiPlatform
 //The directory containing a CMake configuration file for KF6Kirigami.
 KF6Kirigami_DIR:PATH=/usr/lib64/cmake/KF6Kirigami
 
+//The directory containing a CMake configuration file for KF6Notifications.
+KF6Notifications_DIR:PATH=/usr/lib64/cmake/KF6Notifications
+
 //The directory containing a CMake configuration file for KF6Service.
 KF6Service_DIR:PATH=/usr/lib64/cmake/KF6Service
 
 //The directory containing a CMake configuration file for KF6Solid.
 KF6Solid_DIR:PATH=/usr/lib64/cmake/KF6Solid
+
+//The directory containing a CMake configuration file for KF6StatusNotifierItem.
+KF6StatusNotifierItem_DIR:PATH=/usr/lib64/cmake/KF6StatusNotifierItem
 
 //The directory containing a CMake configuration file for KF6WidgetsAddons.
 KF6WidgetsAddons_DIR:PATH=/usr/lib64/cmake/KF6WidgetsAddons
@@ -596,6 +602,9 @@ Qt6QuickTools_DIR:PATH=/usr/lib64/cmake/Qt6QuickTools
 
 //The directory containing a CMake configuration file for Qt6Quick.
 Qt6Quick_DIR:PATH=/usr/lib64/cmake/Qt6Quick
+
+//The directory containing a CMake configuration file for Qt6Sql.
+Qt6Sql_DIR:PATH=/usr/lib64/cmake/Qt6Sql
 
 //The directory containing a CMake configuration file for Qt6WebSockets.
 Qt6WebSockets_DIR:PATH=/usr/lib64/cmake/Qt6WebSockets
@@ -1195,7 +1204,9 @@ CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 //Details about finding Gettext
 FIND_PACKAGE_MESSAGE_DETAILS_Gettext:INTERNAL=[/usr/bin/msgmerge][/usr/bin/msgfmt][v1.0()]
 //Details about finding KF6
-FIND_PACKAGE_MESSAGE_DETAILS_KF6:INTERNAL=[success][found components: CoreAddons I18n DBusAddons KIO Kirigami WindowSystem ][v6.32.0(6.10.0)]
+FIND_PACKAGE_MESSAGE_DETAILS_KF6:INTERNAL=[success][found components: Config CoreAddons I18n DBusAddons KIO Kirigami Notifications StatusNotifierItem WindowSystem ][v6.32.0(6.10.0)]
+//Details about finding KF6Config
+FIND_PACKAGE_MESSAGE_DETAILS_KF6Config:INTERNAL=[/usr/lib64/cmake/KF6Config/KF6ConfigConfig.cmake][v6.32.0()]
 //Details about finding KF6CoreAddons
 FIND_PACKAGE_MESSAGE_DETAILS_KF6CoreAddons:INTERNAL=[/usr/lib64/cmake/KF6CoreAddons/KF6CoreAddonsConfig.cmake][v6.32.0()]
 //Details about finding KF6DBusAddons
@@ -1206,6 +1217,10 @@ FIND_PACKAGE_MESSAGE_DETAILS_KF6I18n:INTERNAL=[/usr/lib64/cmake/KF6I18n/KF6I18nC
 FIND_PACKAGE_MESSAGE_DETAILS_KF6KIO:INTERNAL=[/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake][v6.32.0()]
 //Details about finding KF6Kirigami
 FIND_PACKAGE_MESSAGE_DETAILS_KF6Kirigami:INTERNAL=[/usr/lib64/cmake/KF6Kirigami/KF6KirigamiConfig.cmake][v6.32.0()]
+//Details about finding KF6Notifications
+FIND_PACKAGE_MESSAGE_DETAILS_KF6Notifications:INTERNAL=[/usr/lib64/cmake/KF6Notifications/KF6NotificationsConfig.cmake][v6.32.0()]
+//Details about finding KF6StatusNotifierItem
+FIND_PACKAGE_MESSAGE_DETAILS_KF6StatusNotifierItem:INTERNAL=[/usr/lib64/cmake/KF6StatusNotifierItem/KF6StatusNotifierItemConfig.cmake][v6.32.0()]
 //Details about finding KF6WindowSystem
 FIND_PACKAGE_MESSAGE_DETAILS_KF6WindowSystem:INTERNAL=[/usr/lib64/cmake/KF6WindowSystem/KF6WindowSystemConfig.cmake][v6.32.0()]
 //Details about finding OpenGL
@@ -2113,6 +2128,8 @@ QT_FEATURE_splashscreen:INTERNAL=ON
 QT_FEATURE_splitter:INTERNAL=ON
 //Qt feature: sql (from target Qt6::Core)
 QT_FEATURE_sql:INTERNAL=ON
+//Qt feature: sqlmodel (from target Qt6::Sql)
+QT_FEATURE_sqlmodel:INTERNAL=ON
 //Qt feature: sse2 (from target Qt6::Core)
 QT_FEATURE_sse2:INTERNAL=ON
 //Qt feature: sse3 (from target Qt6::Core)

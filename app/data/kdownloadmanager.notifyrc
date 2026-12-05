@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 KDownloadManager Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Global]
+IconName=folder-download
+Name=KDownloadManager
+Comment=Native download manager for KDE Plasma
+Comment[es]=Gestor de descargas nativo para KDE Plasma
+
+[Event/downloadCompleted]
+Name=Download completed
+Name[es]=Descarga completada
+Comment=A download has finished successfully
+Comment[es]=Se ha completado una descarga
+Action=Popup
+
+[Event/downloadFailed]
+Name=Download failed
+Name[es]=Descarga fallida
+Comment=A download has failed with an error
+Comment[es]=Ha ocurrido un error en una descarga
+Action=Popup

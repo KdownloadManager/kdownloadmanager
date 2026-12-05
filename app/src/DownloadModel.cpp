@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "DownloadModel.h"
+#include "kdownloadmanager.h"
 
 #include <QClipboard>
 #include <QGuiApplication>
@@ -135,6 +136,33 @@ qint64 DownloadModel::totalSpeed() const
 qint64 DownloadModel::nextId()
 {
     return m_nextId++;
+}
+
+void DownloadModel::setInitialItems(const QVector<DownloadItem> &items)
+{
+    beginResetModel();
+    m_items = items;
+    m_idIndex.clear();
+    m_gidIndex.clear();
+    qint64 maxId = 0;
+    for (int i = 0; i < m_items.size(); ++i) {
+        const DownloadItem &item = m_items.at(i);
+        m_idIndex.insert(item.id, i);
+        if (!item.gid.isEmpty()) {
+            m_gidIndex.insert(item.gid, i);
+        }
+        if (item.id > maxId) {
+            maxId = item.id;
+        }
+    }
+    m_nextId = maxId + 1;
+    endResetModel();
+    recalculateCounts();
+}
+
+QVector<DownloadItem> DownloadModel::allItems() const
+{
+    return m_items;
 }
 
 void DownloadModel::addOrUpdateItem(const DownloadItem &item)
@@ -313,6 +341,10 @@ QVariantMap DownloadModel::get(int row) const
 
 QString DownloadModel::defaultDownloadDir() const
 {
+    const QString configuredDir = Settings::self()->downloadDir().trimmed();
+    if (!configuredDir.isEmpty()) {
+        return configuredDir;
+    }
     QString dir = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
     if (dir.isEmpty()) {
         dir = QStandardPaths::writableLocation(QStandardPaths::HomeLocation);

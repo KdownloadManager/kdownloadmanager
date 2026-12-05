@@ -5,6 +5,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import io.github.kdownloadmanager
@@ -17,11 +18,22 @@ Kirigami.ScrollablePage {
     property double pendingDeleteId: -1
     property string pendingDeleteFilename: ""
 
+    readonly property bool searchHasFocus: searchField.activeFocus
+
+    function focusSearchField() {
+        searchField.forceActiveFocus()
+        searchField.selectAll()
+    }
+
+    function resetSelection() {
+        downloadsView.currentIndex = -1
+    }
+
     function toggleSelectedPauseResume() {
         if (downloadsView.currentIndex < 0) {
             return
         }
-        const item = DownloadModel.get(downloadsView.currentIndex)
+        const item = DownloadFilterModel.get(downloadsView.currentIndex)
         if (!item || !item.id) {
             return
         }
@@ -36,7 +48,7 @@ Kirigami.ScrollablePage {
         if (downloadsView.currentIndex < 0) {
             return
         }
-        const item = DownloadModel.get(downloadsView.currentIndex)
+        const item = DownloadFilterModel.get(downloadsView.currentIndex)
         if (!item || !item.id) {
             return
         }
@@ -45,6 +57,11 @@ Kirigami.ScrollablePage {
         } else {
             Aria2Manager.cancelDownload(item.id)
         }
+    }
+
+    Shortcut {
+        sequences: [StandardKey.Find]
+        onActivated: page.focusSearchField()
     }
 
     actions: [
@@ -75,11 +92,28 @@ Kirigami.ScrollablePage {
         }
     ]
 
-    header: Kirigami.InlineMessage {
+    header: ColumnLayout {
         width: page.width
-        type: Kirigami.MessageType.Error
-        text: Aria2Manager.aria2Error
-        visible: Aria2Manager.aria2Error.length > 0
+        spacing: 0
+
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            type: Kirigami.MessageType.Error
+            text: Aria2Manager.aria2Error
+            visible: Aria2Manager.aria2Error.length > 0
+        }
+
+        QQC2.ToolBar {
+            Layout.fillWidth: true
+
+            contentItem: Kirigami.SearchField {
+                id: searchField
+                Layout.fillWidth: true
+                placeholderText: KI18n.i18n("Buscar por nombre o URL… (Ctrl+F)")
+                text: DownloadFilterModel.searchQuery
+                onTextChanged: DownloadFilterModel.searchQuery = text
+            }
+        }
     }
 
     Kirigami.PromptDialog {
@@ -99,7 +133,7 @@ Kirigami.ScrollablePage {
 
     ListView {
         id: downloadsView
-        model: DownloadModel
+        model: DownloadFilterModel
         currentIndex: -1
         clip: true
         reuseItems: false
@@ -119,14 +153,28 @@ Kirigami.ScrollablePage {
             anchors.centerIn: parent
             width: parent.width - (Kirigami.Units.largeSpacing * 4)
             visible: downloadsView.count === 0
-            icon.name: "folder-download"
-            text: KI18n.i18n("No hay descargas")
-            explanation: KI18n.i18n("Añade una URL o descarga algo desde el navegador")
-            helpfulAction: Kirigami.Action {
-                icon.name: "list-add"
-                text: KI18n.i18n("Añadir URL")
-                onTriggered: page.addUrlRequested()
-            }
+            icon.name: DownloadModel.totalCount === 0 ? "folder-download" : "edit-find"
+            text: DownloadModel.totalCount === 0
+                ? KI18n.i18n("No hay descargas")
+                : KI18n.i18n("No hay descargas que coincidan")
+            explanation: DownloadModel.totalCount === 0
+                ? KI18n.i18n("Añade una URL o descarga algo desde el navegador")
+                : KI18n.i18n("Prueba a cambiar el filtro o el texto de búsqueda")
+            helpfulAction: DownloadModel.totalCount === 0 ? addAction : (DownloadFilterModel.searchQuery.length > 0 ? clearSearchAction : null)
         }
+    }
+
+    Kirigami.Action {
+        id: addAction
+        icon.name: "list-add"
+        text: KI18n.i18n("Añadir URL")
+        onTriggered: page.addUrlRequested()
+    }
+
+    Kirigami.Action {
+        id: clearSearchAction
+        icon.name: "edit-clear"
+        text: KI18n.i18n("Limpiar búsqueda")
+        onTriggered: searchField.text = ""
     }
 }

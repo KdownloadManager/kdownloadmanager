@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/kdownloadmanager">
+    <file alias="kdownloadmanager.notifyrc">/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.notifyrc</file>
+  </qresource>
+</RCC>
+

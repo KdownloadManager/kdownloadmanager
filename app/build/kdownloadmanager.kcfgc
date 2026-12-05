@@ -1,0 +1,9 @@
+Mutators=true
+Singleton=true
+Notifiers=true
+GenerateProperties=true
+QmlRegistration=true
+File=kdownloadmanager.kcfg
+ClassName=Settings
+NameSpace=KDownloadManager
+SourceIncludeFiles=QStandardPaths

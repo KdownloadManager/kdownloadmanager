@@ -3,11 +3,13 @@
 
 #pragma once
 
+#include <QElapsedTimer>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QObject>
 #include <QProcess>
 #include <QQmlEngine>
+#include <QSet>
 #include <QTimer>
 #include <QWebSocket>
 
@@ -28,7 +30,6 @@ class Aria2Manager : public QObject
     Q_PROPERTY(QString aria2Error READ aria2Error NOTIFY aria2ErrorChanged)
 
 public:
-    explicit Aria2Manager(QObject *parent = nullptr);
     ~Aria2Manager() override;
 
     static Aria2Manager *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
@@ -60,6 +61,7 @@ public:
 
     Q_INVOKABLE void pauseAll();
     Q_INVOKABLE void resumeAll();
+    Q_INVOKABLE void pauseAllAndQuit();
     Q_INVOKABLE void clearCompleted();
 
     Q_INVOKABLE void openFile(qint64 id);
@@ -71,6 +73,8 @@ public:
 Q_SIGNALS:
     void rpcConnectedChanged();
     void aria2ErrorChanged();
+    void downloadCompleted(qint64 id);
+    void downloadFailed(qint64 id);
 
 private Q_SLOTS:
     void onSocketConnected();
@@ -82,6 +86,8 @@ private Q_SLOTS:
     void pollStatus();
 
 private:
+    explicit Aria2Manager(QObject *parent = nullptr);
+
     struct PendingAddRequest {
         qint64 itemId = 0;
         QString url;
@@ -90,6 +96,7 @@ private:
         QString referrer;
         QString userAgent;
         QString cookies;
+        bool startPaused = false;
     };
 
     using RpcCallback = std::function<void(const QJsonValue &result, const QJsonObject &error)>;
@@ -99,7 +106,10 @@ private:
     void sendAddUriRequest(const PendingAddRequest &req);
     void flushPendingAdds();
     void handleNotification(const QString &method, const QJsonArray &params);
-    void applyAria2StatusList(const QJsonArray &entries);
+    void applyGlobalOptions();
+    void applyAria2StatusList(const QJsonArray &entries, QSet<QString> *seenGids = nullptr);
+    void reconcileSessionAfterStartup(const QSet<QString> &seenGids);
+    void persistItem(qint64 id);
     static QString mapAria2Status(const QString &aria2Status);
     static QString generateSecret(int length);
     static quint16 findFreePort();
@@ -109,12 +119,14 @@ private:
     QWebSocket m_socket;
     QTimer m_pollTimer;
     QTimer m_reconnectTimer;
+    QElapsedTimer m_dbSyncTimer;
 
     QString m_secret;
     QString m_sessionFile;
     quint16 m_port = 0;
     bool m_rpcConnected = false;
     bool m_shuttingDown = false;
+    bool m_initialReconcilePending = false;
     int m_reconnectAttempts = 0;
     qint64 m_rpcSeq = 0;
     QString m_aria2Error;
