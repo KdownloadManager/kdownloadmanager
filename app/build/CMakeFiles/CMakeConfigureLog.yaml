@@ -21509,3 +21509,3374 @@ events:
       CMAKE_SYSTEM_INCLUDE_PATH:
         - "/usr/include/X11"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.ki18n-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:38 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/ki18n/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/ki18n/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.kirigami-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:39 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/kirigami/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/kirigami/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.kirigamiaddons.formcard-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:40 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/kirigamiaddons/formcard/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/kirigamiaddons/formcard/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/lib64/cmake/Qt6/Qt6Config.cmake:267 (find_package)"
+      - "CMakeLists.txt:21 (find_package)"
+    name: "Qt6WebSockets"
+    configs:
+      -
+        filename: "Qt6WebSockets.cps"
+        kind: "cps"
+      -
+        filename: "qt6websockets.cps"
+        kind: "cps"
+      -
+        filename: "Qt6WebSocketsConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "qt6websockets-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.10.0"
+      version_complete: "6.10.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "Qt6WebSockets"
+      search_paths:
+        - "/usr/lib64/cmake"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: false
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/Qt6WebSocketsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/qt6websockets-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/Qt6WebSockets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/qt6websockets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/Qt6WebSockets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/qt6websockets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/Qt6WebSockets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/qt6websockets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cmake/Qt6WebSocketsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cmake/qt6websockets-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cmake/Qt6WebSocketsPrivate/Qt6WebSocketsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cmake/Qt6WebSocketsPrivate/qt6websockets-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/Qt6WebSockets/Qt6WebSocketsConfig.cmake"
+      mode: "config"
+      version: "6.11.2"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:41 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6Config"
+    configs:
+      -
+        filename: "KF6Config.cps"
+        kind: "cps"
+      -
+        filename: "kf6config.cps"
+        kind: "cps"
+      -
+        filename: "KF6ConfigConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6config-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.32.0"
+      version_complete: "6.32.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6Config"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6ConfigConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6config-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6ConfigConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6config-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6ConfigConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6config-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6ConfigConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6config-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6ConfigConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6config-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6Config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6config.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cmake/KF6ConfigWidgets/KF6ConfigConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cmake/KF6ConfigWidgets/kf6config-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6Config/KF6ConfigConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6Bookmarks/KF6BookmarksConfig.cmake:38 (find_dependency)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:62 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6WidgetsAddons"
+    configs:
+      -
+        filename: "KF6WidgetsAddons.cps"
+        kind: "cps"
+      -
+        filename: "kf6widgetsaddons.cps"
+        kind: "cps"
+      -
+        filename: "KF6WidgetsAddonsConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6widgetsaddons-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.32.0"
+      version_complete: "6.32.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6WidgetsAddons"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6WidgetsAddonsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6widgetsaddons-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6WidgetsAddonsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6widgetsaddons-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6WidgetsAddonsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6widgetsaddons-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6WidgetsAddonsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6widgetsaddons-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6WidgetsAddonsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6widgetsaddons-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6WidgetsAddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6widgetsaddons.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6WidgetsAddons/KF6WidgetsAddonsConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6Bookmarks/KF6BookmarksConfig.cmake:41 (find_dependency)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:62 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "Qt6Xml"
+    configs:
+      -
+        filename: "Qt6Xml.cps"
+        kind: "cps"
+      -
+        filename: "qt6xml.cps"
+        kind: "cps"
+      -
+        filename: "Qt6XmlConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "qt6xml-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.10.0"
+      version_complete: "6.10.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "Qt6Xml"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/Qt6XmlConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/qt6xml-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/Qt6XmlConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/qt6xml-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Qt6XmlConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/qt6xml-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/Qt6XmlConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/qt6xml-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/Qt6XmlConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/qt6xml-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/Qt6Xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/qt6xml.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/Qt6Xml/Qt6XmlConfig.cmake"
+      mode: "config"
+      version: "6.11.2"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:62 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6Bookmarks"
+    configs:
+      -
+        filename: "KF6Bookmarks.cps"
+        kind: "cps"
+      -
+        filename: "kf6bookmarks.cps"
+        kind: "cps"
+      -
+        filename: "KF6BookmarksConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6bookmarks-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.32.0"
+      version_complete: "6.32.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6Bookmarks"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6BookmarksConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6bookmarks-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6BookmarksConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6bookmarks-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6BookmarksConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6bookmarks-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6BookmarksConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6bookmarks-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6BookmarksConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6bookmarks-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6Bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6bookmarks.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6Bookmarks/KF6BookmarksConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:63 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6Completion"
+    configs:
+      -
+        filename: "KF6Completion.cps"
+        kind: "cps"
+      -
+        filename: "kf6completion.cps"
+        kind: "cps"
+      -
+        filename: "KF6CompletionConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6completion-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.32.0"
+      version_complete: "6.32.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6Completion"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6CompletionConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6completion-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6CompletionConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6completion-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6CompletionConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6completion-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6CompletionConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6completion-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6CompletionConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6completion-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6Completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6completion.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6Completion/KF6CompletionConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:64 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6ItemViews"
+    configs:
+      -
+        filename: "KF6ItemViews.cps"
+        kind: "cps"
+      -
+        filename: "kf6itemviews.cps"
+        kind: "cps"
+      -
+        filename: "KF6ItemViewsConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6itemviews-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.32.0"
+      version_complete: "6.32.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6ItemViews"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6ItemViewsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6itemviews-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6ItemViewsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6itemviews-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6ItemViewsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6itemviews-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6ItemViewsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6itemviews-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6ItemViewsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6itemviews-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6ItemViews.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6itemviews.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6ItemViews/KF6ItemViewsConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:65 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6JobWidgets"
+    configs:
+      -
+        filename: "KF6JobWidgets.cps"
+        kind: "cps"
+      -
+        filename: "kf6jobwidgets.cps"
+        kind: "cps"
+      -
+        filename: "KF6JobWidgetsConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6jobwidgets-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.32.0"
+      version_complete: "6.32.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6JobWidgets"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6JobWidgetsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6jobwidgets-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6JobWidgetsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6jobwidgets-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6JobWidgetsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6jobwidgets-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6JobWidgetsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6jobwidgets-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6JobWidgetsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6jobwidgets-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6JobWidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6jobwidgets.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6JobWidgets/KF6JobWidgetsConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:66 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6Solid"
+    configs:
+      -
+        filename: "KF6Solid.cps"
+        kind: "cps"
+      -
+        filename: "kf6solid.cps"
+        kind: "cps"
+      -
+        filename: "KF6SolidConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6solid-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.32.0"
+      version_complete: "6.32.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6Solid"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6SolidConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6solid-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6SolidConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6solid-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6SolidConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6solid-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6SolidConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6solid-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6SolidConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6solid-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6Solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6solid.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6Solid/KF6SolidConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake:68 (find_dependency)"
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6Service"
+    configs:
+      -
+        filename: "KF6Service.cps"
+        kind: "cps"
+      -
+        filename: "kf6service.cps"
+        kind: "cps"
+      -
+        filename: "KF6ServiceConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6service-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.32.0"
+      version_complete: "6.32.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6Service"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6ServiceConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6service-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6ServiceConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6service-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6ServiceConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6service-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6ServiceConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6service-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6ServiceConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6service-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6Service.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6service.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6Service/KF6ServiceConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_MODULE_PATH:
+        - "/usr/share/ECM/modules/"
+        - "/usr/share/ECM/find-modules/"
+        - "/usr/share/ECM/kde-modules"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+        - "/usr/lib64/cmake/Qt6"
+        - "/usr/lib64/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules"
+        - "/usr/lib64/cmake/Qt6/3rdparty/kwin"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/ECM/find-modules/FindKF6.cmake:55 (find_package)"
+      - "CMakeLists.txt:32 (find_package)"
+    name: "KF6KIO"
+    configs:
+      -
+        filename: "KF6KIO.cps"
+        kind: "cps"
+      -
+        filename: "kf6kio.cps"
+        kind: "cps"
+      -
+        filename: "KF6KIOConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kf6kio-config.cmake"
+        kind: "cmake"
+    version_request:
+      version: "6.10.0"
+      version_complete: "6.10.0"
+      exact: false
+    settings:
+      required: "optional"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "KF6KIO"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/KF6KIOConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/kf6kio-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib64/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/lib/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/CMakeFiles/pkgRedirects/share/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/KF6KIOConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/kf6kio-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib64/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/lib/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/.local/share/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/KF6KIOConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/kf6kio-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib64/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/lib/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/alejandro/share/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KF6KIOConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kf6kio-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KF6KIOConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kf6kio-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/KF6KIO.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kf6kio.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake"
+      mode: "config"
+      version: "6.32.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/FindQtQuick.Dialogs-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:41 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/QtQuick/Dialogs/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/QtQuick/Dialogs/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.ki18n-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:42 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/ki18n/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/ki18n/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.kirigami-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:43 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/kirigami/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/kirigami/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.kirigamiaddons.formcard-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:44 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/kirigamiaddons/formcard/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/kirigamiaddons/formcard/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/FindQtQuick.Dialogs-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:41 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/QtQuick/Dialogs/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/QtQuick/Dialogs/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.ki18n-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:42 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/ki18n/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/ki18n/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.kirigami-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:43 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/kirigami/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/kirigami/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.kirigamiaddons.formcard-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:44 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/kirigamiaddons/formcard/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/kirigamiaddons/formcard/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...

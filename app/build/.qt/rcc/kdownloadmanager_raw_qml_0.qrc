@@ -2,6 +2,8 @@
   <qresource prefix="/qt/qml/io/github/kdownloadmanager/">
     <file alias="Main.qml">/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/Main.qml</file>
     <file alias="DownloadsPage.qml">/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/DownloadsPage.qml</file>
+    <file alias="DownloadDelegate.qml">/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/DownloadDelegate.qml</file>
+    <file alias="AddDownloadDialog.qml">/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/AddDownloadDialog.qml</file>
   </qresource>
 </RCC>
 

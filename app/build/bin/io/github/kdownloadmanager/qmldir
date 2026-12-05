@@ -3,5 +3,7 @@ typeinfo kdownloadmanager.qmltypes
 prefer :/qt/qml/io/github/kdownloadmanager/
 Main 254.0 Main.qml
 DownloadsPage 254.0 DownloadsPage.qml
+DownloadDelegate 254.0 DownloadDelegate.qml
+AddDownloadDialog 254.0 AddDownloadDialog.qml
 depends QtQuick
 

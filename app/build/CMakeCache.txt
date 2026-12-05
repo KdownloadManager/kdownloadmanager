@@ -428,6 +428,15 @@ KDownloadManager_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 KDownloadManager_SOURCE_DIR:STATIC=/home/alejandro/Personal/Proyectos/KDownloadManager/app
 
+//The directory containing a CMake configuration file for KF6Bookmarks.
+KF6Bookmarks_DIR:PATH=/usr/lib64/cmake/KF6Bookmarks
+
+//The directory containing a CMake configuration file for KF6Completion.
+KF6Completion_DIR:PATH=/usr/lib64/cmake/KF6Completion
+
+//The directory containing a CMake configuration file for KF6Config.
+KF6Config_DIR:PATH=/usr/lib64/cmake/KF6Config
+
 //The directory containing a CMake configuration file for KF6CoreAddons.
 KF6CoreAddons_DIR:PATH=/usr/lib64/cmake/KF6CoreAddons
 
@@ -437,11 +446,29 @@ KF6DBusAddons_DIR:PATH=/usr/lib64/cmake/KF6DBusAddons
 //The directory containing a CMake configuration file for KF6I18n.
 KF6I18n_DIR:PATH=/usr/lib64/cmake/KF6I18n
 
+//The directory containing a CMake configuration file for KF6ItemViews.
+KF6ItemViews_DIR:PATH=/usr/lib64/cmake/KF6ItemViews
+
+//The directory containing a CMake configuration file for KF6JobWidgets.
+KF6JobWidgets_DIR:PATH=/usr/lib64/cmake/KF6JobWidgets
+
+//The directory containing a CMake configuration file for KF6KIO.
+KF6KIO_DIR:PATH=/usr/lib64/cmake/KF6KIO
+
 //The directory containing a CMake configuration file for KF6KirigamiPlatform.
 KF6KirigamiPlatform_DIR:PATH=/usr/lib64/cmake/KF6KirigamiPlatform
 
 //The directory containing a CMake configuration file for KF6Kirigami.
 KF6Kirigami_DIR:PATH=/usr/lib64/cmake/KF6Kirigami
+
+//The directory containing a CMake configuration file for KF6Service.
+KF6Service_DIR:PATH=/usr/lib64/cmake/KF6Service
+
+//The directory containing a CMake configuration file for KF6Solid.
+KF6Solid_DIR:PATH=/usr/lib64/cmake/KF6Solid
+
+//The directory containing a CMake configuration file for KF6WidgetsAddons.
+KF6WidgetsAddons_DIR:PATH=/usr/lib64/cmake/KF6WidgetsAddons
 
 //The directory containing a CMake configuration file for KF6WindowSystem.
 KF6WindowSystem_DIR:PATH=/usr/lib64/cmake/KF6WindowSystem
@@ -570,11 +597,17 @@ Qt6QuickTools_DIR:PATH=/usr/lib64/cmake/Qt6QuickTools
 //The directory containing a CMake configuration file for Qt6Quick.
 Qt6Quick_DIR:PATH=/usr/lib64/cmake/Qt6Quick
 
+//The directory containing a CMake configuration file for Qt6WebSockets.
+Qt6WebSockets_DIR:PATH=/usr/lib64/cmake/Qt6WebSockets
+
 //The directory containing a CMake configuration file for Qt6WidgetsTools.
 Qt6WidgetsTools_DIR:PATH=/usr/lib64/cmake/Qt6WidgetsTools
 
 //The directory containing a CMake configuration file for Qt6Widgets.
 Qt6Widgets_DIR:PATH=/usr/lib64/cmake/Qt6Widgets
+
+//The directory containing a CMake configuration file for Qt6Xml.
+Qt6Xml_DIR:PATH=/usr/lib64/cmake/Qt6Xml
 
 //The directory containing a CMake configuration file for Qt6.
 Qt6_DIR:PATH=/usr/lib64/cmake/Qt6
@@ -1162,13 +1195,15 @@ CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 //Details about finding Gettext
 FIND_PACKAGE_MESSAGE_DETAILS_Gettext:INTERNAL=[/usr/bin/msgmerge][/usr/bin/msgfmt][v1.0()]
 //Details about finding KF6
-FIND_PACKAGE_MESSAGE_DETAILS_KF6:INTERNAL=[success][found components: CoreAddons I18n DBusAddons Kirigami WindowSystem ][v6.32.0(6.10.0)]
+FIND_PACKAGE_MESSAGE_DETAILS_KF6:INTERNAL=[success][found components: CoreAddons I18n DBusAddons KIO Kirigami WindowSystem ][v6.32.0(6.10.0)]
 //Details about finding KF6CoreAddons
 FIND_PACKAGE_MESSAGE_DETAILS_KF6CoreAddons:INTERNAL=[/usr/lib64/cmake/KF6CoreAddons/KF6CoreAddonsConfig.cmake][v6.32.0()]
 //Details about finding KF6DBusAddons
 FIND_PACKAGE_MESSAGE_DETAILS_KF6DBusAddons:INTERNAL=[/usr/lib64/cmake/KF6DBusAddons/KF6DBusAddonsConfig.cmake][v6.32.0()]
 //Details about finding KF6I18n
 FIND_PACKAGE_MESSAGE_DETAILS_KF6I18n:INTERNAL=[/usr/lib64/cmake/KF6I18n/KF6I18nConfig.cmake][v6.32.0()]
+//Details about finding KF6KIO
+FIND_PACKAGE_MESSAGE_DETAILS_KF6KIO:INTERNAL=[/usr/lib64/cmake/KF6KIO/KF6KIOConfig.cmake][v6.32.0()]
 //Details about finding KF6Kirigami
 FIND_PACKAGE_MESSAGE_DETAILS_KF6Kirigami:INTERNAL=[/usr/lib64/cmake/KF6Kirigami/KF6KirigamiConfig.cmake][v6.32.0()]
 //Details about finding KF6WindowSystem
@@ -1179,6 +1214,8 @@ FIND_PACKAGE_MESSAGE_DETAILS_OpenGL:INTERNAL=[/usr/lib64/libOpenGL.so][/usr/lib6
 FIND_PACKAGE_MESSAGE_DETAILS_OpenMP:INTERNAL=[TRUE][ ][v5.2()]
 //Details about finding OpenMP_CXX
 FIND_PACKAGE_MESSAGE_DETAILS_OpenMP_CXX:INTERNAL=[-fopenmp][/usr/lib/gcc/x86_64-redhat-linux/16/libgomp.so][/usr/lib64/libpthread.a][v5.2()]
+//Details about finding QtQuick.Dialogs-QMLModule
+FIND_PACKAGE_MESSAGE_DETAILS_QtQuick.Dialogs-QMLModule:INTERNAL=[TRUE][ ][v()]
 //Details about finding WrapAtomic
 FIND_PACKAGE_MESSAGE_DETAILS_WrapAtomic:INTERNAL=[1][v()]
 //Details about finding WrapOpenGL
@@ -1505,6 +1542,8 @@ QT_FEATURE_dnslookup:INTERNAL=ON
 QT_FEATURE_doc_snippets:INTERNAL=OFF
 //Qt feature: dockwidget (from target Qt6::Widgets)
 QT_FEATURE_dockwidget:INTERNAL=ON
+//Qt feature: dom (from target Qt6::Xml)
+QT_FEATURE_dom:INTERNAL=ON
 //Qt feature: doubleconversion (from target Qt6::Core)
 QT_FEATURE_doubleconversion:INTERNAL=ON
 //Qt feature: draganddrop (from target Qt6::Gui)
@@ -2300,6 +2339,8 @@ QT_FEATURE_wayland_shm_emulation_server_buffer:INTERNAL=ON
 QT_FEATURE_wayland_vulkan_server_buffer:INTERNAL=ON
 //Qt feature: waylandscanner (from target Qt6::Gui)
 QT_FEATURE_waylandscanner:INTERNAL=ON
+//Qt feature: websockets_qml (from target Qt6::WebSockets)
+QT_FEATURE_websockets_qml:INTERNAL=ON
 //Qt feature: whatsthis (from target Qt6::Gui)
 QT_FEATURE_whatsthis:INTERNAL=ON
 //Qt feature: wheelevent (from target Qt6::Gui)

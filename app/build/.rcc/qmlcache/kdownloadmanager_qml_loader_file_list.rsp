@@ -4,3 +4,5 @@
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/.qt/rcc/kdownloadmanager_raw_qml_0.qrc
 /qt/qml/io/github/kdownloadmanager/Main.qml
 /qt/qml/io/github/kdownloadmanager/DownloadsPage.qml
+/qt/qml/io/github/kdownloadmanager/DownloadDelegate.qml
+/qt/qml/io/github/kdownloadmanager/AddDownloadDialog.qml

@@ -15,5 +15,7 @@
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/.qt/rcc/kdownloadmanager_raw_qml_0.qrc
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/Main.qml
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/DownloadsPage.qml
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/DownloadDelegate.qml
+/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/AddDownloadDialog.qml
 --json
 /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/kdownloadmanager_qmllint.json

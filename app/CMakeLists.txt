@@ -21,9 +21,11 @@ include(ECMFindQmlModule)
 find_package(Qt6 6.10.0 REQUIRED COMPONENTS
     Core
     Gui
+    Network
     Qml
     Quick
     QuickControls2
+    WebSockets
     Widgets
 )
 
@@ -31,10 +33,12 @@ find_package(KF6 6.10.0 REQUIRED COMPONENTS
     CoreAddons
     I18n
     DBusAddons
+    KIO
     Kirigami
     WindowSystem
 )
 
+ecm_find_qmlmodule(QtQuick.Dialogs REQUIRED)
 ecm_find_qmlmodule(org.kde.ki18n REQUIRED)
 ecm_find_qmlmodule(org.kde.kirigami REQUIRED)
 ecm_find_qmlmodule(org.kde.kirigamiaddons.formcard REQUIRED)
@@ -43,6 +47,13 @@ qt_policy(SET QTP0001 NEW)
 
 add_executable(kdownloadmanager
     src/main.cpp
+    src/Aria2Manager.cpp
+    src/Aria2Manager.h
+    src/DownloadItem.h
+    src/DownloadModel.cpp
+    src/DownloadModel.h
+    src/Formatter.cpp
+    src/Formatter.h
 )
 
 ecm_add_qml_module(kdownloadmanager
@@ -53,19 +64,30 @@ ecm_add_qml_module(kdownloadmanager
 ecm_target_qml_sources(kdownloadmanager SOURCES
     qml/Main.qml
     qml/DownloadsPage.qml
+    qml/DownloadDelegate.qml
+    qml/AddDownloadDialog.qml
+)
+
+target_include_directories(kdownloadmanager PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
 target_link_libraries(kdownloadmanager PRIVATE
     Qt6::Core
     Qt6::Gui
+    Qt6::Network
     Qt6::Qml
     Qt6::Quick
     Qt6::QuickControls2
+    Qt6::WebSockets
     Qt6::Widgets
     KF6::CoreAddons
     KF6::I18n
     KF6::I18nQml
     KF6::DBusAddons
+    KF6::KIOCore
+    KF6::KIOGui
+    KF6::KIOWidgets
     KF6::Kirigami
     KF6::WindowSystem
 )

@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
+import QtQuick.Window
 import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard as FormCard
+import io.github.kdownloadmanager
 
 Kirigami.ApplicationWindow {
     id: root
@@ -18,6 +20,16 @@ Kirigami.ApplicationWindow {
 
     property string currentFilter: "all"
     property string currentFilterTitle: KI18n.i18n("Todas")
+
+    function updateAria2PollingRate() {
+        const isVisible = root.visible
+            && root.visibility !== Window.Minimized
+            && root.visibility !== Window.Hidden
+        Aria2Manager.setWindowVisible(isVisible)
+    }
+
+    onVisibleChanged: updateAria2PollingRate()
+    onVisibilityChanged: updateAria2PollingRate()
 
     function selectFilter(filterId, filterTitle) {
         currentFilter = filterId
@@ -34,6 +46,52 @@ Kirigami.ApplicationWindow {
         pageStack.layers.push(component)
     }
 
+    Shortcut {
+        sequences: [StandardKey.Quit]
+        onActivated: Qt.quit()
+    }
+
+    Shortcut {
+        sequence: "Space"
+        enabled: !addDownloadDialog.opened
+        onActivated: downloadsPage.toggleSelectedPauseResume()
+    }
+
+    Shortcut {
+        sequences: [StandardKey.Delete]
+        enabled: !addDownloadDialog.opened
+        onActivated: downloadsPage.removeOrCancelSelected()
+    }
+
+    DropArea {
+        anchors.fill: parent
+        keys: ["text/uri-list", "text/plain"]
+        onDropped: function(drop) {
+            let collected = []
+            if (drop.hasUrls) {
+                for (let i = 0; i < drop.urls.length; ++i) {
+                    const urlStr = drop.urls[i].toString()
+                    if (/^https?:\/\//i.test(urlStr)) {
+                        collected.push(urlStr)
+                    }
+                }
+            }
+            if (collected.length === 0 && drop.hasText) {
+                const lines = drop.text.split(/\r?\n/)
+                for (let i = 0; i < lines.length; ++i) {
+                    const line = lines[i].trim()
+                    if (/^https?:\/\//i.test(line)) {
+                        collected.push(line)
+                    }
+                }
+            }
+            if (collected.length > 0) {
+                drop.acceptProposedAction()
+                addDownloadDialog.openWithUrls(collected.join("\n"))
+            }
+        }
+    }
+
     globalDrawer: Kirigami.GlobalDrawer {
         id: drawer
         title: KI18n.i18n("KDownloadManager")
@@ -45,42 +103,42 @@ Kirigami.ApplicationWindow {
 
         actions: [
             Kirigami.Action {
-                text: KI18n.i18n("Todas (%1)", 0)
+                text: KI18n.i18n("Todas (%1)", DownloadModel.totalCount)
                 icon.name: "folder-download"
                 checkable: true
                 checked: root.currentFilter === "all" && root.pageStack.layers.depth === 1
                 onTriggered: root.selectFilter("all", KI18n.i18n("Todas"))
             },
             Kirigami.Action {
-                text: KI18n.i18n("Activas (%1)", 0)
+                text: KI18n.i18n("Activas (%1)", DownloadModel.activeCount)
                 icon.name: "download"
                 checkable: true
                 checked: root.currentFilter === "active" && root.pageStack.layers.depth === 1
                 onTriggered: root.selectFilter("active", KI18n.i18n("Activas"))
             },
             Kirigami.Action {
-                text: KI18n.i18n("En cola (%1)", 0)
+                text: KI18n.i18n("En cola (%1)", DownloadModel.queuedCount)
                 icon.name: "chronometer"
                 checkable: true
                 checked: root.currentFilter === "queued" && root.pageStack.layers.depth === 1
                 onTriggered: root.selectFilter("queued", KI18n.i18n("En cola"))
             },
             Kirigami.Action {
-                text: KI18n.i18n("Pausadas (%1)", 0)
+                text: KI18n.i18n("Pausadas (%1)", DownloadModel.pausedCount)
                 icon.name: "media-playback-pause"
                 checkable: true
                 checked: root.currentFilter === "paused" && root.pageStack.layers.depth === 1
                 onTriggered: root.selectFilter("paused", KI18n.i18n("Pausadas"))
             },
             Kirigami.Action {
-                text: KI18n.i18n("Completadas (%1)", 0)
+                text: KI18n.i18n("Completadas (%1)", DownloadModel.completedCount)
                 icon.name: "checkmark"
                 checkable: true
                 checked: root.currentFilter === "completed" && root.pageStack.layers.depth === 1
                 onTriggered: root.selectFilter("completed", KI18n.i18n("Completadas"))
             },
             Kirigami.Action {
-                text: KI18n.i18n("Con error (%1)", 0)
+                text: KI18n.i18n("Con error (%1)", DownloadModel.errorCount)
                 icon.name: "dialog-error"
                 checkable: true
                 checked: root.currentFilter === "error" && root.pageStack.layers.depth === 1
@@ -103,8 +161,13 @@ Kirigami.ApplicationWindow {
     }
 
     pageStack.initialPage: DownloadsPage {
+        id: downloadsPage
         title: root.currentFilterTitle
-        onAddUrlRequested: root.showPassiveNotification(KI18n.i18n("El diálogo para añadir descargas se implementará en la siguiente fase"))
+        onAddUrlRequested: addDownloadDialog.openWithUrls("")
+    }
+
+    AddDownloadDialog {
+        id: addDownloadDialog
     }
 
     Component {

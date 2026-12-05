@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 KDownloadManager Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "Aria2Manager.h"
+
 #include <KAboutData>
 #include <KDBusService>
 #include <KLocalizedQmlContext>
@@ -41,6 +43,10 @@ int main(int argc, char *argv[])
     QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("folder-download")));
 
     KDBusService service(KDBusService::Unique);
+
+    auto *aria2 = KDownloadManager::Aria2Manager::instance();
+    aria2->start();
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, aria2, &KDownloadManager::Aria2Manager::shutdown);
 
     QQmlApplicationEngine engine;
     KLocalization::setupLocalizedContext(&engine);
