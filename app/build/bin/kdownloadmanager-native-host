@@ -1,2 +1,0 @@
-#!/bin/sh
-exec "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/bin/kdownloadmanager" --native-host "$@"

@@ -1,4 +1,0 @@
-set(__QT_DEPLOY_TARGET_tst_kdownloadmanager_FILE /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/bin/tst_kdownloadmanager)
-set(__QT_DEPLOY_TARGET_tst_kdownloadmanager_TYPE EXECUTABLE)
-set(__QT_DEPLOY_TARGET_kdownloadmanager_FILE /home/alejandro/Personal/Proyectos/KDownloadManager/app/build/bin/kdownloadmanager)
-set(__QT_DEPLOY_TARGET_kdownloadmanager_TYPE EXECUTABLE)
