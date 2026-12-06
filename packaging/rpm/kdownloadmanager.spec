@@ -44,7 +44,11 @@ BuildRequires:  cmake(Qt6Widgets) >= 6.10.0
 
 Requires:       aria2
 Requires:       hicolor-icon-theme
+Requires:       kf6-breeze-icons
+Requires:       kf6-kirigami
 Requires:       kf6-kirigami-addons
+Requires:       kf6-qqc2-desktop-style
+Requires:       mozilla-filesystem
 Requires:       qt6-qtsvg
 
 %description
@@ -69,6 +73,7 @@ appstreamcli validate --no-net %{buildroot}%{_kf6_metainfodir}/io.github.kdownlo
 %ctest --output-on-failure
 
 %files
+%license LICENSE
 %doc README.md
 %{_kf6_bindir}/kdownloadmanager
 %{_kf6_bindir}/kdownloadmanager-native-host
@@ -79,8 +84,6 @@ appstreamcli validate --no-net %{buildroot}%{_kf6_metainfodir}/io.github.kdownlo
 %{_kf6_datadir}/icons/hicolor/scalable/status/io.github.kdownloadmanager.KDownloadManager-symbolic.svg
 %{_kf6_datadir}/knotifications6/kdownloadmanager.notifyrc
 %{_kf6_metainfodir}/io.github.kdownloadmanager.KDownloadManager.metainfo.xml
-%dir %{_kf6_libdir}/mozilla
-%dir %{_kf6_libdir}/mozilla/native-messaging-hosts
 %{_kf6_libdir}/mozilla/native-messaging-hosts/io.github.kdownloadmanager.host.json
 
 %changelog

@@ -20,7 +20,7 @@ VERSION="$(awk '/^Version:/ {print $2; exit}' "${SPEC_FILE}")"
 TARBALL_NAME="kdownloadmanager-${VERSION}"
 TARBALL_PATH="${RPM_TOPDIR}/SOURCES/${TARBALL_NAME}.tar.gz"
 
-mkdir -p "${RPM_TOPDIR}"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
+mkdir -p "${RPM_TOPDIR}"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS,TMP}
 
 tar -C "${REPO_ROOT}" \
     --exclude=".git" \
@@ -34,7 +34,7 @@ tar -C "${REPO_ROOT}" \
 
 cp -f "${SPEC_FILE}" "${RPM_TOPDIR}/SPECS/kdownloadmanager.spec"
 
-rpmbuild --define "_topdir ${RPM_TOPDIR}" -ba "${RPM_TOPDIR}/SPECS/kdownloadmanager.spec"
+rpmbuild --define "_topdir ${RPM_TOPDIR}" --define "_tmppath ${RPM_TOPDIR}/TMP" -ba "${RPM_TOPDIR}/SPECS/kdownloadmanager.spec"
 
 echo ""
 echo "Paquetes RPM generados:"

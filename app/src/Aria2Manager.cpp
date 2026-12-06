@@ -186,6 +186,7 @@ void Aria2Manager::shutdown()
 
     if (m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.saveSession"), QJsonArray{QStringLiteral("token:%1").arg(m_secret)});
+        m_socket.flush();
     }
 
     Database *db = Database::instance();
@@ -964,7 +965,9 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
             if (totalBytes > 0) {
                 item.totalBytes = totalBytes;
             }
-            item.completedBytes = completedBytes;
+            if (completedBytes > 0 || (totalBytes > 0 && mappedStatus == QStringLiteral("active"))) {
+                item.completedBytes = completedBytes;
+            }
             item.speed = (mappedStatus == QStringLiteral("active")) ? speed : 0;
             if (!alreadyFinalized) {
                 if (!dir.isEmpty()) {
