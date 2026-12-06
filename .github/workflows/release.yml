@@ -1,0 +1,246 @@
+name: Release Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version without 'v' prefix (e.g. 0.1.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  meta:
+    name: Determine Version & Source Tarball
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      tag: ${{ steps.ver.outputs.tag }}
+      is_tag: ${{ steps.ver.outputs.is_tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: ver
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+            IS_TAG="true"
+          else
+            SPEC_VER="$(awk '/^Version:/ {print $2; exit}' packaging/rpm/kdownloadmanager.spec)"
+            VERSION="${{ inputs.version }}"
+            VERSION="${VERSION:-$SPEC_VER}"
+            TAG="v${VERSION}"
+            IS_TAG="false"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "is_tag=${IS_TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Create source tarball (.tar.gz)
+        run: |
+          mkdir -p dist-tarball
+          TARBALL_NAME="kdownloadmanager-${{ steps.ver.outputs.version }}"
+          tar -C . \
+            --exclude=".git" \
+            --exclude=".github" \
+            --exclude="app/build" \
+            --exclude="extension/node_modules" \
+            --exclude="extension/dist" \
+            --exclude="extension/publish" \
+            --exclude="extension/*.zip" \
+            --exclude="packaging/rpm/rpmbuild" \
+            --exclude="kdownloadmanager-assets.zip" \
+            --exclude="perfil.jpg" \
+            --transform="s,^\.,${TARBALL_NAME}," \
+            -czf "dist-tarball/${TARBALL_NAME}.tar.gz" .
+
+      - name: Upload tarball artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-tarball
+          path: dist-tarball/*.tar.gz
+
+  build-extension:
+    name: Build Browser Extensions (Firefox & Chromium)
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Install dependencies, typecheck, and build
+        working-directory: extension
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+
+      - name: Package extension ZIPs
+        working-directory: extension
+        run: |
+          VERSION="${{ needs.meta.outputs.version }}"
+          mkdir -p ../dist-extension
+          (cd dist/firefox && zip -r "../../dist-extension/kdownloadmanager-firefox-${VERSION}.zip" .)
+          (cd dist/chromium && zip -r "../../dist-extension/kdownloadmanager-chromium-${VERSION}.zip" .)
+          zip -r "../dist-extension/kdownloadmanager-firefox-${VERSION}-source.zip" \
+            README.md package.json package-lock.json esbuild.config.mjs tsconfig.json \
+            manifest.firefox.json manifest.chromium.json src icons
+
+      - name: Upload extension artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-extensions
+          path: dist-extension/*.zip
+
+  build-rpm:
+    name: Build Fedora RPM & SRPM
+    needs: meta
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    steps:
+      - name: Install RPM and KDE/Qt6 build dependencies
+        run: |
+          dnf -y install \
+            git-core tar gzip findutils gawk \
+            rpm-build rpmdevtools cmake cmake-rpm-macros ninja-build gcc-c++ \
+            extra-cmake-modules appstream desktop-file-utils \
+            kf6-rpm-macros kf6-kirigami-addons-devel \
+            'cmake(KF6Config)' 'cmake(KF6CoreAddons)' 'cmake(KF6DBusAddons)' \
+            'cmake(KF6I18n)' 'cmake(KF6KIO)' 'cmake(KF6Kirigami)' \
+            'cmake(KF6Notifications)' 'cmake(KF6StatusNotifierItem)' 'cmake(KF6WindowSystem)' \
+            'cmake(Qt6Core)' 'cmake(Qt6DBus)' 'cmake(Qt6Gui)' 'cmake(Qt6Network)' \
+            'cmake(Qt6Qml)' 'cmake(Qt6Quick)' 'cmake(Qt6QuickControls2)' \
+            'cmake(Qt6Sql)' 'cmake(Qt6Test)' 'cmake(Qt6WebSockets)' 'cmake(Qt6Widgets)' \
+            kf6-kirigami kf6-kirigami-addons kf6-qqc2-desktop-style aria2 qt6-qtsvg
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build RPM and SRPM
+        run: |
+          rm -rf app/build
+          ./scripts/build-rpm.sh
+          mkdir -p dist-rpm
+          find packaging/rpm/rpmbuild/RPMS packaging/rpm/rpmbuild/SRPMS -type f -name '*.rpm' -exec cp -v {} dist-rpm/ \;
+
+      - name: Upload RPM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-rpm
+          path: dist-rpm/*.rpm
+
+  build-deb:
+    name: Build Debian/Ubuntu DEB
+    needs: meta
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:26.04
+    steps:
+      - name: Install Debian/Ubuntu KDE/Qt6 build dependencies
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates git cmake ninja-build g++ pkg-config dpkg-dev \
+            extra-cmake-modules appstream desktop-file-utils \
+            qt6-base-dev qt6-declarative-dev qt6-websockets-dev qt6-sql-sqlite \
+            libkf6config-dev libkf6coreaddons-dev libkf6dbusaddons-dev \
+            libkf6i18n-dev libkf6kio-dev libkf6kirigami-dev \
+            libkf6notifications-dev libkf6statusnotifieritem-dev libkf6windowsystem-dev \
+            kf6-kirigami-addons-dev qml6-module-org-kde-kirigami \
+            qml6-module-org-kde-kirigamiaddons-formcard qml6-module-org-kde-i18n-local \
+            aria2
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure, build, and test
+        run: |
+          rm -rf app/build
+          cmake -B app/build -S app -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=ON
+          cmake --build app/build
+          ctest --test-dir app/build --output-on-failure
+
+      - name: Create .deb package
+        run: |
+          VERSION="${{ needs.meta.outputs.version }}"
+          ARCH="$(dpkg --print-architecture)"
+          PKG_DIR="/tmp/kdownloadmanager_${VERSION}_${ARCH}"
+          rm -rf "${PKG_DIR}"
+          DESTDIR="${PKG_DIR}" cmake --install app/build
+
+          # Ensure Firefox native messaging host is discoverable on Debian/Ubuntu (/usr/lib/mozilla/native-messaging-hosts)
+          install -d "${PKG_DIR}/usr/lib/mozilla/native-messaging-hosts"
+          install -m 0644 app/build/io.github.kdownloadmanager.host.json \
+            "${PKG_DIR}/usr/lib/mozilla/native-messaging-hosts/io.github.kdownloadmanager.host.json"
+
+          # Compute exact C++/Qt6/KF6 shared library dependencies via dpkg-shlibdeps
+          mkdir -p /tmp/deb-shlib/debian
+          printf "Source: kdownloadmanager\n\nPackage: kdownloadmanager\nArchitecture: any\n" > /tmp/deb-shlib/debian/control
+          SHLIBS="$(cd /tmp/deb-shlib && dpkg-shlibdeps -O "${PKG_DIR}/usr/bin/kdownloadmanager" | sed 's/^shlibs:Depends=//')"
+
+          install -d "${PKG_DIR}/DEBIAN"
+          cat > "${PKG_DIR}/DEBIAN/control" <<EOF
+          Package: kdownloadmanager
+          Version: ${VERSION}
+          Section: net
+          Priority: optional
+          Architecture: ${ARCH}
+          Maintainer: TheMrAleX <https://github.com/TheMrAleX>
+          Homepage: https://github.com/kdownloadmanager/kdownloadmanager
+          Depends: ${SHLIBS}, aria2, qml6-module-org-kde-kirigami, qml6-module-org-kde-kirigamiaddons-formcard, qml6-module-org-kde-i18n-local
+          Description: Native download manager for KDE Plasma
+           KDownloadManager is a native download manager for KDE Plasma powered by aria2c,
+           featuring pause/resume support, persistent SQLite history, system tray
+           integration, Plasma notifications, and a Manifest V3 browser extension.
+          EOF
+
+          mkdir -p dist-deb
+          dpkg-deb --build --root-owner-group "${PKG_DIR}" "dist-deb/kdownloadmanager_${VERSION}_${ARCH}.deb"
+
+      - name: Upload DEB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-deb
+          path: dist-deb/*.deb
+
+  publish-release:
+    name: Create GitHub Release
+    needs: [meta, build-extension, build-rpm, build-deb]
+    if: needs.meta.outputs.is_tag == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: release-assets
+        run: sha256sum * > SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.meta.outputs.tag }}
+          name: KDownloadManager ${{ needs.meta.outputs.version }}
+          generate_release_notes: true
+          files: release-assets/*

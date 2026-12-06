@@ -6,6 +6,11 @@
 
 **Gestor de descargas nativo para KDE Plasma impulsado por `aria2c`**
 
+<p>
+  <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-1d99f3?style=flat-square" alt="Español" /></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-555555?style=flat-square" alt="English" /></a>
+</p>
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/KDE%20Plasma-6%20%7C%20Qt%206.10%2B-1d99f3.svg)](https://kde.org/)
 [![Engine](https://img.shields.io/badge/Engine-aria2c-2ea44f.svg)](https://aria2.github.io/)
