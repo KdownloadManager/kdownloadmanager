@@ -47,11 +47,12 @@ jobs:
 
       - name: Create source tarball (.tar.gz)
         run: |
-          mkdir -p dist-tarball
           TARBALL_NAME="kdownloadmanager-${{ steps.ver.outputs.version }}"
+          TMP_TAR="${{ runner.temp }}/${TARBALL_NAME}.tar.gz"
           tar -C . \
             --exclude=".git" \
             --exclude=".github" \
+            --exclude="dist-tarball" \
             --exclude="app/build" \
             --exclude="extension/node_modules" \
             --exclude="extension/dist" \
@@ -61,7 +62,9 @@ jobs:
             --exclude="kdownloadmanager-assets.zip" \
             --exclude="perfil.jpg" \
             --transform="s,^\.,${TARBALL_NAME}," \
-            -czf "dist-tarball/${TARBALL_NAME}.tar.gz" .
+            -czf "${TMP_TAR}" .
+          mkdir -p dist-tarball
+          mv "${TMP_TAR}" "dist-tarball/${TARBALL_NAME}.tar.gz"
 
       - name: Upload tarball artifact
         uses: actions/upload-artifact@v4
