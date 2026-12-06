@@ -1,5 +1,20 @@
+# Build artifacts
 app/build/
+packaging/rpm/rpmbuild/
+
+# Browser extension build & publish artifacts
 extension/node_modules/
 extension/dist/
+extension/publish/
+extension/*.zip
+
+# Local raw assets / temporary files
 kdownloadmanager-assets.zip
-packaging/rpm/rpmbuild/
+perfil.jpg
+
+# IDE / tooling
+.cache/
+.vscode/
+.idea/
+compile_commands.json
+*.user

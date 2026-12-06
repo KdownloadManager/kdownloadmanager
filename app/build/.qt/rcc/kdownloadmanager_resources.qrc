@@ -1,6 +1,7 @@
 <RCC>
   <qresource prefix="/kdownloadmanager">
     <file alias="kdownloadmanager.notifyrc">/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/kdownloadmanager.notifyrc</file>
+    <file alias="author-avatar.png">/home/alejandro/Personal/Proyectos/KDownloadManager/app/data/author-avatar.png</file>
   </qresource>
 </RCC>
 

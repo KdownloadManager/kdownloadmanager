@@ -66,11 +66,21 @@ int main(int argc, char *argv[])
         QStringLiteral("0.1.0"),
         i18n("Gestor de descargas nativo para KDE Plasma"),
         KAboutLicense::GPL_V3,
-        i18n("© 2026 KDownloadManager Contributors"),
+        i18n("© 2026 TheMrAleX"),
         QString(),
         QStringLiteral("https://github.com/kdownloadmanager/kdownloadmanager"),
         QStringLiteral("https://github.com/kdownloadmanager/kdownloadmanager/issues")
     );
+    aboutData.addAuthor(
+        QStringLiteral("TheMrAleX"),
+        i18n("Desarrollador principal"),
+        QString(),
+        QStringLiteral("https://github.com/TheMrAleX"));
+    aboutData.addCredit(
+        QStringLiteral("aria2"),
+        i18n("Motor de descargas multiprotocolo utilizado en segundo plano"),
+        QString(),
+        QStringLiteral("https://aria2.github.io/"));
     aboutData.setOrganizationDomain(QByteArrayLiteral("kdownloadmanager.github.io"));
     aboutData.setDesktopFileName(QStringLiteral("io.github.kdownloadmanager.KDownloadManager"));
     KAboutData::setApplicationData(aboutData);

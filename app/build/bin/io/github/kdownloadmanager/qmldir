@@ -6,5 +6,6 @@ DownloadsPage 254.0 DownloadsPage.qml
 DownloadDelegate 254.0 DownloadDelegate.qml
 AddDownloadDialog 254.0 AddDownloadDialog.qml
 SettingsPage 254.0 SettingsPage.qml
+AboutPage 254.0 AboutPage.qml
 depends QtQuick
 

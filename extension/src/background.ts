@@ -9,6 +9,7 @@ import {
     ext,
     getAllCookies,
     hasAllUrlsPermission,
+    isTechnicalDataCollectionAllowed,
     removeAllContextMenus,
     storageGet,
     storageSet
@@ -118,14 +119,17 @@ async function handleDownloadCreated(item: BrowserDownloadItem): Promise<void> {
     }
     await clearUnavailableNotified();
 
-    const cookies = await buildCookieHeader(effectiveUrl);
+    const [cookies, allowTechnicalData] = await Promise.all([
+        buildCookieHeader(effectiveUrl),
+        isTechnicalDataCollectionAllowed()
+    ]);
 
     try {
         await sendAddDownload({
             url: item.url,
             finalUrl: item.finalUrl ?? "",
             referrer: item.referrer ?? "",
-            userAgent: navigator.userAgent,
+            userAgent: allowTechnicalData ? navigator.userAgent : "",
             cookies,
             filename: cleanFilename,
             mime: item.mime ?? "",
@@ -165,13 +169,16 @@ async function handleContextMenuLink(linkUrl: string, pageUrl?: string): Promise
     }
     await clearUnavailableNotified();
 
-    const cookies = await buildCookieHeader(linkUrl);
+    const [cookies, allowTechnicalData] = await Promise.all([
+        buildCookieHeader(linkUrl),
+        isTechnicalDataCollectionAllowed()
+    ]);
     try {
         await sendAddDownload({
             url: linkUrl,
             finalUrl: "",
             referrer: pageUrl ?? "",
-            userAgent: navigator.userAgent,
+            userAgent: allowTechnicalData ? navigator.userAgent : "",
             cookies,
             filename: "",
             mime: "",

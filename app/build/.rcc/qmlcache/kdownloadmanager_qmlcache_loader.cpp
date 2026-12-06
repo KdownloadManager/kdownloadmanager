@@ -40,6 +40,13 @@ namespace _qt_qml_io_github_kdownloadmanager_SettingsPage_qml {
         reinterpret_cast<const QV4::CompiledData::Unit*>(&qmlData), &aotBuiltFunctions[0], nullptr
     };
 }
+namespace _qt_qml_io_github_kdownloadmanager_AboutPage_qml { 
+    extern const unsigned char qmlData[];
+    extern const QQmlPrivate::AOTCompiledFunction aotBuiltFunctions[];
+    const QQmlPrivate::CachedQmlUnit unit = {
+        reinterpret_cast<const QV4::CompiledData::Unit*>(&qmlData), &aotBuiltFunctions[0], nullptr
+    };
+}
 
 }
 namespace {
@@ -59,6 +66,7 @@ Registry::Registry() {
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/io/github/kdownloadmanager/DownloadDelegate.qml"), &QmlCacheGeneratedCode::_qt_qml_io_github_kdownloadmanager_DownloadDelegate_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/io/github/kdownloadmanager/AddDownloadDialog.qml"), &QmlCacheGeneratedCode::_qt_qml_io_github_kdownloadmanager_AddDownloadDialog_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/io/github/kdownloadmanager/SettingsPage.qml"), &QmlCacheGeneratedCode::_qt_qml_io_github_kdownloadmanager_SettingsPage_qml::unit);
+    resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/io/github/kdownloadmanager/AboutPage.qml"), &QmlCacheGeneratedCode::_qt_qml_io_github_kdownloadmanager_AboutPage_qml::unit);
     QQmlPrivate::RegisterQmlUnitCacheHook registration;
     registration.structVersion = 0;
     registration.lookupCachedQmlUnit = &lookupCachedUnit;

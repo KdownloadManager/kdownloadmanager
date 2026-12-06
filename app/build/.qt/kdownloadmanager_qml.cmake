@@ -12,6 +12,8 @@ set(src_and_dest_list
     "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/bin/io/github/kdownloadmanager/AddDownloadDialog.qml"
     "/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/SettingsPage.qml"
     "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/bin/io/github/kdownloadmanager/SettingsPage.qml"
+    "/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/AboutPage.qml"
+    "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/bin/io/github/kdownloadmanager/AboutPage.qml"
 
 )
 set(timestamp_file "/home/alejandro/Personal/Proyectos/KDownloadManager/app/build/.qt/kdownloadmanager_qml.txt")

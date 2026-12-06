@@ -28268,3 +28268,335 @@ events:
       CMAKE_SYSTEM_INCLUDE_PATH:
         - "/usr/include/X11"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/FindQtQuick.Dialogs-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:47 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/QtQuick/Dialogs/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/QtQuick/Dialogs/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.ki18n-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:48 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/ki18n/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/ki18n/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.kirigami-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:49 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/kirigami/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/kirigami/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "build/Findorg.kde.kirigamiaddons.formcard-QMLModule.cmake:19 (find_file)"
+      - "/usr/share/ECM/modules/ECMFindQmlModule.cmake:58 (find_package)"
+      - "CMakeLists.txt:50 (ecm_find_qmlmodule)"
+    mode: "file"
+    variable: "QMLDIR_FILE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "qmldir"
+    candidate_directories:
+      - "/home/alejandro/.local/bin/"
+      - "/home/alejandro/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/local/include/"
+      - "/usr/local/"
+      - "/usr/include/"
+      - "/usr/"
+      - "/include/"
+      - "/usr/X11R6/include/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/include/"
+      - "/usr/pkg/"
+      - "/opt/include/"
+      - "/opt/"
+      - "/usr/include/X11/"
+      - "/usr/lib64/qt6/qml/org/kde/kirigamiaddons/formcard/"
+    searched_directories:
+      - "/home/alejandro/.local/bin/qmldir"
+      - "/home/alejandro/bin/qmldir"
+      - "/usr/local/bin/qmldir"
+      - "/usr/bin/qmldir"
+      - "/bin/qmldir"
+      - "/usr/local/include/qmldir"
+      - "/usr/local/qmldir"
+      - "/usr/include/qmldir"
+      - "/usr/qmldir"
+      - "/include/qmldir"
+      - "/usr/X11R6/include/qmldir"
+      - "/usr/X11R6/qmldir"
+      - "/usr/pkg/include/qmldir"
+      - "/usr/pkg/qmldir"
+      - "/opt/include/qmldir"
+      - "/opt/qmldir"
+      - "/usr/include/X11/qmldir"
+    found: "/usr/lib64/qt6/qml/org/kde/kirigamiaddons/formcard/qmldir"
+    search_context:
+      ENV{PATH}:
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/.local/bin"
+        - "/home/alejandro/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/bin"
+      CMAKE_INSTALL_PREFIX: "/usr"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...

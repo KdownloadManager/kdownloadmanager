@@ -75,6 +75,7 @@ interface RawBrowserNamespace {
     permissions?: {
         contains: (permissions: { origins?: string[]; permissions?: string[] }, cb?: (result: boolean) => void) => Promise<boolean> | void;
         request: (permissions: { origins?: string[]; permissions?: string[] }, cb?: (granted: boolean) => void) => Promise<boolean> | void;
+        getAll?: (cb?: (permissions: { origins?: string[]; permissions?: string[]; data_collection?: string[] }) => void) => Promise<{ origins?: string[]; permissions?: string[]; data_collection?: string[] }> | void;
     };
 }
 
@@ -196,6 +197,24 @@ export function requestAllUrlsPermission(): Promise<boolean> {
         () => ext.permissions!.request({ origins: ["<all_urls>"] }) as Promise<boolean>,
         (cb) => ext.permissions!.request({ origins: ["<all_urls>"] }, cb)
     );
+}
+
+export async function isTechnicalDataCollectionAllowed(): Promise<boolean> {
+    if (!ext.permissions?.getAll) {
+        return true;
+    }
+    try {
+        const perms = await callApi<{ origins?: string[]; permissions?: string[]; data_collection?: string[] }>(
+            () => ext.permissions!.getAll!() as Promise<{ origins?: string[]; permissions?: string[]; data_collection?: string[] }>,
+            (cb) => ext.permissions!.getAll!(cb)
+        );
+        if (!Array.isArray(perms?.data_collection)) {
+            return true;
+        }
+        return perms.data_collection.includes("technicalAndInteraction");
+    } catch {
+        return false;
+    }
 }
 
 export function openOptionsPage(): Promise<void> {

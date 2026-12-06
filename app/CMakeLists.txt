@@ -92,6 +92,7 @@ qt_add_resources(kdownloadmanager "kdownloadmanager_resources"
     BASE "data"
     FILES
         data/kdownloadmanager.notifyrc
+        data/author-avatar.png
 )
 
 ecm_add_qml_module(kdownloadmanager
@@ -105,6 +106,7 @@ ecm_target_qml_sources(kdownloadmanager SOURCES
     qml/DownloadDelegate.qml
     qml/AddDownloadDialog.qml
     qml/SettingsPage.qml
+    qml/AboutPage.qml
 )
 
 target_include_directories(kdownloadmanager PRIVATE

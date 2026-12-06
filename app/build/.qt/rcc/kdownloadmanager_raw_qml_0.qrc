@@ -5,6 +5,7 @@
     <file alias="DownloadDelegate.qml">/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/DownloadDelegate.qml</file>
     <file alias="AddDownloadDialog.qml">/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/AddDownloadDialog.qml</file>
     <file alias="SettingsPage.qml">/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/SettingsPage.qml</file>
+    <file alias="AboutPage.qml">/home/alejandro/Personal/Proyectos/KDownloadManager/app/qml/AboutPage.qml</file>
   </qresource>
 </RCC>
 

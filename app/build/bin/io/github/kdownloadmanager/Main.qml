@@ -7,7 +7,6 @@ import QtQuick.Layouts
 import QtQuick.Window
 import org.kde.ki18n
 import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
 import io.github.kdownloadmanager
 
 Kirigami.ApplicationWindow {
@@ -142,8 +141,6 @@ Kirigami.ApplicationWindow {
 
     globalDrawer: Kirigami.GlobalDrawer {
         id: drawer
-        title: KI18n.i18n("KDownloadManager")
-        titleIcon: "io.github.kdownloadmanager.KDownloadManager"
         isMenu: false
         modal: !root.wideScreen
         collapsible: true
@@ -272,6 +269,6 @@ Kirigami.ApplicationWindow {
 
     Component {
         id: aboutPageComponent
-        FormCard.AboutPage {}
+        AboutPage {}
     }
 }

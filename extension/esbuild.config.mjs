@@ -40,6 +40,7 @@ for (const target of targets) {
     fs.mkdirSync(outDir, { recursive: true });
 
     await esbuild.build({
+        absWorkingDir: __dirname,
         entryPoints: {
             background: path.join(__dirname, "src", "background.ts"),
             popup: path.join(__dirname, "src", "popup.ts"),
@@ -49,7 +50,7 @@ for (const target of targets) {
         bundle: true,
         format: "iife",
         platform: "browser",
-        target: target === "firefox" ? ["firefox115"] : ["chrome116"],
+        target: target === "firefox" ? ["firefox140"] : ["chrome116"],
         sourcemap: false,
         logLevel: "info"
     });
