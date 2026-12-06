@@ -13,12 +13,12 @@ Formatter::Formatter(QObject *parent)
 {
 }
 
-Formatter *Formatter::create(QQmlEngine *qmlEngine, QJSEngine *jsEngine)
+Formatter *Formatter::create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine)
 {
     Q_UNUSED(qmlEngine)
     Q_UNUSED(jsEngine)
     auto *inst = instance();
-    QQmlEngine::setObjectOwnership(inst, QQmlEngine::CppOwnership);
+    ::QQmlEngine::setObjectOwnership(inst, ::QQmlEngine::CppOwnership);
     return inst;
 }
 

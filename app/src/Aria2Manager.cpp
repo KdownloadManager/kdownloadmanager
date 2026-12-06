@@ -65,12 +65,12 @@ Aria2Manager::~Aria2Manager()
     shutdown();
 }
 
-Aria2Manager *Aria2Manager::create(QQmlEngine *qmlEngine, QJSEngine *jsEngine)
+Aria2Manager *Aria2Manager::create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine)
 {
     Q_UNUSED(qmlEngine)
     Q_UNUSED(jsEngine)
     auto *inst = instance();
-    QQmlEngine::setObjectOwnership(inst, QQmlEngine::CppOwnership);
+    ::QQmlEngine::setObjectOwnership(inst, ::QQmlEngine::CppOwnership);
     return inst;
 }
 

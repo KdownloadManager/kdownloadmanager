@@ -8,6 +8,7 @@
 #include <QJsonObject>
 #include <QObject>
 #include <QProcess>
+#include <QJSEngine>
 #include <QQmlEngine>
 #include <QSet>
 #include <QTimer>
@@ -33,7 +34,7 @@ class Aria2Manager : public QObject
 public:
     ~Aria2Manager() override;
 
-    static Aria2Manager *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+    static Aria2Manager *create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine);
     static Aria2Manager *instance();
 
     bool rpcConnected() const;

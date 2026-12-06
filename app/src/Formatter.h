@@ -6,6 +6,7 @@
 #include <KFormat>
 
 #include <QObject>
+#include <QJSEngine>
 #include <QQmlEngine>
 
 namespace KDownloadManager
@@ -18,7 +19,7 @@ class Formatter : public QObject
     QML_SINGLETON
 
 public:
-    static Formatter *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+    static Formatter *create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine);
     static Formatter *instance();
 
     Q_INVOKABLE QString formatBytes(qint64 bytes) const;

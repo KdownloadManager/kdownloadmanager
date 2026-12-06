@@ -14,12 +14,12 @@ DownloadFilterModel::DownloadFilterModel(QObject *parent)
     setDynamicSortFilter(true);
 }
 
-DownloadFilterModel *DownloadFilterModel::create(QQmlEngine *qmlEngine, QJSEngine *jsEngine)
+DownloadFilterModel *DownloadFilterModel::create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine)
 {
     Q_UNUSED(qmlEngine)
     Q_UNUSED(jsEngine)
     auto *inst = instance();
-    QQmlEngine::setObjectOwnership(inst, QQmlEngine::CppOwnership);
+    ::QQmlEngine::setObjectOwnership(inst, ::QQmlEngine::CppOwnership);
     return inst;
 }
 

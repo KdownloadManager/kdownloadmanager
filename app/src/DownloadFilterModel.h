@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <QJSEngine>
 #include <QQmlEngine>
 #include <QSortFilterProxyModel>
 #include <QString>
@@ -21,7 +22,7 @@ class DownloadFilterModel : public QSortFilterProxyModel
     Q_PROPERTY(QString searchQuery READ searchQuery WRITE setSearchQuery NOTIFY searchQueryChanged)
 
 public:
-    static DownloadFilterModel *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+    static DownloadFilterModel *create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine);
     static DownloadFilterModel *instance();
 
     QString statusFilter() const;

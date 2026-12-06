@@ -17,12 +17,12 @@ DownloadModel::DownloadModel(QObject *parent)
 {
 }
 
-DownloadModel *DownloadModel::create(QQmlEngine *qmlEngine, QJSEngine *jsEngine)
+DownloadModel *DownloadModel::create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine)
 {
     Q_UNUSED(qmlEngine)
     Q_UNUSED(jsEngine)
     auto *inst = instance();
-    QQmlEngine::setObjectOwnership(inst, QQmlEngine::CppOwnership);
+    ::QQmlEngine::setObjectOwnership(inst, ::QQmlEngine::CppOwnership);
     return inst;
 }
 

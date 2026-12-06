@@ -7,6 +7,7 @@
 
 #include <QAbstractListModel>
 #include <QHash>
+#include <QJSEngine>
 #include <QQmlEngine>
 #include <QVector>
 
@@ -47,7 +48,7 @@ public:
     };
     Q_ENUM(Roles)
 
-    static DownloadModel *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+    static DownloadModel *create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine);
     static DownloadModel *instance();
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;

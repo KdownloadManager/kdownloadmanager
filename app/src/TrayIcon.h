@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QObject>
+#include <QJSEngine>
 #include <QQmlEngine>
 
 class KStatusNotifierItem;
@@ -23,7 +24,7 @@ class TrayIcon : public QObject
     Q_PROPERTY(bool startHidden READ startHidden CONSTANT)
 
 public:
-    static TrayIcon *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+    static TrayIcon *create(::QQmlEngine *qmlEngine, ::QJSEngine *jsEngine);
     static TrayIcon *instance();
 
     bool startHidden() const;
