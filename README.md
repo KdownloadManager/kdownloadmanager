@@ -36,6 +36,47 @@ Intercepta las descargas del navegador de forma segura mediante *Native Messagin
 
 ---
 
+## Capturas de pantalla
+
+### Aplicación de escritorio (KDE Plasma)
+
+<div align="center">
+
+<img src="docs/screenshots/app-main.png" alt="Ventana principal de KDownloadManager" width="820" />
+<br />
+<sub><i>Ventana principal con descargas activas, progreso, velocidad y barra lateral de filtros</i></sub>
+
+<br /><br />
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/app-add-download.png" alt="Diálogo añadir descarga" width="100%" />
+      <br />
+      <sub><i>Diálogo para añadir URLs manualmente</i></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/app-settings.png" alt="Configuración de KDownloadManager" width="100%" />
+      <br />
+      <sub><i>Configuración de aria2c, carpeta y bandeja del sistema</i></sub>
+    </td>
+  </tr>
+</table>
+
+</div>
+
+### Extensión del navegador
+
+<div align="center">
+
+<img src="docs/screenshots/extension-popup.png" alt="Popup de la extensión KDownloadManager" width="260" />
+<br />
+<sub><i>Popup compacto de estado de conexión y activación rápida en Firefox / Chromium</i></sub>
+
+</div>
+
+---
+
 ## Estructura del proyecto
 
 ```text
@@ -103,10 +144,8 @@ Si **KDownloadManager** te resulta útil y quieres apoyar su desarrollo, puedes 
 
 | Criptomoneda | Red | Dirección | Código QR |
 | :--- | :--- | :--- | :---: |
-| **Bitcoin (BTC)** | **Bitcoin (BTC)** | `PON_AQUI_TU_DIRECCION_BTC` | <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=bitcoin:PON_AQUI_TU_DIRECCION_BTC" alt="QR Bitcoin" width="140" /> |
-| **Ethereum (ETH)** | **Ethereum Mainnet (ERC-20)** | `PON_AQUI_TU_DIRECCION_ETH` | <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=ethereum:PON_AQUI_TU_DIRECCION_ETH" alt="QR Ethereum" width="140" /> |
-
-> **Nota al editar:** reemplaza `PON_AQUI_TU_DIRECCION_BTC` y `PON_AQUI_TU_DIRECCION_ETH` por tus direcciones reales (tanto en la columna de **Dirección** como dentro de `data=...` en la URL de la imagen QR) y ajusta la **Red** si prefieres recibir por otra red (por ejemplo Arbitrum, Optimism, Base, Lightning, etc.). GitHub generará y mostrará los códigos QR automáticamente.
+| **Bitcoin (BTC)** | **Bitcoin (Native SegWit / BIP84)** | `bc1q8wm7tlklupceadhc9uvdrghd0jyzc997087jg2` | <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=bitcoin:bc1q8wm7tlklupceadhc9uvdrghd0jyzc997087jg2" alt="QR Bitcoin" width="140" /> |
+| **Ethereum (ETH)** | **Ethereum Mainnet (ERC-20)** | `0x8915A381d86Da9eB532344434A0e19d50E61Fb4A` | <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=ethereum:0x8915A381d86Da9eB532344434A0e19d50E61Fb4A" alt="QR Ethereum" width="140" /> |
 
 ---
 
