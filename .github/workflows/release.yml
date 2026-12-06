@@ -98,10 +98,11 @@ jobs:
         working-directory: extension
         run: |
           VERSION="${{ needs.meta.outputs.version }}"
-          mkdir -p ../dist-extension
-          (cd dist/firefox && zip -r "../../dist-extension/kdownloadmanager-firefox-${VERSION}.zip" .)
-          (cd dist/chromium && zip -r "../../dist-extension/kdownloadmanager-chromium-${VERSION}.zip" .)
-          zip -r "../dist-extension/kdownloadmanager-firefox-${VERSION}-source.zip" \
+          OUT_DIR="${{ github.workspace }}/dist-extension"
+          mkdir -p "${OUT_DIR}"
+          (cd dist/firefox && zip -r "${OUT_DIR}/kdownloadmanager-firefox-${VERSION}.zip" .)
+          (cd dist/chromium && zip -r "${OUT_DIR}/kdownloadmanager-chromium-${VERSION}.zip" .)
+          zip -r "${OUT_DIR}/kdownloadmanager-firefox-${VERSION}-source.zip" \
             README.md package.json package-lock.json esbuild.config.mjs tsconfig.json \
             manifest.firefox.json manifest.chromium.json src icons
 
@@ -163,13 +164,14 @@ jobs:
           apt-get install -y --no-install-recommends \
             ca-certificates git cmake ninja-build g++ pkg-config dpkg-dev \
             extra-cmake-modules appstream desktop-file-utils \
-            qt6-base-dev qt6-declarative-dev qt6-websockets-dev qt6-sql-sqlite \
+            qt6-base-dev qt6-declarative-dev qt6-websockets-dev libqt6sql6-sqlite \
             libkf6config-dev libkf6coreaddons-dev libkf6dbusaddons-dev \
-            libkf6i18n-dev libkf6kio-dev libkf6kirigami-dev \
+            libkf6i18n-dev libkf6kio-dev libkirigami-dev \
             libkf6notifications-dev libkf6statusnotifieritem-dev libkf6windowsystem-dev \
-            kf6-kirigami-addons-dev qml6-module-org-kde-kirigami \
-            qml6-module-org-kde-kirigamiaddons-formcard qml6-module-org-kde-i18n-local \
-            aria2
+            kirigami-addons-dev qml6-module-org-kde-kirigami \
+            qml6-module-org-kde-kirigamiaddons-formcard qml6-module-org-kde-ki18n \
+            qml6-module-org-kde-i18n-localedata qml6-module-qtquick-dialogs \
+            qml6-module-qtquick-controls aria2
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -208,7 +210,7 @@ jobs:
           Architecture: ${ARCH}
           Maintainer: TheMrAleX <https://github.com/TheMrAleX>
           Homepage: https://github.com/kdownloadmanager/kdownloadmanager
-          Depends: ${SHLIBS}, aria2, qml6-module-org-kde-kirigami, qml6-module-org-kde-kirigamiaddons-formcard, qml6-module-org-kde-i18n-local
+          Depends: ${SHLIBS}, aria2, libqt6sql6-sqlite, qml6-module-org-kde-kirigami, qml6-module-org-kde-kirigamiaddons-formcard, qml6-module-org-kde-ki18n, qml6-module-org-kde-i18n-localedata, qml6-module-qtquick-dialogs, qml6-module-qtquick-controls
           Description: Native download manager for KDE Plasma
            KDownloadManager is a native download manager for KDE Plasma powered by aria2c,
            featuring pause/resume support, persistent SQLite history, system tray
