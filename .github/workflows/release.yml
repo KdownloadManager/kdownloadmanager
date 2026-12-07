@@ -226,9 +226,58 @@ jobs:
           name: release-deb
           path: dist-deb/*.deb
 
+  build-binary-tarball:
+    name: Build compiled binary tarball (.tar.gz)
+    needs: meta
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:26.04
+    steps:
+      - name: Install build dependencies
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates git cmake ninja-build g++ pkg-config \
+            extra-cmake-modules \
+            qt6-base-dev qt6-declarative-dev qt6-websockets-dev libqt6sql6-sqlite \
+            libkf6config-dev libkf6coreaddons-dev libkf6dbusaddons-dev \
+            libkf6i18n-dev libkf6kio-dev libkirigami-dev \
+            libkf6notifications-dev libkf6statusnotifieritem-dev libkf6windowsystem-dev \
+            kirigami-addons-dev qml6-module-org-kde-kirigami \
+            qml6-module-org-kde-kirigamiaddons-formcard qml6-module-org-kde-ki18n \
+            qml6-module-org-kde-i18n-localedata qml6-module-qtquick-dialogs \
+            qml6-module-qtquick-controls aria2
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure, build, and install to staging dir
+        run: |
+          rm -rf app/build
+          cmake -B app/build -S app -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build app/build
+          DESTDIR="${{ runner.temp }}/install" cmake --install app/build
+
+      - name: Create compiled binary .tar.gz
+        run: |
+          VERSION="${{ needs.meta.outputs.version }}"
+          ARCH="$(dpkg --print-architecture)"
+          STAGE="${{ runner.temp }}/install"
+          TARBALL="kdownloadmanager-${VERSION}-linux-${ARCH}.tar.gz"
+          tar -C "${STAGE}" -czf "${TARBALL}" usr
+          mkdir -p dist-binary-tarball
+          mv "${TARBALL}" "dist-binary-tarball/${TARBALL}"
+
+      - name: Upload binary tarball artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-binary-tarball
+          path: dist-binary-tarball/*.tar.gz
+
   publish-release:
     name: Create GitHub Release
-    needs: [meta, build-extension, build-rpm, build-deb]
+    needs: [meta, build-extension, build-rpm, build-deb, build-binary-tarball]
     if: needs.meta.outputs.is_tag == 'true'
     runs-on: ubuntu-latest
     steps:
