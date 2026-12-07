@@ -227,27 +227,21 @@ jobs:
           path: dist-deb/*.deb
 
   build-binary-tarball:
-    name: Build compiled binary tarball (.tar.gz)
+    name: Build compiled binary tarball (.tar.gz) for Arch Linux
     needs: meta
     runs-on: ubuntu-latest
     container:
-      image: ubuntu:26.04
+      image: archlinux:latest
     steps:
-      - name: Install build dependencies
+      - name: Install Arch build dependencies
         run: |
-          export DEBIAN_FRONTEND=noninteractive
-          apt-get update
-          apt-get install -y --no-install-recommends \
-            ca-certificates git cmake ninja-build g++ pkg-config \
+          pacman -Sy --needed --noconfirm \
+            base-devel git cmake ninja gcc pkgconf \
             extra-cmake-modules \
-            qt6-base-dev qt6-declarative-dev qt6-websockets-dev libqt6sql6-sqlite \
-            libkf6config-dev libkf6coreaddons-dev libkf6dbusaddons-dev \
-            libkf6i18n-dev libkf6kio-dev libkirigami-dev \
-            libkf6notifications-dev libkf6statusnotifieritem-dev libkf6windowsystem-dev \
-            kirigami-addons-dev qml6-module-org-kde-kirigami \
-            qml6-module-org-kde-kirigamiaddons-formcard qml6-module-org-kde-ki18n \
-            qml6-module-org-kde-i18n-localedata qml6-module-qtquick-dialogs \
-            qml6-module-qtquick-controls aria2
+            qt6-base qt6-declarative qt6-websockets qt6-svg \
+            kconfig kcoreaddons kdbusaddons ki18n kio kirigami \
+            knotifications kstatusnotifieritem kwindowsystem \
+            kirigami-addons qqc2-desktop-style aria2
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -262,7 +256,7 @@ jobs:
       - name: Create compiled binary .tar.gz
         run: |
           VERSION="${{ needs.meta.outputs.version }}"
-          ARCH="$(dpkg --print-architecture)"
+          ARCH="$(uname -m)"
           STAGE="${{ runner.temp }}/install"
           TARBALL="kdownloadmanager-${VERSION}-linux-${ARCH}.tar.gz"
           tar -C "${STAGE}" -czf "${TARBALL}" usr
