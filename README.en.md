@@ -94,6 +94,20 @@ KDownloadManager/
 
 ---
 
+## Quick installation
+
+Download precompiled packages from [**Releases**](https://github.com/KdownloadManager/kdownloadmanager/releases):
+
+| Distribution | File | Notes |
+|--------------|------|-------|
+| Fedora | `kdownloadmanager-0.1.0-1.fc45.x86_64.rpm` | `sudo dnf install ./kdownloadmanager-*.rpm` |
+| Debian / Ubuntu | `kdownloadmanager_0.1.0_amd64.deb` | `sudo apt install ./kdownloadmanager_*.deb` |
+| Arch / any Linux | `kdownloadmanager-0.1.0-linux-x86_64.tar.gz` | Extract and run `./usr/bin/kdownloadmanager` |
+
+Then install the browser extension from the same Releases (`kdownloadmanager-firefox-*.zip` or `kdownloadmanager-chromium-*.zip`).
+
+---
+
 ## Requirements & Building
 
 ### 1. Desktop Application (Fedora / KDE Plasma 6)
