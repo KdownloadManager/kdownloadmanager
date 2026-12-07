@@ -287,6 +287,16 @@ jobs:
           path: release-assets
           merge-multiple: true
 
+      - name: Remove non-user-facing assets (keep installables only)
+        run: |
+          # Quitar paquetes de fuentes y de depuración (solo para mantenedores)
+          find release-assets -name '*.src.rpm' -delete
+          find release-assets -name '*-debuginfo-*' -delete
+          find release-assets -name '*-debugsource-*' -delete
+          # Quitar código fuente de la extensión y tarball de fuentes del proyecto
+          find release-assets -name '*-source.zip' -delete
+          find release-assets -name 'kdownloadmanager-*.tar.gz' ! -name '*-linux-*' -delete
+
       - name: Generate SHA256SUMS.txt
         working-directory: release-assets
         run: sha256sum * > SHA256SUMS.txt
