@@ -70,6 +70,7 @@ add_executable(kdownloadmanager
     src/NativeHost.h
     src/Notifier.cpp
     src/Notifier.h
+    src/SettingsQml.h
     src/TrayIcon.cpp
     src/TrayIcon.h
 )
@@ -83,7 +84,6 @@ kconfig_target_kcfg_file(kdownloadmanager
     NOTIFIERS
     GENERATE_PROPERTIES
     GENERATE_MOC
-    QML_REGISTRATION
     SOURCE_INCLUDE_FILES QStandardPaths
 )
 
