@@ -3,10 +3,12 @@
 
 #include "Aria2Manager.h"
 #include "Database.h"
+#include "DbusAdaptor.h"
 #include "DownloadFilterModel.h"
 #include "DownloadItem.h"
 #include "DownloadModel.h"
 #include "Formatter.h"
+#include "NativeHost.h"
 
 #include <QDir>
 #include <QStandardPaths>
@@ -179,6 +181,107 @@ private Q_SLOTS:
         QCOMPARE(fmt->formatDuration(-1), QString());
         QCOMPARE(fmt->formatDuration(0), QStringLiteral("0 s"));
         QVERIFY(!fmt->formatDuration(125).isEmpty());
+    }
+
+    void testExpiredLinkClassification()
+    {
+        // HTTP 401 (aria2 errorCode 24)
+        QVERIFY(Aria2Manager::isExpiredLinkError(QStringLiteral("24"), QStringLiteral("Authorization failed.")));
+        // HTTP 403 (aria2 errorCode 22)
+        QVERIFY(Aria2Manager::isExpiredLinkError(QStringLiteral("22"), QStringLiteral("El estado de la respuesta no es satisfactorio. estado=403")));
+        // HTTP 404 (aria2 errorCode 3)
+        QVERIFY(Aria2Manager::isExpiredLinkError(QStringLiteral("3"), QStringLiteral("Resource not found")));
+        // HTTP 410 (aria2 errorCode 22)
+        QVERIFY(Aria2Manager::isExpiredLinkError(QStringLiteral("22"), QStringLiteral("The response status is not successful. status=410")));
+
+        // Network / timeout / DNS / 5xx errors must NOT be classified as expired
+        QVERIFY(!Aria2Manager::isExpiredLinkError(QStringLiteral("2"), QStringLiteral("Timeout")));
+        QVERIFY(!Aria2Manager::isExpiredLinkError(QStringLiteral("19"), QStringLiteral("Name resolution failed")));
+        QVERIFY(!Aria2Manager::isExpiredLinkError(QStringLiteral("22"), QStringLiteral("The response status is not successful. status=503")));
+
+        DownloadItem expiredItem;
+        expiredItem.errorCode = QStringLiteral("LINK_EXPIRED");
+        QVERIFY(expiredItem.isLinkExpired());
+
+        DownloadItem normalError;
+        normalError.errorCode = QStringLiteral("2");
+        QVERIFY(!normalError.isLinkExpired());
+    }
+
+    void testRefreshLinkValidation()
+    {
+        DownloadItem item;
+        item.filename = QStringLiteral("ubuntu.iso");
+        item.totalBytes = 1024 * 1024;
+
+        const QString urlMatch = QStringLiteral("https://cdn.example.org/ubuntu.iso?token=new");
+        const QVariantMap ok = Aria2Manager::evaluateRefreshLink(item, urlMatch, QStringLiteral("ubuntu.iso"), 1024 * 1024, true);
+        QVERIFY(ok.value(QStringLiteral("matches")).toBool());
+        QVERIFY(!ok.value(QStringLiteral("nameMismatch")).toBool());
+        QVERIFY(!ok.value(QStringLiteral("sizeMismatch")).toBool());
+        QVERIFY(!ok.value(QStringLiteral("noRange")).toBool());
+
+        const QVariantMap diffName = Aria2Manager::evaluateRefreshLink(item, urlMatch, QStringLiteral("fedora.iso"), 1024 * 1024, true);
+        QVERIFY(!diffName.value(QStringLiteral("matches")).toBool());
+        QVERIFY(diffName.value(QStringLiteral("nameMismatch")).toBool());
+
+        const QVariantMap diffSize = Aria2Manager::evaluateRefreshLink(item, urlMatch, QStringLiteral("ubuntu.iso"), 2048, true);
+        QVERIFY(!diffSize.value(QStringLiteral("matches")).toBool());
+        QVERIFY(diffSize.value(QStringLiteral("sizeMismatch")).toBool());
+
+        const QVariantMap unknownSize = Aria2Manager::evaluateRefreshLink(item, urlMatch, QStringLiteral("ubuntu.iso"), -1, true);
+        QVERIFY(unknownSize.value(QStringLiteral("matches")).toBool());
+        QVERIFY(!unknownSize.value(QStringLiteral("sizeMismatch")).toBool());
+
+        const QVariantMap noRange = Aria2Manager::evaluateRefreshLink(item, urlMatch, QStringLiteral("ubuntu.iso"), 1024 * 1024, false);
+        QVERIFY(!noRange.value(QStringLiteral("matches")).toBool());
+        QVERIFY(noRange.value(QStringLiteral("noRange")).toBool());
+    }
+
+    void testRefreshProtocolAndDbus()
+    {
+        const QJsonObject pongNull = NativeHost::buildPongMessage(QStringLiteral("0.1.0"), true);
+        QCOMPARE(pongNull.value(QStringLiteral("type")).toString(), QStringLiteral("pong"));
+        QVERIFY(pongNull.value(QStringLiteral("appRunning")).toBool());
+        QVERIFY(pongNull.value(QStringLiteral("pendingRefresh")).isNull());
+
+        const QJsonObject pongPending = NativeHost::buildPongMessage(
+            QStringLiteral("0.1.0"), true, 42, QStringLiteral("distro.iso"));
+        QVERIFY(pongPending.value(QStringLiteral("pendingRefresh")).isObject());
+        QCOMPARE(pongPending.value(QStringLiteral("pendingRefresh")).toObject().value(QStringLiteral("downloadId")).toInteger(), 42);
+        QCOMPARE(pongPending.value(QStringLiteral("pendingRefresh")).toObject().value(QStringLiteral("filename")).toString(),
+                 QStringLiteral("distro.iso"));
+
+        QObject host;
+        DbusAdaptor adaptor(&host);
+
+        DownloadItem errItem;
+        errItem.id = 99;
+        errItem.filename = QStringLiteral("expired.bin");
+        errItem.dir = QStringLiteral("/tmp/kdm");
+        errItem.url = QStringLiteral("https://example.org/old.bin");
+        errItem.status = QStringLiteral("error");
+        errItem.errorCode = QStringLiteral("LINK_EXPIRED");
+        DownloadModel::instance()->addOrUpdateItem(errItem);
+
+        QVERIFY(adaptor.ArmRefresh(99));
+        const QVariantMap pending = adaptor.PendingRefresh();
+        QCOMPARE(pending.value(QStringLiteral("downloadId")).toLongLong(), 99);
+        QCOMPARE(pending.value(QStringLiteral("filename")).toString(), QStringLiteral("expired.bin"));
+
+        QString result;
+        QVERIFY(!adaptor.RefreshDownload({
+            {QStringLiteral("url"), QStringLiteral("https://example.org/new.bin")},
+            {QStringLiteral("refreshFor"), 9999},
+        }, result));
+        QVERIFY(result.startsWith(QStringLiteral("NO_PENDING_REFRESH:")));
+
+        QVERIFY(adaptor.RefreshDownload({
+            {QStringLiteral("url"), QStringLiteral("https://example.org/new.bin")},
+            {QStringLiteral("refreshFor"), 99},
+        }, result));
+        QCOMPARE(result, QStringLiteral("99"));
+        QCOMPARE(Aria2Manager::instance()->pendingRefreshId(), -1);
     }
 };
 

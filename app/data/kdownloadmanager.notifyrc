@@ -27,3 +27,10 @@ Name[es]=Descarga fallida
 Comment=A download has failed with an error
 Comment[es]=Ha ocurrido un error en una descarga
 Action=Popup
+
+[Event/linkExpired]
+Name=Download link expired
+Name[es]=Enlace caducado
+Comment=A download link has expired and needs a new URL
+Comment[es]=El enlace de descarga caducó y necesita una URL nueva
+Action=Popup

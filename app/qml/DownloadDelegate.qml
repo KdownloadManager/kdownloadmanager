@@ -16,6 +16,7 @@ QQC2.ItemDelegate {
 
     readonly property double itemId: model.id
     readonly property string itemStatus: model.status
+    readonly property bool isLinkExpired: model.linkExpired === true
     readonly property bool isCurrent: ListView.isCurrentItem
 
     width: ListView.view ? ListView.view.width : implicitWidth
@@ -23,6 +24,7 @@ QQC2.ItemDelegate {
 
     signal selectRequested(int rowIndex)
     signal deleteFileRequested(double id, string filename)
+    signal updateLinkRequested(double id, string initialUrl)
 
     function statusDetailsText() {
         const total = model.totalBytes
@@ -38,6 +40,9 @@ QQC2.ItemDelegate {
         }
 
         if (itemStatus === "error") {
+            if (isLinkExpired) {
+                return KI18n.i18n("El enlace caducó")
+            }
             if (model.errorMessage && model.errorMessage.length > 0) {
                 return KI18n.i18n("Error: %1", model.errorMessage)
             }
@@ -79,6 +84,31 @@ QQC2.ItemDelegate {
 
     onClicked: selectRequested(index)
 
+    DropArea {
+        anchors.fill: parent
+        keys: ["text/uri-list", "text/plain"]
+        enabled: delegateRoot.itemStatus === "paused" || delegateRoot.itemStatus === "error"
+        onDropped: function(drop) {
+            let candidate = ""
+            if (drop.hasUrls && drop.urls.length > 0) {
+                const u = drop.urls[0].toString()
+                if (/^https?:\/\//i.test(u)) {
+                    candidate = u
+                }
+            }
+            if (candidate.length === 0 && drop.hasText) {
+                const line = drop.text.split(/\r?\n/)[0].trim()
+                if (/^https?:\/\//i.test(line)) {
+                    candidate = line
+                }
+            }
+            if (candidate.length > 0) {
+                drop.acceptProposedAction()
+                delegateRoot.updateLinkRequested(delegateRoot.itemId, candidate)
+            }
+        }
+    }
+
     TapHandler {
         acceptedButtons: Qt.RightButton
         onTapped: {
@@ -119,9 +149,17 @@ QQC2.ItemDelegate {
         QQC2.MenuItem {
             text: KI18n.i18n("Reintentar")
             icon.name: "view-refresh"
-            visible: delegateRoot.itemStatus === "error"
+            visible: delegateRoot.itemStatus === "error" && !delegateRoot.isLinkExpired
             height: visible ? implicitHeight : 0
             onTriggered: Aria2Manager.retryDownload(delegateRoot.itemId)
+        }
+
+        QQC2.MenuItem {
+            text: KI18n.i18n("Actualizar enlace…")
+            icon.name: "view-refresh"
+            visible: delegateRoot.itemStatus === "paused" || delegateRoot.itemStatus === "error"
+            height: visible ? implicitHeight : 0
+            onTriggered: delegateRoot.updateLinkRequested(delegateRoot.itemId, "")
         }
 
         QQC2.MenuItem {
@@ -192,6 +230,17 @@ QQC2.ItemDelegate {
                 font: Kirigami.Theme.smallFont
             }
 
+            QQC2.Label {
+                Layout.fillWidth: true
+                visible: delegateRoot.itemStatus === "error"
+                    && delegateRoot.isLinkExpired
+                    && delegateRoot.model.errorMessage.length > 0
+                text: delegateRoot.model.errorMessage
+                color: Kirigami.Theme.disabledTextColor
+                elide: Text.ElideRight
+                font: Kirigami.Theme.smallFont
+            }
+
             QQC2.ProgressBar {
                 Layout.fillWidth: true
                 visible: delegateRoot.itemStatus === "active"
@@ -241,13 +290,22 @@ QQC2.ItemDelegate {
             }
 
             QQC2.ToolButton {
-                visible: delegateRoot.itemStatus === "error"
+                visible: delegateRoot.itemStatus === "error" && !delegateRoot.isLinkExpired
                 icon.name: "view-refresh"
                 display: QQC2.AbstractButton.IconOnly
                 flat: true
                 QQC2.ToolTip.visible: hovered
                 QQC2.ToolTip.text: KI18n.i18n("Reintentar")
                 onClicked: Aria2Manager.retryDownload(delegateRoot.itemId)
+            }
+
+            QQC2.Button {
+                visible: delegateRoot.itemStatus === "error" && delegateRoot.isLinkExpired
+                text: KI18n.i18n("Actualizar enlace")
+                icon.name: "view-refresh"
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.text: KI18n.i18n("Actualizar enlace para reanudar la descarga")
+                onClicked: delegateRoot.updateLinkRequested(delegateRoot.itemId, "")
             }
 
             QQC2.ToolButton {

@@ -20,9 +20,12 @@ Kirigami.ApplicationWindow {
 
     title: KI18n.i18n("KDownloadManager")
 
+    pageStack.columnView.columnResizeMode: Kirigami.ColumnView.SingleColumn
+
     property string currentFilter: "all"
     property string currentFilterTitle: KI18n.i18n("Todas")
     property string activeLayerName: ""
+    property var activeSubPage: null
 
     function updateAria2PollingRate() {
         const isVisible = root.visible
@@ -52,31 +55,59 @@ Kirigami.ApplicationWindow {
         activeLayerName = ""
         DownloadFilterModel.statusFilter = filterId
         downloadsPage.resetSelection()
-        while (pageStack.layers.depth > 1) {
-            pageStack.layers.pop()
+        while (pageStack.depth > 1) {
+            pageStack.pop()
         }
     }
 
     function openPageLayer(layerName, component) {
-        if (pageStack.layers.depth > 1) {
+        if (pageStack.depth > 1) {
             if (activeLayerName === layerName) {
                 return
             }
-            pageStack.layers.pop()
+            pageStack.pop(downloadsPage)
         }
         activeLayerName = layerName
-        pageStack.layers.push(component)
+        activeSubPage = component.createObject(pageStack)
+        pageStack.push(activeSubPage)
     }
 
     function openSettings() {
         openPageLayer("settings", settingsPageComponent)
     }
 
+    function openUpdateLinkForId(downloadId, initialUrl) {
+        for (let i = 0; i < DownloadModel.rowCount(); ++i) {
+            const item = DownloadModel.get(i)
+            if (item && item.id === downloadId) {
+                updateLinkDialog.openForDownload(
+                    item.id,
+                    item.filename,
+                    item.completedBytes,
+                    item.totalBytes,
+                    item.dir,
+                    initialUrl || "")
+                return
+            }
+        }
+    }
+
     Connections {
-        target: root.pageStack.layers
+        target: Aria2Manager
+        function onOpenUpdateLinkRequested(downloadId) {
+            root.openUpdateLinkForId(downloadId, "")
+        }
+    }
+
+    Connections {
+        target: root.pageStack
         function onDepthChanged() {
-            if (root.pageStack.layers.depth <= 1) {
+            if (root.pageStack.depth <= 1) {
                 root.activeLayerName = ""
+                if (root.activeSubPage) {
+                    root.activeSubPage.destroy()
+                    root.activeSubPage = null
+                }
             }
         }
     }
@@ -100,13 +131,13 @@ Kirigami.ApplicationWindow {
 
     Shortcut {
         sequence: "Space"
-        enabled: !addDownloadDialog.opened && !quitConfirmDialog.opened && !downloadsPage.searchHasFocus && root.pageStack.layers.depth === 1
+        enabled: !addDownloadDialog.opened && !quitConfirmDialog.opened && !downloadsPage.searchHasFocus && root.pageStack.depth === 1
         onActivated: downloadsPage.toggleSelectedPauseResume()
     }
 
     Shortcut {
         sequences: [StandardKey.Delete]
-        enabled: !addDownloadDialog.opened && !quitConfirmDialog.opened && !downloadsPage.searchHasFocus && root.pageStack.layers.depth === 1
+        enabled: !addDownloadDialog.opened && !quitConfirmDialog.opened && !downloadsPage.searchHasFocus && root.pageStack.depth === 1
         onActivated: downloadsPage.removeOrCancelSelected()
     }
 
@@ -145,48 +176,54 @@ Kirigami.ApplicationWindow {
         modal: !root.wideScreen
         collapsible: true
         collapsed: false
+        onModalChanged: {
+            drawerOpen = !modal
+            if (!modal) {
+                collapsed = false
+            }
+        }
 
         actions: [
             Kirigami.Action {
                 text: KI18n.i18n("Todas (%1)", DownloadModel.totalCount)
                 icon.name: "folder-download"
                 checkable: true
-                checked: root.currentFilter === "all" && root.pageStack.layers.depth === 1
+                checked: root.currentFilter === "all" && root.pageStack.depth === 1
                 onTriggered: root.selectFilter("all", KI18n.i18n("Todas"))
             },
             Kirigami.Action {
                 text: KI18n.i18n("Activas (%1)", DownloadModel.activeCount)
                 icon.name: "download"
                 checkable: true
-                checked: root.currentFilter === "active" && root.pageStack.layers.depth === 1
+                checked: root.currentFilter === "active" && root.pageStack.depth === 1
                 onTriggered: root.selectFilter("active", KI18n.i18n("Activas"))
             },
             Kirigami.Action {
                 text: KI18n.i18n("En cola (%1)", DownloadModel.queuedCount)
                 icon.name: "chronometer"
                 checkable: true
-                checked: root.currentFilter === "queued" && root.pageStack.layers.depth === 1
+                checked: root.currentFilter === "queued" && root.pageStack.depth === 1
                 onTriggered: root.selectFilter("queued", KI18n.i18n("En cola"))
             },
             Kirigami.Action {
                 text: KI18n.i18n("Pausadas (%1)", DownloadModel.pausedCount)
                 icon.name: "media-playback-pause"
                 checkable: true
-                checked: root.currentFilter === "paused" && root.pageStack.layers.depth === 1
+                checked: root.currentFilter === "paused" && root.pageStack.depth === 1
                 onTriggered: root.selectFilter("paused", KI18n.i18n("Pausadas"))
             },
             Kirigami.Action {
                 text: KI18n.i18n("Completadas (%1)", DownloadModel.completedCount)
                 icon.name: "checkmark"
                 checkable: true
-                checked: root.currentFilter === "completed" && root.pageStack.layers.depth === 1
+                checked: root.currentFilter === "completed" && root.pageStack.depth === 1
                 onTriggered: root.selectFilter("completed", KI18n.i18n("Completadas"))
             },
             Kirigami.Action {
                 text: KI18n.i18n("Con error (%1)", DownloadModel.errorCount)
                 icon.name: "dialog-error"
                 checkable: true
-                checked: root.currentFilter === "error" && root.pageStack.layers.depth === 1
+                checked: root.currentFilter === "error" && root.pageStack.depth === 1
                 onTriggered: root.selectFilter("error", KI18n.i18n("Con error"))
             },
             Kirigami.Action {
@@ -196,14 +233,14 @@ Kirigami.ApplicationWindow {
                 text: KI18n.i18n("Configuración")
                 icon.name: "configure"
                 checkable: true
-                checked: root.pageStack.layers.depth > 1 && root.activeLayerName === "settings"
+                checked: root.pageStack.depth > 1 && root.activeLayerName === "settings"
                 onTriggered: root.openSettings()
             },
             Kirigami.Action {
                 text: KI18n.i18n("Acerca de")
                 icon.name: "help-about"
                 checkable: true
-                checked: root.pageStack.layers.depth > 1 && root.activeLayerName === "about"
+                checked: root.pageStack.depth > 1 && root.activeLayerName === "about"
                 onTriggered: root.openPageLayer("about", aboutPageComponent)
             }
         ]
@@ -213,6 +250,9 @@ Kirigami.ApplicationWindow {
         id: downloadsPage
         title: root.currentFilterTitle
         onAddUrlRequested: addDownloadDialog.openWithUrls("")
+        onUpdateLinkRequested: function(id, initialUrl) {
+            root.openUpdateLinkForId(id, initialUrl)
+        }
     }
 
     footer: QQC2.ToolBar {
@@ -238,6 +278,10 @@ Kirigami.ApplicationWindow {
 
     AddDownloadDialog {
         id: addDownloadDialog
+    }
+
+    UpdateLinkDialog {
+        id: updateLinkDialog
     }
 
     Kirigami.PromptDialog {

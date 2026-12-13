@@ -15,10 +15,13 @@
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
+#include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QJsonDocument>
+#include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QRandomGenerator>
 #include <QRegularExpression>
 #include <QStandardPaths>
@@ -46,6 +49,19 @@ Aria2Manager::Aria2Manager(QObject *parent)
     m_reconnectTimer.setSingleShot(true);
     m_reconnectTimer.setInterval(kReconnectIntervalMs);
     connect(&m_reconnectTimer, &QTimer::timeout, this, &Aria2Manager::connectWebSocket);
+
+    m_refreshTimer.setInterval(1000);
+    connect(&m_refreshTimer, &QTimer::timeout, this, [this]() {
+        if (m_pendingRefreshId <= 0) {
+            m_refreshTimer.stop();
+            return;
+        }
+        --m_pendingRefreshSecondsLeft;
+        Q_EMIT pendingRefreshCountdownChanged();
+        if (m_pendingRefreshSecondsLeft <= 0) {
+            cancelRefresh();
+        }
+    });
 
     connect(&m_socket, &QWebSocket::connected, this, &Aria2Manager::onSocketConnected);
     connect(&m_socket, &QWebSocket::disconnected, this, &Aria2Manager::onSocketDisconnected);
@@ -88,6 +104,90 @@ bool Aria2Manager::rpcConnected() const
 QString Aria2Manager::aria2Error() const
 {
     return m_aria2Error;
+}
+
+qint64 Aria2Manager::pendingRefreshId() const
+{
+    return m_pendingRefreshId;
+}
+
+QString Aria2Manager::pendingRefreshFilename() const
+{
+    return m_pendingRefreshFilename;
+}
+
+int Aria2Manager::pendingRefreshSecondsLeft() const
+{
+    return m_pendingRefreshSecondsLeft;
+}
+
+bool Aria2Manager::armRefresh(qint64 downloadId)
+{
+    const auto itemOpt = m_model->findById(downloadId);
+    if (!itemOpt || itemOpt->status == QStringLiteral("completed") || itemOpt->status == QStringLiteral("removed")) {
+        return false;
+    }
+    m_pendingRefreshId = downloadId;
+    m_pendingRefreshFilename = itemOpt->filename.isEmpty() ? itemOpt->url : itemOpt->filename;
+    m_pendingRefreshSecondsLeft = 300;
+    m_refreshTimer.start();
+    Q_EMIT pendingRefreshChanged();
+    Q_EMIT pendingRefreshCountdownChanged();
+    return true;
+}
+
+void Aria2Manager::cancelRefresh()
+{
+    m_refreshTimer.stop();
+    const bool hadPending = (m_pendingRefreshId > 0) || !m_pendingRefreshFilename.isEmpty();
+    m_pendingRefreshId = -1;
+    m_pendingRefreshFilename.clear();
+    m_pendingRefreshSecondsLeft = 0;
+    if (hadPending) {
+        Q_EMIT pendingRefreshChanged();
+        Q_EMIT pendingRefreshCountdownChanged();
+    }
+}
+
+bool Aria2Manager::probeRangeSync(const QString &url, const QString &userAgent, int timeoutMs)
+{
+    const QUrl parsed(url.trimmed());
+    if (!parsed.isValid()) {
+        return false;
+    }
+    QNetworkRequest req(parsed);
+    req.setTransferTimeout(timeoutMs);
+    req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+    if (!userAgent.isEmpty()) {
+        req.setHeader(QNetworkRequest::UserAgentHeader, userAgent);
+    }
+    req.setRawHeader("Range", "bytes=0-0");
+
+    QEventLoop loop;
+    QNetworkReply *reply = m_nam.get(req);
+    connect(reply, &QNetworkReply::metaDataChanged, reply, [reply]() {
+        if (reply->isRunning()) {
+            reply->abort();
+        }
+    });
+    connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+    QTimer::singleShot(timeoutMs, &loop, &QEventLoop::quit);
+    loop.exec();
+
+    const int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    const QByteArray acceptRanges = reply->rawHeader("Accept-Ranges").trimmed().toLower();
+    reply->deleteLater();
+    return (statusCode == 206) || (acceptRanges == "bytes");
+}
+
+void Aria2Manager::notifyBrowserMismatch(qint64 downloadId, const QVariantMap &candidate)
+{
+    Q_EMIT refreshBrowserMismatch(downloadId, candidate);
+}
+
+void Aria2Manager::notifyBrowserRefreshCompleted(qint64 downloadId)
+{
+    Q_EMIT refreshFromBrowserCompleted(downloadId);
 }
 
 void Aria2Manager::start()
@@ -183,11 +283,13 @@ void Aria2Manager::shutdown()
     m_shuttingDown = true;
     m_pollTimer.stop();
     m_reconnectTimer.stop();
+    m_refreshTimer.stop();
 
     if (m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.saveSession"), QJsonArray{QStringLiteral("token:%1").arg(m_secret)});
         m_socket.flush();
     }
+    m_rpcConnected = false;
 
     Database *db = Database::instance();
     if (db->isOpen()) {
@@ -199,7 +301,7 @@ void Aria2Manager::shutdown()
     }
 
     if (m_socket.state() != QAbstractSocket::UnconnectedState) {
-        m_socket.close();
+        m_socket.abort();
     }
 
     if (m_process.state() != QProcess::NotRunning) {
@@ -940,6 +1042,23 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
             }
         }
 
+        QString resolvedErrorCode = errorCode;
+        QString resolvedErrorMessage = errorMessage;
+        if (mappedStatus == QStringLiteral("error") && isExpiredLinkError(errorCode, errorMessage)) {
+            resolvedErrorCode = QStringLiteral("LINK_EXPIRED");
+            static const QRegularExpression httpCodeRe(QStringLiteral("\\b(401|403|404|410)\\b"));
+            const QRegularExpressionMatch match = httpCodeRe.match(errorMessage);
+            if (match.hasMatch()) {
+                resolvedErrorMessage = i18n("El servidor respondió %1", match.captured(1));
+            } else if (errorCode == QStringLiteral("24")) {
+                resolvedErrorMessage = i18n("El servidor respondió 401");
+            } else if (errorCode == QStringLiteral("3")) {
+                resolvedErrorMessage = i18n("El servidor respondió 404");
+            } else {
+                resolvedErrorMessage = i18n("El enlace de descarga ha caducado");
+            }
+        }
+
         bool significantChange = false;
         bool transitionedToCompleted = false;
         bool transitionedToError = false;
@@ -952,7 +1071,8 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
 
             if (previousStatus != mappedStatus
                 || (!alreadyFinalized && !filename.isEmpty() && item.filename != filename)
-                || item.errorMessage != errorMessage) {
+                || item.errorCode != resolvedErrorCode
+                || item.errorMessage != resolvedErrorMessage) {
                 significantChange = true;
             }
             if (previousStatus != QStringLiteral("completed") && mappedStatus == QStringLiteral("completed")) {
@@ -977,8 +1097,8 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
                     item.filename = filename;
                 }
             }
-            item.errorCode = errorCode;
-            item.errorMessage = errorMessage;
+            item.errorCode = resolvedErrorCode;
+            item.errorMessage = resolvedErrorMessage;
             if (mappedStatus == QStringLiteral("completed")) {
                 if (item.finishedAt == 0) {
                     item.finishedAt = QDateTime::currentSecsSinceEpoch();
@@ -1014,8 +1134,8 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
             adopted.completedBytes = completedBytes;
             adopted.speed = (mappedStatus == QStringLiteral("active")) ? speed : 0;
             adopted.status = mappedStatus;
-            adopted.errorCode = errorCode;
-            adopted.errorMessage = errorMessage;
+            adopted.errorCode = resolvedErrorCode;
+            adopted.errorMessage = resolvedErrorMessage;
             adopted.addedAt = QDateTime::currentSecsSinceEpoch();
             if (mappedStatus == QStringLiteral("completed")) {
                 adopted.finishedAt = adopted.addedAt;
@@ -1150,6 +1270,263 @@ void Aria2Manager::persistItem(qint64 id)
     if (const auto itemOpt = m_model->findById(id)) {
         db->updateDownload(*itemOpt);
     }
+}
+
+bool Aria2Manager::isExpiredLinkError(const QString &aria2ErrorCode, const QString &aria2ErrorMessage)
+{
+    if (aria2ErrorCode == QLatin1StringView("3") || aria2ErrorCode == QLatin1StringView("24")) {
+        return true;
+    }
+    static const QRegularExpression expiredHttpRe(QStringLiteral("\\b(401|403|404|410)\\b"));
+    if (aria2ErrorCode == QLatin1StringView("22") || aria2ErrorCode.isEmpty()) {
+        return expiredHttpRe.match(aria2ErrorMessage).hasMatch();
+    }
+    return false;
+}
+
+QVariantMap Aria2Manager::evaluateRefreshLink(const DownloadItem &item,
+                                             const QString &candidateUrl,
+                                             const QString &remoteFilename,
+                                             qint64 remoteSize,
+                                             bool supportsRange)
+{
+    const QUrl url(candidateUrl.trimmed());
+    const QString scheme = url.scheme().toLower();
+    const bool validUrl = url.isValid() && (scheme == QLatin1StringView("http") || scheme == QLatin1StringView("https"));
+
+    QString resolvedRemote = sanitizeFilename(remoteFilename);
+    if (resolvedRemote.isEmpty() && validUrl) {
+        resolvedRemote = sanitizeFilename(url.fileName());
+    }
+
+    const QString expectedName = sanitizeFilename(item.filename);
+    const bool nameMismatch = !expectedName.isEmpty() && !resolvedRemote.isEmpty() && expectedName != resolvedRemote;
+    const bool sizeMismatch = item.totalBytes > 0 && remoteSize > 0 && item.totalBytes != remoteSize;
+    const bool noRange = !supportsRange;
+    const bool matches = validUrl && !nameMismatch && !sizeMismatch && !noRange;
+
+    return {
+        {QStringLiteral("url"), candidateUrl.trimmed()},
+        {QStringLiteral("validUrl"), validUrl},
+        {QStringLiteral("matches"), matches},
+        {QStringLiteral("nameMismatch"), nameMismatch},
+        {QStringLiteral("sizeMismatch"), sizeMismatch},
+        {QStringLiteral("noRange"), noRange},
+        {QStringLiteral("expectedFilename"), expectedName},
+        {QStringLiteral("remoteFilename"), resolvedRemote},
+        {QStringLiteral("expectedSize"), item.totalBytes},
+        {QStringLiteral("remoteSize"), remoteSize},
+    };
+}
+
+namespace
+{
+QString parseContentDispositionFilename(const QByteArray &header)
+{
+    if (header.isEmpty()) {
+        return {};
+    }
+    const QString text = QString::fromUtf8(header);
+    static const QRegularExpression utf8Re(QStringLiteral("filename\\*=UTF-8''([^;\\s]+)"), QRegularExpression::CaseInsensitiveOption);
+    const QRegularExpressionMatch utf8Match = utf8Re.match(text);
+    if (utf8Match.hasMatch()) {
+        return QUrl::fromPercentEncoding(utf8Match.captured(1).toUtf8());
+    }
+    static const QRegularExpression quotedRe(QStringLiteral("filename=\"([^\"]+)\""), QRegularExpression::CaseInsensitiveOption);
+    const QRegularExpressionMatch quotedMatch = quotedRe.match(text);
+    if (quotedMatch.hasMatch()) {
+        return quotedMatch.captured(1);
+    }
+    static const QRegularExpression plainRe(QStringLiteral("filename=([^;\\s]+)"), QRegularExpression::CaseInsensitiveOption);
+    const QRegularExpressionMatch plainMatch = plainRe.match(text);
+    if (plainMatch.hasMatch()) {
+        return plainMatch.captured(1);
+    }
+    return {};
+}
+
+qint64 parseContentRangeTotal(const QByteArray &header)
+{
+    // Format: "bytes 0-0/12345" or "bytes 0-0/*"
+    const int slash = header.lastIndexOf('/');
+    if (slash < 0) {
+        return -1;
+    }
+    bool ok = false;
+    const qint64 total = header.mid(slash + 1).trimmed().toLongLong(&ok);
+    return (ok && total > 0) ? total : -1;
+}
+} // namespace
+
+void Aria2Manager::probeRefreshLink(qint64 downloadId, const QString &newUrl)
+{
+    const auto itemOpt = m_model->findById(downloadId);
+    if (!itemOpt) {
+        Q_EMIT refreshProbeFinished(downloadId, {
+            {QStringLiteral("validUrl"), false},
+            {QStringLiteral("matches"), false},
+            {QStringLiteral("probeError"), i18n("No se encontró la descarga")},
+        });
+        return;
+    }
+    const DownloadItem item = *itemOpt;
+    const QUrl url(newUrl.trimmed());
+    const QString scheme = url.scheme().toLower();
+    if (!url.isValid() || (scheme != QLatin1StringView("http") && scheme != QLatin1StringView("https"))) {
+        Q_EMIT refreshProbeFinished(downloadId, {
+            {QStringLiteral("validUrl"), false},
+            {QStringLiteral("matches"), false},
+            {QStringLiteral("probeError"), i18n("La URL debe empezar por http:// o https://")},
+        });
+        return;
+    }
+
+    auto startProbe = [this, downloadId, item, url](bool useRangeGet, auto &&self) -> void {
+        QNetworkRequest req(url);
+        req.setTransferTimeout(5000);
+        req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+        if (!item.userAgent.isEmpty()) {
+            req.setHeader(QNetworkRequest::UserAgentHeader, item.userAgent);
+        }
+        if (useRangeGet) {
+            req.setRawHeader("Range", "bytes=0-0");
+        }
+
+        QNetworkReply *reply = useRangeGet ? m_nam.get(req) : m_nam.head(req);
+        if (useRangeGet) {
+            // Abort body transfer as soon as headers arrive.
+            connect(reply, &QNetworkReply::metaDataChanged, reply, [reply]() {
+                if (reply->isRunning()) {
+                    reply->abort();
+                }
+            });
+        }
+
+        connect(reply, &QNetworkReply::finished, this, [this, reply, downloadId, item, url, useRangeGet, self]() {
+            reply->deleteLater();
+            const int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+
+            if (!useRangeGet && (statusCode == 405 || statusCode == 501 || statusCode == 403)) {
+                self(true, self);
+                return;
+            }
+
+            if (statusCode >= 400 || (reply->error() != QNetworkReply::NoError && reply->error() != QNetworkReply::OperationCanceledError)) {
+                const QString errMsg = statusCode >= 400
+                    ? i18n("El servidor respondió %1", statusCode)
+                    : reply->errorString();
+                Q_EMIT refreshProbeFinished(downloadId, {
+                    {QStringLiteral("url"), url.toString()},
+                    {QStringLiteral("validUrl"), true},
+                    {QStringLiteral("matches"), false},
+                    {QStringLiteral("probeError"), errMsg},
+                });
+                return;
+            }
+
+            const QString cdName = parseContentDispositionFilename(reply->rawHeader("Content-Disposition"));
+            const QString finalPathName = reply->url().fileName();
+            const QString remoteName = !cdName.isEmpty() ? cdName : finalPathName;
+
+            qint64 remoteSize = parseContentRangeTotal(reply->rawHeader("Content-Range"));
+            if (remoteSize <= 0) {
+                const QVariant cl = reply->header(QNetworkRequest::ContentLengthHeader);
+                if (cl.isValid()) {
+                    remoteSize = cl.toLongLong();
+                }
+            }
+
+            const QByteArray acceptRanges = reply->rawHeader("Accept-Ranges").trimmed().toLower();
+            const bool supportsRange = (statusCode == 206) || (acceptRanges == "bytes");
+
+            if (!useRangeGet && !supportsRange && acceptRanges.isEmpty()) {
+                // Some servers omit Accept-Ranges on HEAD; verify with Range GET.
+                self(true, self);
+                return;
+            }
+
+            QVariantMap result = evaluateRefreshLink(item, url.toString(), remoteName, remoteSize, supportsRange);
+            result.insert(QStringLiteral("probeError"), QString());
+            Q_EMIT refreshProbeFinished(downloadId, result);
+        });
+    };
+
+    startProbe(false, startProbe);
+}
+
+bool Aria2Manager::applyRefreshLink(qint64 downloadId,
+                                    const QString &newUrl,
+                                    const QString &referrer,
+                                    const QString &userAgent,
+                                    const QString &cookies,
+                                    const QString &finalUrl)
+{
+    const QString trimmedUrl = newUrl.trimmed();
+    const QUrl parsed(trimmedUrl);
+    const QString scheme = parsed.scheme().toLower();
+    if (!parsed.isValid() || (scheme != QLatin1StringView("http") && scheme != QLatin1StringView("https"))) {
+        return false;
+    }
+
+    const auto itemOpt = m_model->findById(downloadId);
+    if (!itemOpt) {
+        return false;
+    }
+    const DownloadItem existing = *itemOpt;
+    if (existing.status == QStringLiteral("completed") || existing.status == QStringLiteral("removed")) {
+        return false;
+    }
+
+    const QString oldStatus = existing.status;
+    const QString oldGid = existing.gid;
+    const QString workDir = existing.dir.isEmpty()
+        ? stagingDirFor(m_model->defaultDownloadDir())
+        : existing.dir;
+    const QString resolvedReferrer = referrer.isEmpty() ? existing.referrer : referrer;
+    const QString resolvedUa = userAgent.isEmpty() ? existing.userAgent : userAgent;
+    const QString resolvedFinalUrl = finalUrl.isEmpty() ? trimmedUrl : finalUrl;
+
+    m_model->updateById(downloadId, [&](DownloadItem &item) {
+        item.url = trimmedUrl;
+        item.finalUrl = resolvedFinalUrl;
+        item.referrer = resolvedReferrer;
+        item.userAgent = resolvedUa;
+        item.dir = workDir;
+        item.status = QStringLiteral("queued");
+        item.speed = 0;
+        item.errorCode.clear();
+        item.errorMessage.clear();
+    });
+    persistItem(downloadId);
+
+    PendingAddRequest req;
+    req.itemId = downloadId;
+    req.url = trimmedUrl;
+    req.dir = workDir;
+    req.filename = existing.filename;
+    req.referrer = resolvedReferrer;
+    req.userAgent = resolvedUa;
+    req.cookies = cookies;
+
+    if (m_rpcConnected) {
+        const bool hadActiveEntry = !oldGid.isEmpty()
+            && (oldStatus == QStringLiteral("paused")
+                || oldStatus == QStringLiteral("active")
+                || oldStatus == QStringLiteral("queued"));
+        if (hadActiveEntry) {
+            sendRpcCall(QStringLiteral("aria2.remove"),
+                        QJsonArray{QStringLiteral("token:%1").arg(m_secret), oldGid},
+                        [this, req](const QJsonValue &, const QJsonObject &) {
+                            sendAddUriRequest(req);
+                        });
+        } else {
+            sendAddUriRequest(req);
+        }
+    } else {
+        m_pendingAdds.append(req);
+    }
+
+    return true;
 }
 
 QString Aria2Manager::mapAria2Status(const QString &aria2Status)

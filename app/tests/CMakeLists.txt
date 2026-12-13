@@ -9,6 +9,8 @@ add_executable(tst_kdownloadmanager
     ../src/Aria2Manager.h
     ../src/Database.cpp
     ../src/Database.h
+    ../src/DbusAdaptor.cpp
+    ../src/DbusAdaptor.h
     ../src/DownloadFilterModel.cpp
     ../src/DownloadFilterModel.h
     ../src/DownloadItem.h
@@ -16,6 +18,10 @@ add_executable(tst_kdownloadmanager
     ../src/DownloadModel.h
     ../src/Formatter.cpp
     ../src/Formatter.h
+    ../src/NativeHost.cpp
+    ../src/NativeHost.h
+    ../src/TrayIcon.cpp
+    ../src/TrayIcon.h
 )
 
 kconfig_target_kcfg_file(tst_kdownloadmanager
@@ -38,6 +44,7 @@ target_include_directories(tst_kdownloadmanager PRIVATE
 target_link_libraries(tst_kdownloadmanager PRIVATE
     Qt6::Test
     Qt6::Core
+    Qt6::DBus
     Qt6::Gui
     Qt6::Network
     Qt6::Qml
@@ -51,6 +58,8 @@ target_link_libraries(tst_kdownloadmanager PRIVATE
     KF6::KIOCore
     KF6::KIOGui
     KF6::KIOWidgets
+    KF6::StatusNotifierItem
+    KF6::WindowSystem
 )
 
 add_test(NAME tst_kdownloadmanager COMMAND tst_kdownloadmanager)

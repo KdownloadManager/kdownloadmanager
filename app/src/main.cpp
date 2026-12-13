@@ -43,7 +43,7 @@ int main(int argc, char *argv[])
         QCoreApplication app(argc, argv);
         KLocalizedString::setApplicationDomain(QByteArrayLiteral("kdownloadmanager"));
         QCoreApplication::setApplicationName(QStringLiteral("KDownloadManager"));
-        QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+        QCoreApplication::setApplicationVersion(QStringLiteral("0.1.1"));
         QCoreApplication::setOrganizationDomain(QStringLiteral("kdownloadmanager.github.io"));
 
         KDownloadManager::NativeHost host;
@@ -63,7 +63,7 @@ int main(int argc, char *argv[])
     KAboutData aboutData(
         QStringLiteral("KDownloadManager"),
         i18n("KDownloadManager"),
-        QStringLiteral("0.1.0"),
+        QStringLiteral("0.1.1"),
         i18n("Gestor de descargas nativo para KDE Plasma"),
         KAboutLicense::GPL_V3,
         i18n("© 2026 TheMrAleX"),

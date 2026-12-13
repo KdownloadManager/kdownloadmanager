@@ -4,7 +4,7 @@
 %global _vpath_srcdir app
 
 Name:           kdownloadmanager
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Native download manager for KDE Plasma
 
@@ -87,5 +87,8 @@ appstreamcli validate --no-net %{buildroot}%{_kf6_metainfodir}/io.github.kdownlo
 %{_kf6_libdir}/mozilla/native-messaging-hosts/io.github.kdownloadmanager.host.json
 
 %changelog
+* Sun Dec 13 2026 KDownloadManager Contributors <noreply@github.com> - 0.1.1-1
+- Add expired-link detection and link refresh resume, plus Kirigami and shutdown fixes
+
 * Sat Dec 05 2026 KDownloadManager Contributors <noreply@github.com> - 0.1.0-1
 - Initial RPM package for Fedora KDE Plasma

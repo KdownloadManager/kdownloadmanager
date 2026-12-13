@@ -22,6 +22,11 @@ public:
 
     void start();
 
+    static QJsonObject buildPongMessage(const QString &version,
+                                        bool appRunning,
+                                        qint64 pendingRefreshId = -1,
+                                        const QString &pendingRefreshFilename = QString());
+
 private Q_SLOTS:
     void onStdinActivated();
 

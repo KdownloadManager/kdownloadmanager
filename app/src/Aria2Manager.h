@@ -6,12 +6,14 @@
 #include <QElapsedTimer>
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QNetworkAccessManager>
 #include <QObject>
 #include <QProcess>
 #include <QJSEngine>
 #include <QQmlEngine>
 #include <QSet>
 #include <QTimer>
+#include <QVariantMap>
 #include <QWebSocket>
 
 #include <functional>
@@ -30,6 +32,9 @@ class Aria2Manager : public QObject
 
     Q_PROPERTY(bool rpcConnected READ rpcConnected NOTIFY rpcConnectedChanged)
     Q_PROPERTY(QString aria2Error READ aria2Error NOTIFY aria2ErrorChanged)
+    Q_PROPERTY(qint64 pendingRefreshId READ pendingRefreshId NOTIFY pendingRefreshChanged)
+    Q_PROPERTY(QString pendingRefreshFilename READ pendingRefreshFilename NOTIFY pendingRefreshChanged)
+    Q_PROPERTY(int pendingRefreshSecondsLeft READ pendingRefreshSecondsLeft NOTIFY pendingRefreshCountdownChanged)
 
 public:
     ~Aria2Manager() override;
@@ -39,6 +44,9 @@ public:
 
     bool rpcConnected() const;
     QString aria2Error() const;
+    qint64 pendingRefreshId() const;
+    QString pendingRefreshFilename() const;
+    int pendingRefreshSecondsLeft() const;
 
     void start();
     void shutdown();
@@ -71,7 +79,26 @@ public:
     Q_INVOKABLE void showInFolder(qint64 id);
     Q_INVOKABLE void copyUrl(qint64 id);
 
+    Q_INVOKABLE bool armRefresh(qint64 downloadId);
+    Q_INVOKABLE void cancelRefresh();
+    Q_INVOKABLE void probeRefreshLink(qint64 downloadId, const QString &newUrl);
+    Q_INVOKABLE bool applyRefreshLink(qint64 downloadId,
+                                      const QString &newUrl,
+                                      const QString &referrer = QString(),
+                                      const QString &userAgent = QString(),
+                                      const QString &cookies = QString(),
+                                      const QString &finalUrl = QString());
+    bool probeRangeSync(const QString &url, const QString &userAgent, int timeoutMs = 1500);
+    void notifyBrowserMismatch(qint64 downloadId, const QVariantMap &candidate);
+    void notifyBrowserRefreshCompleted(qint64 downloadId);
+
     static QString sanitizeFilename(const QString &filename);
+    static bool isExpiredLinkError(const QString &aria2ErrorCode, const QString &aria2ErrorMessage);
+    static QVariantMap evaluateRefreshLink(const DownloadItem &item,
+                                             const QString &candidateUrl,
+                                             const QString &remoteFilename,
+                                             qint64 remoteSize,
+                                             bool supportsRange);
 
 Q_SIGNALS:
     void rpcConnectedChanged();
@@ -79,6 +106,12 @@ Q_SIGNALS:
     void downloadStarted(qint64 id);
     void downloadCompleted(qint64 id);
     void downloadFailed(qint64 id);
+    void refreshProbeFinished(qint64 downloadId, const QVariantMap &result);
+    void pendingRefreshChanged();
+    void pendingRefreshCountdownChanged();
+    void refreshFromBrowserCompleted(qint64 downloadId);
+    void refreshBrowserMismatch(qint64 downloadId, const QVariantMap &candidate);
+    void openUpdateLinkRequested(qint64 downloadId);
 
 private Q_SLOTS:
     void onSocketConnected();
@@ -126,7 +159,12 @@ private:
     QWebSocket m_socket;
     QTimer m_pollTimer;
     QTimer m_reconnectTimer;
+    QTimer m_refreshTimer;
     QElapsedTimer m_dbSyncTimer;
+    QNetworkAccessManager m_nam;
+    qint64 m_pendingRefreshId = -1;
+    QString m_pendingRefreshFilename;
+    int m_pendingRefreshSecondsLeft = 0;
 
     QString m_secret;
     QString m_sessionFile;

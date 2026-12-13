@@ -14,6 +14,7 @@ Kirigami.ScrollablePage {
     id: page
 
     signal addUrlRequested()
+    signal updateLinkRequested(double id, string initialUrl)
 
     property double pendingDeleteId: -1
     property string pendingDeleteFilename: ""
@@ -146,6 +147,9 @@ Kirigami.ScrollablePage {
                 page.pendingDeleteId = id
                 page.pendingDeleteFilename = filename
                 deleteConfirmDialog.open()
+            }
+            onUpdateLinkRequested: function(id, initialUrl) {
+                page.updateLinkRequested(id, initialUrl)
             }
         }
 

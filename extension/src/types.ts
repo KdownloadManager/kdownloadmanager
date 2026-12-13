@@ -19,6 +19,11 @@ export interface NativePingRequest {
     type: "ping";
 }
 
+export interface PendingRefreshInfo {
+    downloadId: number;
+    filename: string;
+}
+
 export interface NativeAddRequest {
     type: "add";
     reqId: string;
@@ -30,6 +35,7 @@ export interface NativeAddRequest {
     filename: string;
     mime: string;
     fileSize: number;
+    refreshFor?: number;
 }
 
 export type NativeRequest = NativePingRequest | NativeAddRequest;
@@ -38,6 +44,7 @@ export interface NativePongResponse {
     type: "pong";
     version: string;
     appRunning: boolean;
+    pendingRefresh?: PendingRefreshInfo | null;
 }
 
 export interface NativeAddedResponse {
@@ -59,5 +66,6 @@ export interface HostStatus {
     reachable: boolean;
     appRunning: boolean;
     version: string;
+    pendingRefresh?: PendingRefreshInfo | null;
     error?: string;
 }

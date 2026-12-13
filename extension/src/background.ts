@@ -15,6 +15,7 @@ import {
     storageSet
 } from "./browser-api";
 import { pingHost, sendAddDownload } from "./native";
+import { PendingRefreshInfo } from "./types";
 import {
     extractDomain,
     extractExtension,
@@ -22,6 +23,9 @@ import {
     isExtensionExcluded,
     loadSettings
 } from "./settings";
+
+const REFRESH_MENU_ID = "kdm-refresh-link";
+let refreshMenuVisible = false;
 
 const CONTEXT_MENU_ID = "kdownloadmanager-download-link";
 const UNAVAILABLE_NOTIFIED_KEY = "unavailableNotified";
@@ -153,12 +157,13 @@ async function handleDownloadCreated(item: BrowserDownloadItem): Promise<void> {
     }
 }
 
-async function handleContextMenuLink(linkUrl: string, pageUrl?: string): Promise<void> {
+async function handleContextMenuLink(linkUrl: string, pageUrl?: string, useRefresh = false): Promise<void> {
     if (!isHttpOrHttps(linkUrl)) {
         return;
     }
 
     const status = await pingHost();
+    syncRefreshMenu(status.pendingRefresh ?? null);
     if (!status.reachable) {
         await createNotification(
             "kdm-context-unavailable",
@@ -173,6 +178,7 @@ async function handleContextMenuLink(linkUrl: string, pageUrl?: string): Promise
         buildCookieHeader(linkUrl),
         isTechnicalDataCollectionAllowed()
     ]);
+    const refreshFor = useRefresh && status.pendingRefresh ? status.pendingRefresh.downloadId : undefined;
     try {
         await sendAddDownload({
             url: linkUrl,
@@ -182,8 +188,12 @@ async function handleContextMenuLink(linkUrl: string, pageUrl?: string): Promise
             cookies,
             filename: "",
             mime: "",
-            fileSize: -1
+            fileSize: -1,
+            ...(refreshFor !== undefined ? { refreshFor } : {})
         });
+        if (refreshFor !== undefined) {
+            syncRefreshMenu(null);
+        }
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         await createNotification(
@@ -192,6 +202,33 @@ async function handleContextMenuLink(linkUrl: string, pageUrl?: string): Promise
             `No se pudo añadir la descarga: ${message}`
         );
     }
+}
+
+function syncRefreshMenu(pending: PendingRefreshInfo | null): void {
+    if (!ext.contextMenus) {
+        return;
+    }
+    const shouldShow = Boolean(pending && pending.downloadId > 0);
+    if (shouldShow === refreshMenuVisible) {
+        return;
+    }
+    refreshMenuVisible = shouldShow;
+    void removeAllContextMenus()
+        .catch(() => {})
+        .then(() => {
+            ext.contextMenus?.create({
+                id: CONTEXT_MENU_ID,
+                title: "Descargar con KDownloadManager",
+                contexts: ["link"]
+            });
+            if (shouldShow) {
+                ext.contextMenus?.create({
+                    id: REFRESH_MENU_ID,
+                    title: "Usar este enlace para reanudar",
+                    contexts: ["link"]
+                });
+            }
+        });
 }
 
 async function setupContextMenu(): Promise<void> {
@@ -224,7 +261,9 @@ ext.downloads?.onCreated.addListener((item) => {
 
 ext.contextMenus?.onClicked.addListener((info) => {
     if (info.menuItemId === CONTEXT_MENU_ID && info.linkUrl) {
-        void handleContextMenuLink(info.linkUrl, info.pageUrl);
+        void handleContextMenuLink(info.linkUrl, info.pageUrl, false);
+    } else if (info.menuItemId === REFRESH_MENU_ID && info.linkUrl) {
+        void handleContextMenuLink(info.linkUrl, info.pageUrl, true);
     }
 });
 
@@ -233,6 +272,7 @@ ext.runtime?.onMessage?.addListener((rawMessage, _sender, sendResponse) => {
     if (message?.type === "getStatus") {
         void Promise.all([pingHost(), hasAllUrlsPermission()])
             .then(([hostStatus, hasHostPermission]) => {
+                syncRefreshMenu(hostStatus.pendingRefresh ?? null);
                 sendResponse({ hostStatus, hasHostPermission });
             })
             .catch((err) => {

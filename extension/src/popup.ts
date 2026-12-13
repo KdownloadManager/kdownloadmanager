@@ -20,6 +20,8 @@ const statusDotEl = document.getElementById("status-dot") as HTMLElement;
 const statusTitleEl = document.getElementById("status-title") as HTMLElement;
 const statusDetailEl = document.getElementById("status-detail") as HTMLElement;
 const permissionBannerEl = document.getElementById("permission-banner") as HTMLElement;
+const refreshBannerEl = document.getElementById("refresh-banner") as HTMLElement;
+const refreshBannerTextEl = document.getElementById("refresh-banner-text") as HTMLElement;
 const grantPermissionBtn = document.getElementById("grant-permission-btn") as HTMLButtonElement;
 const refreshBtn = document.getElementById("refresh-btn") as HTMLButtonElement;
 const optionsBtn = document.getElementById("options-btn") as HTMLButtonElement;
@@ -41,6 +43,13 @@ function renderStatus(hostStatus: HostStatus, hasPermission: boolean): void {
         statusDotEl.classList.add("warn");
         statusTitleEl.textContent = "Listo (app en reposo)";
         statusDetailEl.textContent = "Se iniciará automáticamente en segundo plano";
+    }
+
+    if (hostStatus.pendingRefresh && hostStatus.pendingRefresh.filename) {
+        refreshBannerTextEl.textContent = `La app espera un enlace nuevo para: ${hostStatus.pendingRefresh.filename}`;
+        refreshBannerEl.classList.remove("hidden");
+    } else {
+        refreshBannerEl.classList.add("hidden");
     }
 
     permissionBannerEl.classList.toggle("hidden", hasPermission);

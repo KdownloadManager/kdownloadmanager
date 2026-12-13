@@ -46,6 +46,7 @@ void Notifier::ensureNotifyRcAvailable()
         if (file.open(QIODevice::ReadOnly)) {
             const QByteArray current = file.readAll();
             if (current.contains("[Event/downloadStarted]")
+                && current.contains("[Event/linkExpired]")
                 && current.contains("IconName=io.github.kdownloadmanager.KDownloadManager")) {
                 return;
             }
@@ -134,6 +135,32 @@ void Notifier::onDownloadFailed(qint64 id)
 
     const auto itemOpt = DownloadModel::instance()->findById(id);
     if (!itemOpt) {
+        return;
+    }
+
+    if (itemOpt->isLinkExpired()) {
+        auto *notification = new KNotification(QStringLiteral("linkExpired"), KNotification::CloseOnTimeout, this);
+        notification->setComponentName(QStringLiteral("kdownloadmanager"));
+        notification->setTitle(i18n("Enlace caducado"));
+        notification->setText(itemOpt->errorMessage.isEmpty()
+                                  ? itemOpt->filename
+                                  : i18n("%1 — %2", itemOpt->filename, itemOpt->errorMessage));
+        notification->setIconName(QStringLiteral("view-refresh"));
+        notification->setUrgency(KNotification::HighUrgency);
+
+        auto *updateAction = notification->addAction(i18n("Actualizar enlace"));
+        connect(updateAction, &KNotificationAction::activated, this, [notification, id]() {
+            TrayIcon::instance()->showWindow(notification->xdgActivationToken());
+            Q_EMIT Aria2Manager::instance()->openUpdateLinkRequested(id);
+        });
+
+        auto *defaultAction = notification->addDefaultAction(i18n("Actualizar enlace"));
+        connect(defaultAction, &KNotificationAction::activated, this, [notification, id]() {
+            TrayIcon::instance()->showWindow(notification->xdgActivationToken());
+            Q_EMIT Aria2Manager::instance()->openUpdateLinkRequested(id);
+        });
+
+        notification->sendEvent();
         return;
     }
 

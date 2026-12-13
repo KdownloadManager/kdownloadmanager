@@ -22,6 +22,10 @@ public:
 public Q_SLOTS:
     QString Ping();
     bool AddDownload(const QVariantMap &params, QString &result);
+    bool RefreshDownload(const QVariantMap &params, QString &result);
+    bool ArmRefresh(int downloadId);
+    void CancelRefresh();
+    QVariantMap PendingRefresh();
     void ShowWindow();
 };
 

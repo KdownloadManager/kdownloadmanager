@@ -36,6 +36,11 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.1" date="2026-12-13">
+      <description>
+        <p>Added expired-link detection and resume with link refresh (paste, drag-and-drop, or browser wait mode), plus Kirigami navigation and shutdown fixes.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-05">
       <description>
         <p>Initial release with aria2 RPC backend, Kirigami UI, system tray, notifications, KConfigXT settings, and browser Native Messaging integration.</p>

@@ -30,6 +30,11 @@ struct DownloadItem {
     qint64 addedAt = 0;
     qint64 finishedAt = 0;
 
+    [[nodiscard]] bool isLinkExpired() const
+    {
+        return errorCode == QStringLiteral("LINK_EXPIRED");
+    }
+
     [[nodiscard]] double progress() const
     {
         if (totalBytes <= 0) {

@@ -38,7 +38,8 @@ export async function pingHost(timeoutMs = PING_TIMEOUT_MS): Promise<HostStatus>
             return {
                 reachable: true,
                 appRunning: Boolean(response.appRunning),
-                version: response.version ?? ""
+                version: response.version ?? "",
+                pendingRefresh: response.pendingRefresh ?? null
             };
         }
         return {

@@ -125,6 +125,26 @@ void NativeHost::handleMessage(const QJsonObject &message)
     }
 }
 
+QJsonObject NativeHost::buildPongMessage(const QString &version,
+                                          bool appRunning,
+                                          qint64 pendingRefreshId,
+                                          const QString &pendingRefreshFilename)
+{
+    QJsonValue pendingVal = QJsonValue::Null;
+    if (appRunning && pendingRefreshId > 0) {
+        pendingVal = QJsonObject{
+            {QStringLiteral("downloadId"), pendingRefreshId},
+            {QStringLiteral("filename"), pendingRefreshFilename},
+        };
+    }
+    return QJsonObject{
+        {QStringLiteral("type"), QStringLiteral("pong")},
+        {QStringLiteral("version"), version},
+        {QStringLiteral("appRunning"), appRunning},
+        {QStringLiteral("pendingRefresh"), pendingVal},
+    };
+}
+
 void NativeHost::handlePing()
 {
     const QString version = QCoreApplication::applicationVersion();
@@ -132,11 +152,7 @@ void NativeHost::handlePing()
     const QString service = QString::fromLatin1(kDbusService);
 
     if (!bus.isConnected() || !bus.interface() || !bus.interface()->isServiceRegistered(service)) {
-        writeMessage(QJsonObject{
-            {QStringLiteral("type"), QStringLiteral("pong")},
-            {QStringLiteral("version"), version},
-            {QStringLiteral("appRunning"), false},
-        });
+        writeMessage(buildPongMessage(version, false));
         checkExit();
         return;
     }
@@ -150,26 +166,40 @@ void NativeHost::handlePing()
 
     const QDBusPendingCall pending = bus.asyncCall(call, 1000);
     auto *watcher = new QDBusPendingCallWatcher(pending, this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, version]() {
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, version, bus, service]() {
         watcher->deleteLater();
         --m_inFlightRequests;
 
         const QDBusPendingReply<QString> reply = *watcher;
         if (reply.isError()) {
-            writeMessage(QJsonObject{
-                {QStringLiteral("type"), QStringLiteral("pong")},
-                {QStringLiteral("version"), version},
-                {QStringLiteral("appRunning"), false},
-            });
-        } else {
-            const QString remoteVersion = reply.value().isEmpty() ? version : reply.value();
-            writeMessage(QJsonObject{
-                {QStringLiteral("type"), QStringLiteral("pong")},
-                {QStringLiteral("version"), remoteVersion},
-                {QStringLiteral("appRunning"), true},
-            });
+            writeMessage(buildPongMessage(version, false));
+            checkExit();
+            return;
         }
-        checkExit();
+
+        const QString remoteVersion = reply.value().isEmpty() ? version : reply.value();
+        ++m_inFlightRequests;
+        const QDBusMessage pendingCall = QDBusMessage::createMethodCall(
+            service,
+            QString::fromLatin1(kDbusPath),
+            QString::fromLatin1(kDbusInterface),
+            QStringLiteral("PendingRefresh"));
+        auto *pendingWatcher = new QDBusPendingCallWatcher(bus.asyncCall(pendingCall, 400), this);
+        connect(pendingWatcher, &QDBusPendingCallWatcher::finished, this, [this, pendingWatcher, remoteVersion]() {
+            pendingWatcher->deleteLater();
+            --m_inFlightRequests;
+
+            const QDBusPendingReply<QVariantMap> pendingReply = *pendingWatcher;
+            if (!pendingReply.isError()) {
+                const QVariantMap map = pendingReply.value();
+                const qint64 refreshId = map.value(QStringLiteral("downloadId"), -1).toLongLong();
+                const QString refreshName = map.value(QStringLiteral("filename")).toString();
+                writeMessage(buildPongMessage(remoteVersion, true, refreshId, refreshName));
+            } else {
+                writeMessage(buildPongMessage(remoteVersion, true));
+            }
+            checkExit();
+        });
     });
 }
 
@@ -226,12 +256,18 @@ void NativeHost::handleAdd(const QJsonObject &message)
     params.insert(QStringLiteral("mime"), message.value(QStringLiteral("mime")).toString());
     params.insert(QStringLiteral("fileSize"), message.value(QStringLiteral("fileSize")).toInteger(-1));
 
+    const bool hasRefreshFor = message.contains(QStringLiteral("refreshFor"))
+        && !message.value(QStringLiteral("refreshFor")).isNull();
+    if (hasRefreshFor) {
+        params.insert(QStringLiteral("refreshFor"), message.value(QStringLiteral("refreshFor")).toInteger(-1));
+    }
+
     ++m_inFlightRequests;
     QDBusMessage call = QDBusMessage::createMethodCall(
         QString::fromLatin1(kDbusService),
         QString::fromLatin1(kDbusPath),
         QString::fromLatin1(kDbusInterface),
-        QStringLiteral("AddDownload"));
+        hasRefreshFor ? QStringLiteral("RefreshDownload") : QStringLiteral("AddDownload"));
     call << QVariant::fromValue(params);
 
     const QDBusPendingCall pending = bus.asyncCall(call, 4500);
@@ -276,7 +312,8 @@ void NativeHost::handleAdd(const QJsonObject &message)
             if (prefix == QStringLiteral("INVALID_URL")
                 || prefix == QStringLiteral("UNSUPPORTED_SCHEME")
                 || prefix == QStringLiteral("ARIA2_ERROR")
-                || prefix == QStringLiteral("APP_UNAVAILABLE")) {
+                || prefix == QStringLiteral("APP_UNAVAILABLE")
+                || prefix == QStringLiteral("NO_PENDING_REFRESH")) {
                 code = prefix;
                 errMessage = info.mid(sep + 1);
             }

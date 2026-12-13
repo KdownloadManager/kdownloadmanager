@@ -74,6 +74,8 @@ QVariant DownloadModel::data(const QModelIndex &index, int role) const
         return item.etaSeconds();
     case IconNameRole:
         return item.iconName();
+    case LinkExpiredRole:
+        return item.isLinkExpired();
     default:
         return {};
     }
@@ -95,6 +97,7 @@ QHash<int, QByteArray> DownloadModel::roleNames() const
         {ProgressRole, "progress"},
         {EtaSecondsRole, "etaSeconds"},
         {IconNameRole, "iconName"},
+        {LinkExpiredRole, "linkExpired"},
     };
 }
 
@@ -336,6 +339,7 @@ QVariantMap DownloadModel::get(int row) const
         {QStringLiteral("progress"), item.progress()},
         {QStringLiteral("etaSeconds"), item.etaSeconds()},
         {QStringLiteral("iconName"), item.iconName()},
+        {QStringLiteral("linkExpired"), item.isLinkExpired()},
     };
 }
 

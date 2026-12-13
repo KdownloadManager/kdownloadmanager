@@ -5,6 +5,16 @@ Todos los cambios notables de este proyecto se documentarán en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.1.1] - 2026-12-13
+
+### Añadido
+- Detección automática de enlaces caducados (`LINK_EXPIRED` en HTTP 401/403/404/410) y reanudación con enlace nuevo mediante `UpdateLinkDialog`, arrastrar y soltar o modo espera desde el navegador.
+- Validación previa de nombre, tamaño y soporte `Range`, notificación `linkExpired` y soporte en la extensión MV3 (popup y menú contextual).
+
+### Corregido
+- Advertencias de Kirigami `PageRow` al navegar entre Configuración, Acerca de y filtros, y restauración del `GlobalDrawer` al redimensionar la ventana.
+- Advertencia de `QObject::startTimer` al salir desde el icono de la bandeja del sistema.
+
 ## [0.1.0] - 2026-12-07
 
 ### Añadido

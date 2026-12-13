@@ -45,6 +45,7 @@ public:
         ProgressRole,
         EtaSecondsRole,
         IconNameRole,
+        LinkExpiredRole,
     };
     Q_ENUM(Roles)
 
