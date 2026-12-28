@@ -4,7 +4,7 @@
 %global _vpath_srcdir app
 
 Name:           kdownloadmanager
-Version:        0.1.1
+Version:        0.1.2
 Release:        1%{?dist}
 Summary:        Native download manager for KDE Plasma
 
@@ -90,6 +90,9 @@ appstreamcli validate --no-net %{buildroot}%{_kf6_metainfodir}/io.github.kdownlo
 %{_sysconfdir}/opt/edge/native-messaging-hosts/io.github.kdownloadmanager.host.json
 
 %changelog
+* Mon Dec 28 2026 KDownloadManager Contributors <noreply@github.com> - 0.1.2-1
+- Fix browser integration and startup on Ubuntu 26.04
+
 * Sun Dec 13 2026 KDownloadManager Contributors <noreply@github.com> - 0.1.1-1
 - Add expired-link detection and link refresh resume, plus Kirigami and shutdown fixes
 

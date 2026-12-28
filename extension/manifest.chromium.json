@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2rlxggaMN29PjKBU9vylTWs8f+2FgfE4BwKqX+Xoz7vxvqaGtQgesuPnAd0IYJYHQO18B3j8xvb9AgX/9+HPPezjhVcWYlofhobMbgG9k+pCo8gR+4T2wYoaqssDy1cj+hydbZm9Zr8lZCnBm10g5BPKWTxrdXHgCEfnP9r2OoHNZjZCjucOW2gPEmsOVeQqPD9znBGVjvpG8+4xZfZlWbk3p1OuMYqd/TXIMnHfEWqFf/YOzj1d++WpOGHgmstjAPBxctMmbqq32OD+rbKuXQlTubrbROsYiE63BDOXZyU+ZKpg4DsyhmkEXi02SjB6LToMLqBhORd9GdovGmu1UwIDAQAB",
   "name": "KDownloadManager",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Captura descargas del navegador y envíalas a KDownloadManager en KDE Plasma.",
   "icons": {
     "16": "icons/icon-16.png",
