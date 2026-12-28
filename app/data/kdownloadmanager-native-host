@@ -1,2 +1,9 @@
 #!/bin/sh
+# Usa el ejecutable que está junto a este script, para que funcione también
+# cuando el tar.gz se descomprime fuera del PATH.
+self=$(readlink -f -- "$0")
+dir=$(dirname -- "$self")
+if [ -x "$dir/kdownloadmanager" ]; then
+    exec "$dir/kdownloadmanager" --native-host "$@"
+fi
 exec kdownloadmanager --native-host "$@"

@@ -16,7 +16,7 @@ if [[ ! -x "${APP_BIN}" ]]; then
     exit 1
 fi
 
-CHROMIUM_ID="${1:-${CHROMIUM_EXTENSION_ID:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}"
+CHROMIUM_ID="${1:-${CHROMIUM_EXTENSION_ID:-doogcjoghoanmbabdnpffegpbcpgbpcj}}"
 
 cat > "${WRAPPER_BIN}" <<EOF
 #!/bin/sh

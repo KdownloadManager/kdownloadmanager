@@ -11,6 +11,37 @@ FormCard.FormCardPage {
 
     title: KI18n.i18n("Configuración")
 
+    Component.onCompleted: BrowserIntegration.check()
+
+    FormCard.FormHeader {
+        title: KI18n.i18n("Conexión con el navegador")
+    }
+
+    FormCard.FormCard {
+        FormCard.FormTextDelegate {
+            text: BrowserIntegration.problems.length === 0
+                ? KI18n.i18n("Todo en orden")
+                : KI18n.i18n("Hay algo que arreglar")
+            description: BrowserIntegration.repairError.length > 0
+                ? BrowserIntegration.repairError
+                : BrowserIntegration.problems.length === 0
+                    ? KI18n.i18n("Si la extensión no conecta, pulsa «Reparar» y reinicia el navegador.")
+                    : BrowserIntegration.problems.join("\n")
+        }
+
+        FormCard.FormButtonDelegate {
+            text: KI18n.i18n("Reparar conexión")
+            icon.name: "tools-wizard"
+            onClicked: BrowserIntegration.repair()
+        }
+
+        FormCard.FormButtonDelegate {
+            text: KI18n.i18n("Comprobar de nuevo")
+            icon.name: "view-refresh"
+            onClicked: BrowserIntegration.check()
+        }
+    }
+
     FormCard.FormHeader {
         title: KI18n.i18n("General")
     }
@@ -65,8 +96,13 @@ FormCard.FormCardPage {
             label: KI18n.i18n("Descargas simultáneas")
             from: 1
             to: 10
-            value: Settings.maxConcurrent
-            onValueModified: Settings.maxConcurrent = value
+            property bool ready: false
+            onValueChanged: if (ready) Settings.maxConcurrent = value
+            // Se asigna al final, cuando from/to ya limitan bien el valor.
+            Component.onCompleted: {
+                value = Settings.maxConcurrent
+                ready = true
+            }
         }
 
         FormCard.FormDelegateSeparator {
@@ -76,12 +112,16 @@ FormCard.FormCardPage {
 
         FormCard.FormSpinBoxDelegate {
             id: connectionsPerServerDelegate
-            label: KI18n.i18n("Conexiones por servidor")
-            description: KI18n.i18n("Solo afecta a descargas nuevas")
+            label: KI18n.i18n("Conexiones por servidor (descargas nuevas)")
             from: 1
             to: 16
-            value: Settings.connectionsPerServer
-            onValueModified: Settings.connectionsPerServer = value
+            property bool ready: false
+            onValueChanged: if (ready) Settings.connectionsPerServer = value
+            // Se asigna al final, cuando from/to ya limitan bien el valor.
+            Component.onCompleted: {
+                value = Settings.connectionsPerServer
+                ready = true
+            }
         }
 
         FormCard.FormDelegateSeparator {
@@ -91,13 +131,17 @@ FormCard.FormCardPage {
 
         FormCard.FormSpinBoxDelegate {
             id: speedLimitDelegate
-            label: KI18n.i18n("Límite de velocidad (KiB/s)")
-            description: KI18n.i18n("0 significa sin límite de velocidad")
+            label: KI18n.i18n("Límite en KiB/s (0 = sin límite)")
             from: 0
             to: 1048576
             stepSize: 128
-            value: Settings.speedLimitKiBps
-            onValueModified: Settings.speedLimitKiBps = value
+            property bool ready: false
+            onValueChanged: if (ready) Settings.speedLimitKiBps = value
+            // Se asigna al final, cuando from/to ya limitan bien el valor.
+            Component.onCompleted: {
+                value = Settings.speedLimitKiBps
+                ready = true
+            }
         }
     }
 

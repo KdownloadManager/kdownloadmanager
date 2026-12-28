@@ -54,6 +54,8 @@ qt_policy(SET QTP0001 NEW)
 add_executable(kdownloadmanager
     src/main.cpp
     src/Aria2Manager.cpp
+    src/BrowserIntegration.cpp
+    src/BrowserIntegration.h
     src/Aria2Manager.h
     src/Database.cpp
     src/Database.h
@@ -177,6 +179,19 @@ ecm_install_icons(ICONS
     DESTINATION ${KDE_INSTALL_ICONDIR}
     THEME hicolor
 )
+
+# Chrome/Chromium/Edge solo leen manifiestos del sistema desde /etc.
+if(CMAKE_INSTALL_PREFIX STREQUAL "/usr")
+    configure_file(
+        data/io.github.kdownloadmanager.host.chromium.json.in
+        ${CMAKE_CURRENT_BINARY_DIR}/chromium/io.github.kdownloadmanager.host.json
+        @ONLY
+    )
+    foreach(host_dir /etc/chromium /etc/opt/chrome /etc/opt/edge)
+        install(FILES ${CMAKE_CURRENT_BINARY_DIR}/chromium/io.github.kdownloadmanager.host.json
+                DESTINATION ${host_dir}/native-messaging-hosts)
+    endforeach()
+endif()
 
 enable_testing()
 add_subdirectory(tests)

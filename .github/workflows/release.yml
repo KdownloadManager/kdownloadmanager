@@ -171,7 +171,7 @@ jobs:
             kirigami-addons-dev qml6-module-org-kde-kirigami \
             qml6-module-org-kde-kirigamiaddons-formcard qml6-module-org-kde-ki18n \
             qml6-module-org-kde-i18n-localedata qml6-module-qtquick-dialogs \
-            qml6-module-qtquick-controls aria2
+            qml6-module-qtquick-controls qml6-module-org-kde-desktop aria2
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -210,7 +210,7 @@ jobs:
           Architecture: ${ARCH}
           Maintainer: TheMrAleX <https://github.com/TheMrAleX>
           Homepage: https://github.com/kdownloadmanager/kdownloadmanager
-          Depends: ${SHLIBS}, aria2, libqt6sql6-sqlite, qml6-module-org-kde-kirigami, qml6-module-org-kde-kirigamiaddons-formcard, qml6-module-org-kde-ki18n, qml6-module-org-kde-i18n-localedata, qml6-module-qtquick-dialogs, qml6-module-qtquick-controls
+          Depends: ${SHLIBS}, aria2, libqt6sql6-sqlite, qml6-module-org-kde-kirigami, qml6-module-org-kde-kirigamiaddons-formcard, qml6-module-org-kde-ki18n, qml6-module-org-kde-i18n-localedata, qml6-module-qtquick-dialogs, qml6-module-qtquick-controls, qml6-module-org-kde-desktop
           Description: Native download manager for KDE Plasma
            KDownloadManager is a native download manager for KDE Plasma powered by aria2c,
            featuring pause/resume support, persistent SQLite history, system tray

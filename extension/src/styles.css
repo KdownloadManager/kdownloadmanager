@@ -137,6 +137,15 @@ body.options {
     gap: 8px;
 }
 
+.banner.error {
+    border-color: var(--err);
+    background: var(--card-bg);
+}
+
+.detail {
+    overflow-wrap: anywhere;
+}
+
 .hidden {
     display: none;
 }

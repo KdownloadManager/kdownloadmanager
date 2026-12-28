@@ -104,6 +104,20 @@ Kirigami.ScrollablePage {
             visible: Aria2Manager.aria2Error.length > 0
         }
 
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            type: Kirigami.MessageType.Warning
+            text: BrowserIntegration.problems.join("\n")
+            visible: BrowserIntegration.problems.length > 0
+            actions: [
+                Kirigami.Action {
+                    text: KI18n.i18n("Reparar conexión")
+                    icon.name: "tools-wizard"
+                    onTriggered: BrowserIntegration.repair()
+                }
+            ]
+        }
+
         QQC2.ToolBar {
             Layout.fillWidth: true
 

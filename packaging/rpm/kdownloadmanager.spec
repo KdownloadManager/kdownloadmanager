@@ -85,6 +85,9 @@ appstreamcli validate --no-net %{buildroot}%{_kf6_metainfodir}/io.github.kdownlo
 %{_kf6_datadir}/knotifications6/kdownloadmanager.notifyrc
 %{_kf6_metainfodir}/io.github.kdownloadmanager.KDownloadManager.metainfo.xml
 %{_kf6_libdir}/mozilla/native-messaging-hosts/io.github.kdownloadmanager.host.json
+%{_sysconfdir}/chromium/native-messaging-hosts/io.github.kdownloadmanager.host.json
+%{_sysconfdir}/opt/chrome/native-messaging-hosts/io.github.kdownloadmanager.host.json
+%{_sysconfdir}/opt/edge/native-messaging-hosts/io.github.kdownloadmanager.host.json
 
 %changelog
 * Sun Dec 13 2026 KDownloadManager Contributors <noreply@github.com> - 0.1.1-1

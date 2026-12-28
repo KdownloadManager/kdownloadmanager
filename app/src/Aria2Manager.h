@@ -7,6 +7,7 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QNetworkAccessManager>
+#include <QHash>
 #include <QObject>
 #include <QProcess>
 #include <QJSEngine>
@@ -88,7 +89,7 @@ public:
                                       const QString &userAgent = QString(),
                                       const QString &cookies = QString(),
                                       const QString &finalUrl = QString());
-    bool probeRangeSync(const QString &url, const QString &userAgent, int timeoutMs = 1500);
+    bool probeRangeSync(const QString &url, const QString &userAgent, int timeoutMs = 1500, const QString &cookies = QString());
     void notifyBrowserMismatch(qint64 downloadId, const QVariantMap &candidate);
     void notifyBrowserRefreshCompleted(qint64 downloadId);
 
@@ -123,6 +124,11 @@ private Q_SLOTS:
     void pollStatus();
 
 private:
+    static bool writeRpcConfig(const QString &path, const QString &secret);
+    // Las cookies solo viven en memoria: nunca van a la base de datos.
+    QHash<qint64, QString> m_cookies;
+    QString cookiesFor(qint64 id, const QString &url) const;
+
     explicit Aria2Manager(QObject *parent = nullptr);
 
     struct PendingAddRequest {
