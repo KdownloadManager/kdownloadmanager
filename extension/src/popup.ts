@@ -7,6 +7,7 @@ import {
     requestAllUrlsPermission,
     sendRuntimeMessage
 } from "./browser-api";
+import { diagnose } from "./diagnose";
 import { loadSettings, saveSettings } from "./settings";
 import { HostStatus } from "./types";
 
@@ -26,13 +27,22 @@ const grantPermissionBtn = document.getElementById("grant-permission-btn") as HT
 const refreshBtn = document.getElementById("refresh-btn") as HTMLButtonElement;
 const optionsBtn = document.getElementById("options-btn") as HTMLButtonElement;
 
+const helpBannerEl = document.getElementById("help-banner") as HTMLElement;
+const helpTextEl = document.getElementById("help-text") as HTMLElement;
+const helpDetailEl = document.getElementById("help-detail") as HTMLElement;
+const copyDetailBtn = document.getElementById("copy-detail-btn") as HTMLButtonElement;
+
 function renderStatus(hostStatus: HostStatus, hasPermission: boolean): void {
     statusDotEl.className = "dot";
 
     if (!hostStatus.reachable) {
         statusDotEl.classList.add("err");
-        statusTitleEl.textContent = "Host nativo no disponible";
-        statusDetailEl.textContent = hostStatus.error || "El navegador descargará normalmente";
+        const help = diagnose(hostStatus.error ?? "");
+        statusTitleEl.textContent = help.title;
+        statusDetailEl.textContent = "Mientras tanto, el navegador descarga normalmente";
+        helpTextEl.textContent = help.fix;
+        const id = (globalThis as { chrome?: { runtime?: { id?: string } } }).chrome?.runtime?.id ?? "";
+        helpDetailEl.textContent = `${hostStatus.error ?? "Sin detalle"} · ID: ${id}`;
     } else if (hostStatus.appRunning) {
         statusDotEl.classList.add("ok");
         statusTitleEl.textContent = "Conectado";
@@ -44,6 +54,8 @@ function renderStatus(hostStatus: HostStatus, hasPermission: boolean): void {
         statusTitleEl.textContent = "Listo (app en reposo)";
         statusDetailEl.textContent = "Se iniciará automáticamente en segundo plano";
     }
+
+    helpBannerEl.classList.toggle("hidden", hostStatus.reachable);
 
     if (hostStatus.pendingRefresh && hostStatus.pendingRefresh.filename) {
         refreshBannerTextEl.textContent = `La app espera un enlace nuevo para: ${hostStatus.pendingRefresh.filename}`;
@@ -90,6 +102,12 @@ async function init(): Promise<void> {
             if (granted) {
                 permissionBannerEl.classList.add("hidden");
             }
+        });
+    });
+
+    copyDetailBtn.addEventListener("click", () => {
+        void navigator.clipboard.writeText(helpDetailEl.textContent ?? "").then(() => {
+            copyDetailBtn.textContent = "Copiado";
         });
     });
 

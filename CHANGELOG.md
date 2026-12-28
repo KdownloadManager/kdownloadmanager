@@ -5,6 +5,21 @@ Todos los cambios notables de este proyecto se documentarán en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Added
+- Browser connection check and one-click repair in the app; actionable errors in the extension popup.
+
+### Fixed
+- The app failed to start on Ubuntu 26.04 (`onValueModified` in the settings page).
+- The DEB now depends on the KDE Qt Quick Controls style.
+- Native host wrapper no longer depends on `PATH`.
+- Chromium, Chrome and Edge host manifests are installed by the RPM and DEB, with a stable extension ID.
+- Cookies are reused on retry and link probes while the app is running.
+- A mismatched refresh link no longer cancels the browser download.
+- The aria2 RPC secret is no longer visible in the process list.
+- Queues larger than 100 entries are no longer truncated.
+
 ## [0.1.1] - 2026-12-13
 
 ### Añadido

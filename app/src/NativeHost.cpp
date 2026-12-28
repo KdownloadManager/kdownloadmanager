@@ -313,7 +313,8 @@ void NativeHost::handleAdd(const QJsonObject &message)
                 || prefix == QStringLiteral("UNSUPPORTED_SCHEME")
                 || prefix == QStringLiteral("ARIA2_ERROR")
                 || prefix == QStringLiteral("APP_UNAVAILABLE")
-                || prefix == QStringLiteral("NO_PENDING_REFRESH")) {
+                || prefix == QStringLiteral("NO_PENDING_REFRESH")
+                || prefix == QStringLiteral("REFRESH_MISMATCH")) {
                 code = prefix;
                 errMessage = info.mid(sep + 1);
             }

@@ -24,6 +24,7 @@
 #include <QNetworkRequest>
 #include <QRandomGenerator>
 #include <QRegularExpression>
+#include <QSaveFile>
 #include <QStandardPaths>
 #include <QTcpServer>
 #include <QUrl>
@@ -149,7 +150,7 @@ void Aria2Manager::cancelRefresh()
     }
 }
 
-bool Aria2Manager::probeRangeSync(const QString &url, const QString &userAgent, int timeoutMs)
+bool Aria2Manager::probeRangeSync(const QString &url, const QString &userAgent, int timeoutMs, const QString &cookies)
 {
     const QUrl parsed(url.trimmed());
     if (!parsed.isValid()) {
@@ -162,6 +163,10 @@ bool Aria2Manager::probeRangeSync(const QString &url, const QString &userAgent, 
         req.setHeader(QNetworkRequest::UserAgentHeader, userAgent);
     }
     req.setRawHeader("Range", "bytes=0-0");
+    if (!cookies.isEmpty()) {
+        req.setRawHeader("Cookie", cookies.toUtf8());
+        req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::SameOriginRedirectPolicy);
+    }
 
     QEventLoop loop;
     QNetworkReply *reply = m_nam.get(req);
@@ -242,6 +247,14 @@ void Aria2Manager::start()
 
     m_secret = generateSecret(32);
 
+    // El secreto RPC no va en la línea de comandos: otros usuarios podrían leerlo.
+    const QString rpcConfig = dataDir + QStringLiteral("/aria2-rpc.conf");
+    if (!writeRpcConfig(rpcConfig, m_secret)) {
+        m_aria2Error = i18n("No se pudo escribir la configuración de aria2 en %1", rpcConfig);
+        Q_EMIT aria2ErrorChanged();
+        return;
+    }
+
     const Settings *settings = Settings::self();
     const int maxConcurrent = qBound(1, settings->maxConcurrent(), 10);
     const int connectionsPerServer = qBound(1, settings->connectionsPerServer(), 16);
@@ -250,7 +263,7 @@ void Aria2Manager::start()
     QStringList args{
         QStringLiteral("--enable-rpc=true"),
         QStringLiteral("--rpc-listen-port=%1").arg(m_port),
-        QStringLiteral("--rpc-secret=%1").arg(m_secret),
+        QStringLiteral("--conf-path=%1").arg(rpcConfig),
         QStringLiteral("--rpc-listen-all=false"),
         QStringLiteral("--continue=true"),
         QStringLiteral("--auto-file-renaming=true"),
@@ -405,6 +418,9 @@ qint64 Aria2Manager::addDownload(const QString &url,
     req.referrer = referrer;
     req.userAgent = userAgent;
     req.cookies = cookies;
+    if (!cookies.isEmpty()) {
+        m_cookies.insert(item.id, cookies);
+    }
 
     if (m_rpcConnected) {
         sendAddUriRequest(req);
@@ -514,6 +530,7 @@ void Aria2Manager::retryDownload(qint64 id)
     req.filename = sanitizeFilename(itemOpt->filename);
     req.referrer = itemOpt->referrer;
     req.userAgent = itemOpt->userAgent;
+    req.cookies = cookiesFor(id, req.url);
 
     if (m_rpcConnected) {
         sendAddUriRequest(req);
@@ -748,7 +765,7 @@ void Aria2Manager::onProcessError(QProcess::ProcessError error)
         return;
     }
     if (error == QProcess::FailedToStart) {
-        m_aria2Error = i18n("No se encontró o no se pudo iniciar aria2c");
+        m_aria2Error = i18n("No se pudo iniciar aria2c. Instala el paquete «aria2» y reinicia KDownloadManager.");
     } else {
         m_aria2Error = i18n("Error en el proceso aria2c: %1", m_process.errorString());
     }
@@ -960,11 +977,11 @@ void Aria2Manager::pollStatus()
         },
         QJsonObject{
             {QStringLiteral("methodName"), QStringLiteral("aria2.tellWaiting")},
-            {QStringLiteral("params"), QJsonArray{token, 0, 100, keys}},
+            {QStringLiteral("params"), QJsonArray{token, 0, 10000, keys}},
         },
         QJsonObject{
             {QStringLiteral("methodName"), QStringLiteral("aria2.tellStopped")},
-            {QStringLiteral("params"), QJsonArray{token, 0, 100, keys}},
+            {QStringLiteral("params"), QJsonArray{token, 0, 10000, keys}},
         },
     };
 
@@ -1195,6 +1212,7 @@ void Aria2Manager::reconcileSessionAfterStartup(const QSet<QString> &seenGids)
         req.filename = sanitizeFilename(item.filename);
         req.referrer = item.referrer;
         req.userAgent = item.userAgent;
+        req.cookies = cookiesFor(item.id, req.url);
         req.startPaused = (item.status == QStringLiteral("paused"));
         sendAddUriRequest(req);
     }
@@ -1381,7 +1399,8 @@ void Aria2Manager::probeRefreshLink(qint64 downloadId, const QString &newUrl)
         return;
     }
 
-    auto startProbe = [this, downloadId, item, url](bool useRangeGet, auto &&self) -> void {
+    const QString cookies = cookiesFor(downloadId, url.toString());
+    auto startProbe = [this, downloadId, item, url, cookies](bool useRangeGet, auto &&self) -> void {
         QNetworkRequest req(url);
         req.setTransferTimeout(5000);
         req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
@@ -1390,6 +1409,10 @@ void Aria2Manager::probeRefreshLink(qint64 downloadId, const QString &newUrl)
         }
         if (useRangeGet) {
             req.setRawHeader("Range", "bytes=0-0");
+        }
+        if (!cookies.isEmpty()) {
+            req.setRawHeader("Cookie", cookies.toUtf8());
+            req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::SameOriginRedirectPolicy);
         }
 
         QNetworkReply *reply = useRangeGet ? m_nam.get(req) : m_nam.head(req);
@@ -1506,7 +1529,16 @@ bool Aria2Manager::applyRefreshLink(qint64 downloadId,
     req.filename = existing.filename;
     req.referrer = resolvedReferrer;
     req.userAgent = resolvedUa;
+    // Sin cookies nuevas, reutiliza las anteriores solo si el servidor es el mismo.
     req.cookies = cookies;
+    if (req.cookies.isEmpty() && QUrl(trimmedUrl).host() == QUrl(existing.finalUrl.isEmpty() ? existing.url : existing.finalUrl).host()) {
+        req.cookies = m_cookies.value(downloadId);
+    }
+    if (req.cookies.isEmpty()) {
+        m_cookies.remove(downloadId);
+    } else {
+        m_cookies.insert(downloadId, req.cookies);
+    }
 
     if (m_rpcConnected) {
         const bool hadActiveEntry = !oldGid.isEmpty()
@@ -1544,6 +1576,37 @@ QString Aria2Manager::mapAria2Status(const QString &aria2Status)
         return aria2Status;
     }
     return QStringLiteral("queued");
+}
+
+QString Aria2Manager::cookiesFor(qint64 id, const QString &url) const
+{
+    const auto item = m_model->findById(id);
+    if (!item || QUrl(url).host() != QUrl(item->finalUrl.isEmpty() ? item->url : item->finalUrl).host()) {
+        return {};
+    }
+    return m_cookies.value(id);
+}
+
+bool Aria2Manager::writeRpcConfig(const QString &path, const QString &secret)
+{
+    // --conf-path sustituye a la configuración del usuario, así que se copia (proxy, etc.).
+    QByteArray data;
+    QString userConf = QDir::homePath() + QStringLiteral("/.aria2/aria2.conf");
+    if (!QFile::exists(userConf)) {
+        userConf = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/aria2/aria2.conf");
+    }
+    QFile source(userConf);
+    if (source.open(QIODevice::ReadOnly)) {
+        data = source.readAll() + '\n';
+    }
+    data += "rpc-secret=" + secret.toUtf8() + '\n';
+
+    QSaveFile file(path);
+    if (!file.open(QIODevice::WriteOnly)) {
+        return false;
+    }
+    file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    return file.write(data) == data.size() && file.commit();
 }
 
 QString Aria2Manager::generateSecret(int length)

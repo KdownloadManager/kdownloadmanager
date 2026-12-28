@@ -6,6 +6,8 @@ find_package(Qt6 6.10.0 REQUIRED COMPONENTS Test)
 add_executable(tst_kdownloadmanager
     tst_kdownloadmanager.cpp
     ../src/Aria2Manager.cpp
+    ../src/BrowserIntegration.cpp
+    ../src/BrowserIntegration.h
     ../src/Aria2Manager.h
     ../src/Database.cpp
     ../src/Database.h

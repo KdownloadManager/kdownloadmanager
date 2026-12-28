@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 KDownloadManager Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "BrowserIntegration.h"
+#include <QTemporaryDir>
 #include "Aria2Manager.h"
 #include "Database.h"
 #include "DbusAdaptor.h"
@@ -25,6 +27,31 @@ private:
     QTemporaryDir m_tempHome;
 
 private Q_SLOTS:
+    void repairsBrowserRegistration()
+    {
+        QTemporaryDir tmp;
+        const QString home = tmp.filePath(QStringLiteral("home"));
+        const QString bin = tmp.filePath(QStringLiteral("bin con espacios"));
+        QDir().mkpath(home + QStringLiteral("/.mozilla"));
+        QDir().mkpath(home + QStringLiteral("/.config/chromium"));
+        QDir().mkpath(bin);
+
+        KDownloadManager::BrowserIntegration integration(home, bin, tmp.path());
+        QVERIFY(!integration.repair()); // falta el wrapper
+
+        QFile wrapper(bin + QStringLiteral("/kdownloadmanager-native-host"));
+        QVERIFY(wrapper.open(QIODevice::WriteOnly));
+        wrapper.close();
+        wrapper.setPermissions(QFileDevice::ReadOwner | QFileDevice::ExeOwner);
+        QVERIFY(integration.repair());
+        QVERIFY(integration.problems().filter(QStringLiteral("Firefox")).isEmpty());
+        QVERIFY(integration.problems().filter(QStringLiteral("Chromium")).isEmpty());
+
+        QVERIFY(wrapper.remove());
+        integration.check();
+        QCOMPARE(integration.problems().filter(QStringLiteral("Firefox")).size(), 1);
+    }
+
     void initTestCase()
     {
         QVERIFY(m_tempHome.isValid());

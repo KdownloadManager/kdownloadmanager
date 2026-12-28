@@ -72,7 +72,7 @@ bool DbusAdaptor::AddDownload(const QVariantMap &params, QString &result)
     const qint64 pendingId = aria2->pendingRefreshId();
     if (pendingId > 0) {
         if (const auto targetOpt = DownloadModel::instance()->findById(pendingId)) {
-            const bool supportsRange = aria2->probeRangeSync(effectiveUrl, userAgent, 1500);
+            const bool supportsRange = aria2->probeRangeSync(effectiveUrl, userAgent, 1500, cookies);
             QVariantMap eval = Aria2Manager::evaluateRefreshLink(*targetOpt, effectiveUrl, filename, fileSize, supportsRange);
             if (eval.value(QStringLiteral("matches")).toBool()) {
                 if (aria2->applyRefreshLink(pendingId,
@@ -86,7 +86,10 @@ bool DbusAdaptor::AddDownload(const QVariantMap &params, QString &result)
                     result = QString::number(pendingId);
                     return true;
                 }
-            } else {
+            } else if (!(eval.value(QStringLiteral("nameMismatch")).toBool()
+                         && eval.value(QStringLiteral("sizeMismatch")).toBool())) {
+                // Puede ser el enlace buscado: se pregunta en la app, pero el
+                // navegador conserva su descarga para que no se pierda nada.
                 eval.insert(QStringLiteral("rawUrl"), rawUrl.isEmpty() ? effectiveUrl : rawUrl);
                 eval.insert(QStringLiteral("finalUrl"), finalUrl);
                 eval.insert(QStringLiteral("referrer"), referrer);
@@ -96,8 +99,9 @@ bool DbusAdaptor::AddDownload(const QVariantMap &params, QString &result)
                 eval.insert(QStringLiteral("mime"), mime);
                 eval.insert(QStringLiteral("fileSize"), fileSize);
                 aria2->notifyBrowserMismatch(pendingId, eval);
-                result = QString::number(pendingId);
-                return true;
+                result = QStringLiteral("REFRESH_MISMATCH:")
+                    + i18n("El enlace no coincide del todo. Decide en KDownloadManager.");
+                return false;
             }
         }
     }

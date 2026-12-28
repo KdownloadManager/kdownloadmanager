@@ -120,7 +120,9 @@ FormCard.FormCardPage {
     }
 
     FormCard.FormCard {
-        autoSeparators: true
+        // No existe en kirigami-addons 1.11 (Ubuntu 26.04).
+        id: aboutCard1
+        Component.onCompleted: if ("autoSeparators" in aboutCard1) aboutCard1.autoSeparators = true
 
         FormCard.AbstractFormDelegate {
             Layout.fillWidth: true
@@ -292,7 +294,9 @@ FormCard.FormCardPage {
     }
 
     FormCard.FormCard {
-        autoSeparators: true
+        // No existe en kirigami-addons 1.11 (Ubuntu 26.04).
+        id: aboutCard2
+        Component.onCompleted: if ("autoSeparators" in aboutCard2) aboutCard2.autoSeparators = true
         Repeater {
             model: FormCard.AboutComponent.components
             delegate: FormCard.FormTextDelegate {

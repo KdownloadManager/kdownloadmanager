@@ -69,7 +69,7 @@ async function notifyHostUnavailableOnce(): Promise<void> {
         await createNotification(
             "kdm-host-unavailable",
             "KDownloadManager",
-            "KDownloadManager no está disponible"
+            "No se pudo conectar. Pulsa el icono de la extensión para ver cómo solucionarlo."
         );
     } catch {
         // Ignore notification errors if disabled by browser/OS

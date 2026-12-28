@@ -100,11 +100,13 @@ Download precompiled packages from [**Releases**](https://github.com/KdownloadMa
 
 | Distribution | File | Notes |
 |--------------|------|-------|
-| Fedora | `kdownloadmanager-0.1.0-1.fc45.x86_64.rpm` | `sudo dnf install ./kdownloadmanager-*.rpm` |
-| Debian / Ubuntu | `kdownloadmanager_0.1.0_amd64.deb` | `sudo apt install ./kdownloadmanager_*.deb` |
-| Arch / any Linux | `kdownloadmanager-0.1.0-linux-x86_64.tar.gz` | Extract and run `./usr/bin/kdownloadmanager` |
+| Fedora | `kdownloadmanager-*.x86_64.rpm` | `sudo dnf install ./kdownloadmanager-*.rpm` |
+| Debian / Ubuntu | `kdownloadmanager_*_amd64.deb` | `sudo apt install ./kdownloadmanager_*.deb` |
+| Arch / any Linux | `kdownloadmanager-*-linux-x86_64.tar.gz` | Extract and run `./usr/bin/kdownloadmanager` |
 
 Then install the browser extension from the same Releases (`kdownloadmanager-firefox-*.zip` or `kdownloadmanager-chromium-*.zip`).
+
+With the `tar.gz`, open the app once and use **Settings → Repair connection** (“Reparar conexión”).
 
 ---
 
