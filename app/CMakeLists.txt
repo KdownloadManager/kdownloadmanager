@@ -70,6 +70,8 @@ add_executable(kdownloadmanager
     src/Formatter.h
     src/NativeHost.cpp
     src/NativeHost.h
+    src/SessionFile.cpp
+    src/SessionFile.h
     src/Notifier.cpp
     src/Notifier.h
     src/SettingsQml.h

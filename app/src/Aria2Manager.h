@@ -153,6 +153,7 @@ private:
     void applyAria2StatusList(const QJsonArray &entries, QSet<QString> *seenGids = nullptr);
     void reconcileSessionAfterStartup(const QSet<QString> &seenGids);
     void persistItem(qint64 id);
+    void saveSession();
     static QString stagingDirFor(const QString &targetDir);
     static void finalizeCompletedItem(DownloadItem &item);
     static void cleanupPartialFiles(const QString &dir, const QString &filename);
@@ -185,6 +186,7 @@ private:
     QHash<QString, RpcCallback> m_pendingCalls;
     QList<PendingAddRequest> m_pendingAdds;
     QSet<qint64> m_pendingStartNotifications;
+    QSet<QString> m_retiredGids;
 };
 
 } // namespace KDownloadManager

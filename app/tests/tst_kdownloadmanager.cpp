@@ -11,8 +11,11 @@
 #include "DownloadModel.h"
 #include "Formatter.h"
 #include "NativeHost.h"
+#include "SessionFile.h"
 
 #include <QDir>
+#include <QSqlDatabase>
+#include <QSqlQuery>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -196,6 +199,92 @@ private Q_SLOTS:
         QVERIFY(db->markCompletedRemoved());
         QVERIFY(db->loadDownloads().isEmpty());
         db->close();
+    }
+
+    void testSessionPruning()
+    {
+        QTemporaryDir tmp;
+        const QString path = tmp.filePath(QStringLiteral("aria2.session"));
+        QVERIFY(!pruneSessionFile(path, {QStringLiteral("aaaa")}));
+        QVERIFY(!QFile::exists(path));
+
+        const auto write = [&path](const QByteArray &data) {
+            QFile file(path);
+            return file.open(QIODevice::WriteOnly) && file.write(data) == data.size();
+        };
+        const auto read = [&path]() {
+            QFile file(path);
+            return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray("unreadable");
+        };
+
+        QVERIFY(write(""));
+        QVERIFY(pruneSessionFile(path, {QStringLiteral("aaaa")}));
+        QCOMPARE(read(), QByteArray());
+
+        const QByteArray completed = "http://h/done\n gid=aaaa\n dir=/tmp\n";
+        const QByteArray active = "http://h/active\thttp://m/active\n gid=bbbb\n header=Cookie: a=1\n";
+        const QByteArray cancelled = "http://h/cancelled\n dir=/tmp\n gid=cccc\n";
+        const QByteArray paused = "http://h/paused\n gid=dddd\n pause=true\n";
+        const QByteArray unknown = "http://h/unknown\n gid=eeee\n";
+        QVERIFY(write(completed + active + cancelled + paused + unknown));
+        QVERIFY(pruneSessionFile(path, {QStringLiteral("aaaa"), QStringLiteral("cccc")}));
+        QCOMPARE(read(), active + paused + unknown);
+        QCOMPARE(QFile::permissions(path) & (QFileDevice::ReadGroup | QFileDevice::ReadOther), QFileDevice::Permissions());
+    }
+
+    void testDatabaseMigration()
+    {
+        const QString dataDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+            + QStringLiteral("/kdownloadmanager");
+        const QString dbPath = dataDir + QStringLiteral("/kdownloadmanager.db");
+        Database *db = Database::instance();
+        db->close();
+        QDir().mkpath(dataDir);
+        QFile::remove(dbPath);
+        QFile::remove(dbPath + QStringLiteral("-wal"));
+        QFile::remove(dbPath + QStringLiteral("-shm"));
+        {
+            // Schema as shipped in 0.1.2, without user_agent.
+            QSqlDatabase old = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("old"));
+            old.setDatabaseName(dbPath);
+            QVERIFY(old.open());
+            QSqlQuery q(old);
+            QVERIFY(q.exec(QStringLiteral(
+                "CREATE TABLE downloads (id INTEGER PRIMARY KEY AUTOINCREMENT, gid TEXT, url TEXT, "
+                "final_url TEXT, referrer TEXT, filename TEXT, dir TEXT, mime TEXT, total_bytes INTEGER, "
+                "completed_bytes INTEGER, status TEXT, error_code TEXT, error_message TEXT, "
+                "added_at INTEGER, finished_at INTEGER)")));
+            QVERIFY(q.exec(QStringLiteral(
+                "INSERT INTO downloads (gid, url, filename, status) VALUES "
+                "('g1', 'http://h/a', 'a', 'paused'), ('g2', 'http://h/b', 'b', 'completed'), "
+                "('g3', 'http://h/c', 'c', 'removed'), ('g4', 'http://h/d', 'd', 'removed'), "
+                "('g4', 'http://h/d', 'd', 'active')")));
+            old.close();
+        }
+        QSqlDatabase::removeDatabase(QStringLiteral("old"));
+
+        QVERIFY(db->open());
+        auto items = db->loadDownloads();
+        QCOMPARE(items.size(), 3);
+        DownloadItem item = items.last();
+        QCOMPARE(item.url, QStringLiteral("http://h/a"));
+        QVERIFY(item.userAgent.isEmpty());
+
+        const auto finished = db->finishedGids();
+        QVERIFY(finished.has_value());
+        QCOMPARE(*finished, (QSet<QString>{QStringLiteral("g2"), QStringLiteral("g3")}));
+
+        item.url = QStringLiteral("http://h/new");
+        item.referrer = QStringLiteral("http://h/page");
+        item.userAgent = QStringLiteral("TestAgent/1.0");
+        QVERIFY(db->updateDownload(item));
+        db->close();
+        QVERIFY(!db->finishedGids().has_value());
+        QVERIFY(db->open()); // a second run must not try to add the column again
+        items = db->loadDownloads();
+        QCOMPARE(items.last().url, item.url);
+        QCOMPARE(items.last().referrer, item.referrer);
+        QCOMPARE(items.last().userAgent, item.userAgent);
     }
 
     void testFormatter()

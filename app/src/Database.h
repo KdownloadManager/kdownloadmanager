@@ -5,8 +5,11 @@
 
 #include "DownloadItem.h"
 
+#include <QSet>
 #include <QSqlDatabase>
 #include <QVector>
+
+#include <optional>
 
 namespace KDownloadManager
 {
@@ -25,6 +28,8 @@ public:
     bool updateDownload(const DownloadItem &item);
     bool markRemoved(qint64 id);
     bool markCompletedRemoved();
+    // Gids that only belong to completed or removed rows; nullopt if the query fails.
+    std::optional<QSet<QString>> finishedGids() const;
 
 private:
     Database() = default;

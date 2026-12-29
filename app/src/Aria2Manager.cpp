@@ -4,6 +4,7 @@
 #include "Aria2Manager.h"
 #include "Database.h"
 #include "DownloadModel.h"
+#include "SessionFile.h"
 #include "kdownloadmanager.h"
 
 #include <KIO/JobUiDelegateFactory>
@@ -238,6 +239,14 @@ void Aria2Manager::start()
     }
     QFile::setPermissions(m_sessionFile, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
 
+    // The session can be up to 30 s older than the database (power cut, kill -9).
+    // Without this, aria2 would download finished or cancelled entries again.
+    if (const auto finished = db->finishedGids()) {
+        if (!pruneSessionFile(m_sessionFile, *finished)) {
+            qWarning("Could not prune the aria2 session file");
+        }
+    }
+
     m_port = findFreePort();
     if (m_port == 0) {
         m_aria2Error = i18n("No se pudo asignar un puerto local para aria2c");
@@ -327,6 +336,13 @@ void Aria2Manager::shutdown()
 
     if (!m_sessionFile.isEmpty() && QFile::exists(m_sessionFile)) {
         QFile::setPermissions(m_sessionFile, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    }
+}
+
+void Aria2Manager::saveSession()
+{
+    if (m_rpcConnected) {
+        sendRpcCall(QStringLiteral("aria2.saveSession"), QJsonArray{QStringLiteral("token:%1").arg(m_secret)});
     }
 }
 
@@ -483,6 +499,9 @@ void Aria2Manager::cancelDownload(qint64 id)
     m_pendingStartNotifications.remove(id);
     m_model->removeById(id);
     Database::instance()->markRemoved(id);
+    if (!gid.isEmpty()) {
+        m_retiredGids.insert(gid);
+    }
 
     if (!gid.isEmpty() && m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.forceRemove"),
@@ -491,6 +510,7 @@ void Aria2Manager::cancelDownload(qint64 id)
                         cleanupPartialFiles(itemDir, itemFilename);
                         sendRpcCall(QStringLiteral("aria2.removeDownloadResult"),
                                     QJsonArray{QStringLiteral("token:%1").arg(m_secret), gid});
+                        saveSession();
                     });
     } else {
         cleanupPartialFiles(itemDir, itemFilename);
@@ -548,10 +568,14 @@ void Aria2Manager::removeFromList(qint64 id)
     const QString gid = itemOpt->gid;
     m_model->removeById(id);
     Database::instance()->markRemoved(id);
+    if (!gid.isEmpty()) {
+        m_retiredGids.insert(gid);
+    }
 
     if (!gid.isEmpty() && m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.removeDownloadResult"),
                     QJsonArray{QStringLiteral("token:%1").arg(m_secret), gid});
+        saveSession();
     }
 }
 
@@ -632,11 +656,16 @@ void Aria2Manager::pauseAllAndQuit()
 
 void Aria2Manager::clearCompleted()
 {
+    const auto completed = m_model->itemsByStatus(QStringLiteral("completed"));
+    for (const DownloadItem &item : completed) {
+        m_retiredGids.insert(item.gid);
+    }
     m_model->clearByStatus(QStringLiteral("completed"));
     Database::instance()->markCompletedRemoved();
     if (m_rpcConnected) {
         sendRpcCall(QStringLiteral("aria2.purgeDownloadResult"),
                     QJsonArray{QStringLiteral("token:%1").arg(m_secret)});
+        saveSession();
     }
 }
 
@@ -851,10 +880,26 @@ void Aria2Manager::sendAddUriRequest(const PendingAddRequest &req)
             return;
         }
         const QString gid = result.toString();
+        if (!m_model->findById(itemId)) {
+            // Cancelled before aria2 returned the gid.
+            m_retiredGids.insert(gid);
+            sendRpcCall(QStringLiteral("aria2.forceRemove"),
+                        QJsonArray{QStringLiteral("token:%1").arg(m_secret), gid},
+                        [this](const QJsonValue &, const QJsonObject &) {
+                            saveSession();
+                        });
+            return;
+        }
+        const auto before = m_model->findById(itemId);
+        const bool replacesGid = before && m_retiredGids.contains(before->gid);
         m_model->updateById(itemId, [&gid](DownloadItem &item) {
             item.gid = gid;
         });
         persistItem(itemId);
+        if (replacesGid) {
+            // Do not leave the superseded entry in the session.
+            saveSession();
+        }
         if (m_pendingStartNotifications.remove(itemId)) {
             Q_EMIT downloadStarted(itemId);
         }
@@ -902,7 +947,7 @@ void Aria2Manager::handleNotification(const QString &method, const QJsonArray &p
         return;
     }
     const QString gid = params.first().toObject().value(QStringLiteral("gid")).toString();
-    if (gid.isEmpty()) {
+    if (gid.isEmpty() || m_retiredGids.contains(gid)) {
         return;
     }
 
@@ -945,6 +990,7 @@ void Aria2Manager::handleNotification(const QString &method, const QJsonArray &p
     }
 
     if (emitCompleted && completedId > 0) {
+        saveSession();
         Q_EMIT downloadCompleted(completedId);
     }
 
@@ -1034,6 +1080,10 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
         }
         if (seenGids) {
             seenGids->insert(gid);
+        }
+        // Late replies about a replaced or cancelled gid must not touch or re-adopt it.
+        if (m_retiredGids.contains(gid)) {
+            continue;
         }
 
         const QString mappedStatus = mapAria2Status(obj.value(QStringLiteral("status")).toString());
@@ -1131,6 +1181,10 @@ void Aria2Manager::applyAria2StatusList(const QJsonArray &entries, QSet<QString>
 
         if (updated && significantChange && updatedId > 0) {
             persistItem(updatedId);
+        }
+
+        if (transitionedToCompleted) {
+            saveSession();
         }
 
         if (updated && !m_initialReconcilePending && updatedId > 0) {
@@ -1546,6 +1600,9 @@ bool Aria2Manager::applyRefreshLink(qint64 downloadId,
                 || oldStatus == QStringLiteral("active")
                 || oldStatus == QStringLiteral("queued"));
         if (hadActiveEntry) {
+            // The item keeps the old gid until the new one arrives, so a crash in between
+            // loses nothing. Retiring it stops onDownloadStop from marking it "removed".
+            m_retiredGids.insert(oldGid);
             sendRpcCall(QStringLiteral("aria2.remove"),
                         QJsonArray{QStringLiteral("token:%1").arg(m_secret), oldGid},
                         [this, req](const QJsonValue &, const QJsonObject &) {

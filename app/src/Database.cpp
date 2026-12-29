@@ -109,6 +109,16 @@ bool Database::ensureSchema()
         return false;
     }
 
+    // Databases created up to 0.1.2 have no user_agent column.
+    if (!query.exec(QStringLiteral("SELECT 1 FROM pragma_table_info('downloads') WHERE name = 'user_agent'"))) {
+        return false;
+    }
+    const bool hasUserAgent = query.next();
+    query.finish();
+    if (!hasUserAgent && !query.exec(QStringLiteral("ALTER TABLE downloads ADD COLUMN user_agent TEXT"))) {
+        return false;
+    }
+
     query.exec(QStringLiteral("CREATE INDEX IF NOT EXISTS idx_downloads_status ON downloads(status)"));
     query.exec(QStringLiteral("CREATE INDEX IF NOT EXISTS idx_downloads_gid ON downloads(gid)"));
     return true;
@@ -124,7 +134,7 @@ QVector<DownloadItem> Database::loadDownloads() const
     QSqlQuery query(m_db);
     if (!query.exec(QStringLiteral(
             "SELECT id, gid, url, final_url, referrer, filename, dir, mime, "
-            "total_bytes, completed_bytes, status, error_code, error_message, added_at, finished_at "
+            "total_bytes, completed_bytes, status, error_code, error_message, added_at, finished_at, user_agent "
             "FROM downloads WHERE status != 'removed' ORDER BY id DESC"))) {
         return items;
     }
@@ -146,6 +156,7 @@ QVector<DownloadItem> Database::loadDownloads() const
         item.errorMessage = query.value(12).toString();
         item.addedAt = query.value(13).toLongLong();
         item.finishedAt = query.value(14).toLongLong();
+        item.userAgent = query.value(15).toString();
         items.append(item);
     }
     return items;
@@ -161,9 +172,9 @@ qint64 Database::insertDownload(const DownloadItem &item)
     query.prepare(QStringLiteral(
         "INSERT INTO downloads "
         "(gid, url, final_url, referrer, filename, dir, mime, total_bytes, completed_bytes, "
-        "status, error_code, error_message, added_at, finished_at) "
+        "status, error_code, error_message, added_at, finished_at, user_agent) "
         "VALUES (:gid, :url, :final_url, :referrer, :filename, :dir, :mime, :total_bytes, :completed_bytes, "
-        ":status, :error_code, :error_message, :added_at, :finished_at)"));
+        ":status, :error_code, :error_message, :added_at, :finished_at, :user_agent)"));
 
     query.bindValue(QStringLiteral(":gid"), item.gid);
     query.bindValue(QStringLiteral(":url"), item.url);
@@ -179,6 +190,7 @@ qint64 Database::insertDownload(const DownloadItem &item)
     query.bindValue(QStringLiteral(":error_message"), item.errorMessage);
     query.bindValue(QStringLiteral(":added_at"), item.addedAt);
     query.bindValue(QStringLiteral(":finished_at"), item.finishedAt);
+    query.bindValue(QStringLiteral(":user_agent"), item.userAgent);
 
     if (!query.exec()) {
         return -1;
@@ -195,12 +207,15 @@ bool Database::updateDownload(const DownloadItem &item)
     QSqlQuery query(m_db);
     query.prepare(QStringLiteral(
         "UPDATE downloads SET "
-        "gid = :gid, final_url = :final_url, filename = :filename, dir = :dir, mime = :mime, "
+        "gid = :gid, url = :url, referrer = :referrer, user_agent = :user_agent, final_url = :final_url, filename = :filename, dir = :dir, mime = :mime, "
         "total_bytes = :total_bytes, completed_bytes = :completed_bytes, status = :status, "
         "error_code = :error_code, error_message = :error_message, finished_at = :finished_at "
         "WHERE id = :id"));
 
     query.bindValue(QStringLiteral(":gid"), item.gid);
+    query.bindValue(QStringLiteral(":url"), item.url);
+    query.bindValue(QStringLiteral(":referrer"), item.referrer);
+    query.bindValue(QStringLiteral(":user_agent"), item.userAgent);
     query.bindValue(QStringLiteral(":final_url"), item.finalUrl);
     query.bindValue(QStringLiteral(":filename"), item.filename);
     query.bindValue(QStringLiteral(":dir"), item.dir);
@@ -236,6 +251,30 @@ bool Database::markCompletedRemoved()
 
     QSqlQuery query(m_db);
     return query.exec(QStringLiteral("UPDATE downloads SET status = 'removed' WHERE status = 'completed'"));
+}
+
+std::optional<QSet<QString>> Database::finishedGids() const
+{
+    if (!isOpen()) {
+        return std::nullopt;
+    }
+
+    QSqlQuery query(m_db);
+    if (!query.exec(QStringLiteral(
+            "SELECT gid FROM downloads WHERE gid != '' GROUP BY gid "
+            "HAVING SUM(status NOT IN ('completed', 'removed')) = 0"))) {
+        return std::nullopt;
+    }
+
+    QSet<QString> gids;
+    while (query.next()) {
+        gids.insert(query.value(0).toString());
+    }
+    // A partial result must not be used to rewrite the session.
+    if (query.lastError().isValid()) {
+        return std::nullopt;
+    }
+    return gids;
 }
 
 } // namespace KDownloadManager

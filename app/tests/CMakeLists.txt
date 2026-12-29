@@ -22,6 +22,8 @@ add_executable(tst_kdownloadmanager
     ../src/Formatter.h
     ../src/NativeHost.cpp
     ../src/NativeHost.h
+    ../src/SessionFile.cpp
+    ../src/SessionFile.h
     ../src/TrayIcon.cpp
     ../src/TrayIcon.h
 )
