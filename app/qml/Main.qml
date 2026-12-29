@@ -27,6 +27,32 @@ Kirigami.ApplicationWindow {
     property string activeLayerName: ""
     property var activeSubPage: null
 
+    header: Kirigami.InlineMessage {
+        visible: Updater.available || Updater.installed
+        position: Kirigami.InlineMessage.Position.Header
+        text: Updater.installed ? KI18n.i18n("Actualización instalada.")
+            : Updater.busy ? KI18n.i18n("Actualizando…")
+            : Updater.error.length > 0 ? Updater.error
+            : KI18n.i18n("Versión %1 disponible", Updater.latestVersion)
+        actions: [
+            Kirigami.Action {
+                text: KI18n.i18n("Actualizar")
+                icon.name: "system-software-update"
+                visible: !Updater.installed
+                enabled: !Updater.busy
+                onTriggered: Updater.install()
+            },
+            Kirigami.Action {
+                text: KI18n.i18n("Reiniciar")
+                icon.name: "view-refresh"
+                visible: Updater.installed
+                onTriggered: Updater.restart()
+            }
+        ]
+    }
+
+    Component.onCompleted: Updater.check()
+
     function updateAria2PollingRate() {
         const isVisible = root.visible
             && root.visibility !== Window.Minimized

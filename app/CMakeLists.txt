@@ -75,6 +75,8 @@ add_executable(kdownloadmanager
     src/SettingsQml.h
     src/TrayIcon.cpp
     src/TrayIcon.h
+    src/Updater.cpp
+    src/Updater.h
 )
 
 kconfig_target_kcfg_file(kdownloadmanager
