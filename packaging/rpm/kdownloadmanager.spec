@@ -4,7 +4,7 @@
 %global _vpath_srcdir app
 
 Name:           kdownloadmanager
-Version:        0.1.2
+Version:        0.1.3
 Release:        1%{?dist}
 Summary:        Native download manager for KDE Plasma
 
