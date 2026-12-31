@@ -72,6 +72,8 @@ Intercepta las descargas del navegador de forma segura mediante *Native Messagin
 
 ### Extensión del navegador
 
+https://addons.mozilla.org/en-US/firefox/addon/kdownloadmanager/
+
 <div align="center">
 
 <img src="docs/screenshots/extension-popup.png" alt="Popup de la extensión KDownloadManager" width="260" />
