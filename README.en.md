@@ -71,6 +71,7 @@ It safely intercepts browser downloads via *Native Messaging*, forwarding URLs, 
 </div>
 
 ### Browser Extension
+https://addons.mozilla.org/en-US/firefox/addon/kdownloadmanager/
 
 <div align="center">
 
